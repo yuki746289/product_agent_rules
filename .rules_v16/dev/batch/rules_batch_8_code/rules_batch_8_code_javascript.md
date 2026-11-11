@@ -4,7 +4,7 @@
 
 batchの手順8でJavaScriptファイルを新規作成または変更する場合に適用します。`.rules/dev/batch/rules_batch_8_code.md` と本規約を両方全文確認して下さい。
 
-JavaScriptの実装とClassCommonのURL管理は、本ファイルを手順8のJavaScript規約として適用します。HTML文字列の組み立てはHTML規約も併用して下さい。
+JavaScriptの実装と共通URL管理は、本ファイルを手順8のJavaScript規約として適用します。HTML文字列の組み立てはHTML規約も併用して下さい。
 
 実装前に本規約の全章を確認し、実装後は同じフォルダの確認ファイルへ全項目の適用有無、判定および根拠を記録して下さい。
 

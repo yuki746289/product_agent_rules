@@ -1,5 +1,11 @@
 # app HTMLコード実装規約
 
+## HTMLの確認単位（共通ルール参照）
+
+HTMLコード確認はページ単位とし、IDは設計・実装の対応情報として保持する。ID別合否を作成せず、その他言語のID単位判定は維持する。
+詳細と本書の「全ID」規定のHTML向け読替えは、.rules/dev/custom/rules_dev_rule_execution.md の「HTMLコード確認のページ単位例外（2026/11/09）」を正本とする。項目と記録形式は .rules/dev/app/rules_app_8_code/file_confirm/rules_app_8_code_html_file_confirm.md を正本とし、本書へ重複定義しない。
+
+
 ## 1. 目的・適用
 
 appの手順8でHTMLファイルを新規作成または変更する場合に適用します。`.rules/dev/app/rules_app_8_code.md` と本規約を両方全文確認して下さい。
@@ -81,7 +87,7 @@ JSから取得・更新・イベント登録するDOMには、原則として `i
 
 |項目|規約|
 |---|---|
-|OGP|サイト正式名称を表す`og:site_name`は`レールビュー`とする。`og:title`は画面内容を表すページ固有タイトルとし、サイト名と同一文言へ固定しない。|
+|OGP|サイト正式名称を表す`og:site_name`は`{サイト正式名称}`とする。`og:title`は画面内容を表すページ固有タイトルとし、サイト名と同一文言へ固定しない。|
 |外部script|Google Analytics、広告、Twitter widgets、Google Sign-In、reCAPTCHA等は既存画面の配置に合わせる。|
 |favicon|`../../img/favicon/favicon.ico` を基本とする。|
 |相対パス|階層に応じて既存画面と同じ `../../` 形式を維持する。|
@@ -93,11 +99,9 @@ JSから取得・更新・イベント登録するDOMには、原則として `i
 ```html
 <!DOCTYPE html>
 <html>
-<head>
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
 <!-- header -->
-<!--
-<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">  <!-- top page   -->
-<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#">  <!-- other page -->
+<!-- 通常の記事画面ではwebsite名前空間の代わりにarticle名前空間を指定する。headは重複させない。 -->
 
 
   <!------------------------------------------------------------------------>
@@ -119,17 +123,17 @@ JSから取得・更新・イベント登録するDOMには、原則として `i
   <meta name="description" content="{ページ説明}">
 
   <!-- 説明 : SNS用 -->
-  <meta property="og:title"       content="{ページタイトル} | レールビュー" />
+  <meta property="og:title"       content="{ページタイトル} | {サイト正式名称}" />
   <meta property="og:description" content="{ページ説明}" />
   <meta property="og:type"        content="article" />
-  <meta property="og:site_name"   content="レールビュー" />
+  <meta property="og:site_name"   content="{サイト正式名称}" />
   <meta property="og:locale"      content="ja_JP"  />
 
   <!-- ビューポート -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- キーワード -->
-  <meta name="keywords" content="鉄道, 写真, フォト, 投稿, 投稿サイト, レールビュー">
+  <meta name="keywords" content="{ページ内容に対応するキーワード}">
 
   <!-- IE互換性のモードを設定 -->
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -140,7 +144,7 @@ JSから取得・更新・イベント登録するDOMには、原則として `i
   <!------------------------------------------------------------------------>
 
   <!-- title -->
-  <title>{ページタイトル} | レールビュー</title>
+  <title>{ページタイトル} | {サイト正式名称}</title>
 
 
   <!------------------------------------------------------------------------>
@@ -174,7 +178,7 @@ JSから取得・更新・イベント登録するDOMには、原則として `i
 </head>
 ```
 
-HTML内に画面別styleを置く場合は、CSS読込とJavaScript読込の後に次の区切りで配置する。
+画面別スタイルは外部の画面別CSSへ記載する。HTML内の`style`は、外部CSSを使用しない理由、適用範囲および外部CSSとの非重複が承認済み仕様で定められた場合だけ使用できる。承認済みの例外としてHTML内にstyleを置く場合は、CSS読込とJavaScript読込の後に次の区切りで配置する。
 
 ```html
   <!------------------------------------------------------------------------>
@@ -220,7 +224,7 @@ HTML内に画面別styleを置く場合は、CSS読込とJavaScript読込の後�
 |---|---|
 |外部サービスJS|Googleログイン、reCAPTCHA、広告などの外部scriptは、既存画面の読み込み位置と `async` / `defer` を維持する。|
 |画面JS|`../../js/importJs.js` を先に読み、画面固有JSを後に読む。|
-|埋め込みCSS|画面固有の上書き、PC/スマートフォン切替、1画面専用のtable/input/textarea調整は既存の `<style type="text/css">` に置いてよい。|
+|埋め込みCSS|外部の画面別CSSを原則とする。同じページ・同じ責務で外部CSSと`<style type="text/css">`を併用または重複してはいけない。埋め込みCSSは承認済み仕様で外部CSSを使用しない理由と適用範囲を定めた場合だけ使用し、外部CSSへ移行した後は`style`本体と不要な区切りコメントを削除する。|
 |DOM順序|CSSが `>`、`:nth-child`、`button:eq(n)` で参照する画面では、div、table、button、textareaの順序を仕様に含め、順序だけを理由なく変えない。|
 |フォーム|入力欄は `idMail`、`idPassword`、`idFileList` のように `id + 対象名` とし、JSの `checkFormat`、イベント登録、CSS参照と一致させる。|
 |モーダル|共通モーダルは背景div、コンテンツdiv、main div、footer div、buttonの順序を維持する。|
@@ -253,6 +257,7 @@ HTML内に画面別styleを置く場合は、CSS読込とJavaScript読込の後�
 - ユーザー向けHTMLを新規作成または修正する前に、同じ階層かつ同じ役割の既存HTMLを複数確認する。
 - HTMLの基本構成は、対象バージョンで承認済みのHTMLコーディング規約を正とする。既存HTMLと規約に差異がある場合は、差異をそのまま転記せず、実装前にユーザへ報告する。
 - `<head>`内は、Google、meta、title、favicon、CSS、JavaScript、埋め込みCSSの順序と要否を確認する。
+- 埋め込みCSSを使用する場合は、承認済み理由、適用範囲および外部CSSと重複しないことを確認する。外部CSSへ移行した場合は、空の`style`と不要な区切りコメントを残さない。
 - `<head>`内の区切り線、区分コメント、短い処理コメント、インデントおよび空行は、承認済みHTMLテンプレートと類似HTMLの形式に合わせる。
 - `<body>`内は、`layout`、`header`、`contents`、`footer`の共通フレームワークを維持し、各区分の区切り線とコメントを記載する。
 - 画面固有DOMには、既存HTMLと同じ形式で機能名、id一覧、name一覧およびCSS一覧のうち該当する項目をコメントで記載する。
@@ -271,6 +276,7 @@ HTML内に画面別styleを置く場合は、CSS読込とJavaScript読込の後�
 - [ ] 同じ階層・役割の既存HTMLを複数確認したか。
 - [ ] 対象バージョンのHTMLコーディング規約を全文確認したか。
 - [ ] `<head>`内のGoogle、meta、title、favicon、CSS、JavaScriptおよび埋め込みCSSの順序と要否を確認したか。
+- [ ] 埋め込みCSSがある場合、承認済み理由と適用範囲があり、外部CSSとの併用・重複がないか。外部CSSへ移行済みの場合、空の`style`と不要な区切りコメントを削除したか。
 - [ ] 区切り線、区分コメント、短い処理コメント、インデントおよび空行が既存形式と一致しているか。
 - [ ] `<body>`内が`layout`、`header`、`contents`、`footer`の共通フレームワークになっているか。
 - [ ] 画面固有DOMの機能名、id一覧、name一覧およびCSS一覧のうち必要なコメントを記載したか。

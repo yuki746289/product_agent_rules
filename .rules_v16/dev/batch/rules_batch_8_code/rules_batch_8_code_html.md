@@ -1,5 +1,11 @@
 # batch HTMLコード実装規約
 
+## HTMLの確認単位（共通ルール参照）
+
+HTMLコード確認はページ単位とし、IDは設計・実装の対応情報として保持する。ID別合否を作成せず、その他言語のID単位判定は維持する。
+詳細と本書の「全ID」規定のHTML向け読替えは、.rules/dev/custom/rules_dev_rule_execution.md の「HTMLコード確認のページ単位例外（2026/11/09）」を正本とする。項目と記録形式は .rules/dev/app/rules_app_8_code/file_confirm/rules_app_8_code_html_file_confirm.md を正本とし、本書へ重複定義しない。
+
+
 ## 1. 目的・適用
 
 batchの手順8でHTMLファイルを新規作成または変更する場合に適用します。`.rules/dev/batch/rules_batch_8_code.md` と本規約を両方全文確認して下さい。
@@ -81,7 +87,7 @@ JSから取得・更新・イベント登録するDOMには、原則として `i
 
 |項目|規約|
 |---|---|
-|OGP|サイト正式名称を表す`og:site_name`は`レールビュー`とする。`og:title`は画面内容を表すページ固有タイトルとし、サイト名と同一文言へ固定しない。|
+|OGP|サイト正式名称を表す`og:site_name`は`{サイト正式名称}`とする。`og:title`は画面内容を表すページ固有タイトルとし、サイト名と同一文言へ固定しない。|
 |外部script|Google Analytics、広告、Twitter widgets、Google Sign-In、reCAPTCHA等は既存画面の配置に合わせる。|
 |favicon|`../../img/favicon/favicon.ico` を基本とする。|
 |相対パス|階層に応じて既存画面と同じ `../../` 形式を維持する。|
@@ -119,17 +125,17 @@ JSから取得・更新・イベント登録するDOMには、原則として `i
   <meta name="description" content="{ページ説明}">
 
   <!-- 説明 : SNS用 -->
-  <meta property="og:title"       content="{ページタイトル} | レールビュー" />
+  <meta property="og:title"       content="{ページタイトル} | {サイト正式名称}" />
   <meta property="og:description" content="{ページ説明}" />
   <meta property="og:type"        content="article" />
-  <meta property="og:site_name"   content="レールビュー" />
+  <meta property="og:site_name"   content="{サイト正式名称}" />
   <meta property="og:locale"      content="ja_JP"  />
 
   <!-- ビューポート -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- キーワード -->
-  <meta name="keywords" content="鉄道, 写真, フォト, 投稿, 投稿サイト, レールビュー">
+  <meta name="keywords" content="{ページ内容に対応するキーワード}">
 
   <!-- IE互換性のモードを設定 -->
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -140,7 +146,7 @@ JSから取得・更新・イベント登録するDOMには、原則として `i
   <!------------------------------------------------------------------------>
 
   <!-- title -->
-  <title>{ページタイトル} | レールビュー</title>
+  <title>{ページタイトル} | {サイト正式名称}</title>
 
 
   <!------------------------------------------------------------------------>

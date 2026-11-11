@@ -1,3 +1,9 @@
+
+## HTMLの確認単位（共通ルール参照）
+
+HTMLコード確認はページ単位とし、IDは設計・実装の対応情報として保持する。ID別合否を作成せず、その他言語のID単位判定は維持する。
+詳細と本書の「全ID」規定のHTML向け読替えは、.rules/dev/custom/rules_dev_rule_execution.md の「HTMLコード確認のページ単位例外（2026/11/09）」を正本とする。項目と記録形式は .rules/dev/app/rules_app_8_code/file_confirm/rules_app_8_code_html_file_confirm.md を正本とし、本書へ重複定義しない。
+
 # batch HTMLコード実装規約確認
 
 ## 1. 使用方法

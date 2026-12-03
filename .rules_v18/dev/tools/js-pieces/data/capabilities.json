@@ -1,0 +1,2733 @@
+{
+  "format": "js-piece-converter-capabilities",
+  "version": 1,
+  "collections": {
+    ".rules/dev/reference/js/1.7/reference_manifest.json": "15b4011259ba22f350a35247a0720637852bd8b11bfdb7d569ebba56fae85d50",
+    ".rules/dev/reference/js/1.0/reference_manifest.json": "5b712d83d496adeb3a043d6d3823d9cac00c47c986a4708774cd898c9f67b1dd",
+    ".rules/dev/reference/js/1.2/reference_manifest.json": "b538c941e191b0c0256ee5117f0e777f6084eb81af3fad196ba4b9897ed097a5"
+  },
+  "contracts": {
+    "js_value_literal_001@draft-1": {
+      "variants": {
+        "literalDataRef": {
+          "literalDataRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "literal"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_parameter_001@draft-2": {
+      "variants": {
+        "parameterDefinitionRef": {
+          "parameterDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_function_003@draft-3": {
+      "variants": {
+        "parameterPieceList,statementPieceList": {
+          "parameterPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_if_009",
+              "js_loop_for_002",
+              "js_return_001",
+              "js_statement_declare_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_function_001@draft-3": {
+      "variants": {
+        "parameterPieceList,statementPieceList": {
+          "parameterPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_if_007",
+              "js_if_009",
+              "js_if_010",
+              "js_if_011",
+              "js_init_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_return_001",
+              "js_statement_declare_001",
+              "js_statement_expr_001",
+              "js_try_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_identifier_001@draft-2": {
+      "variants": {
+        "definitionRef": {
+          "definitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_call_002@draft-2": {
+      "variants": {
+        "argumentPieceList,calleePiece": {
+          "argumentPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_conditional_001",
+              "js_expr_element_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_new_001",
+              "js_expr_not_002",
+              "js_expr_object_001",
+              "js_expr_regex_001",
+              "js_expr_this_001",
+              "js_expr_typeof_001",
+              "js_function_001",
+              "js_function_003",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "calleePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001",
+              "js_expr_member_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_end_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_statement_expr_001@draft-2": {
+      "variants": {
+        "endPiece,expressionPiece": {
+          "expressionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_assign_003",
+              "js_assign_add_001",
+              "js_await_001",
+              "js_call_001",
+              "js_expr_call_002",
+              "js_expr_decrement_001",
+              "js_expr_delete_001",
+              "js_expr_increment_001",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "endPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_end_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_declaration_item_001@draft-2": {
+      "variants": {
+        "initializerPiece,variableDefinitionRef": {
+          "variableDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "initializerPiece": {
+            "array": false,
+            "nullable": true,
+            "pieces": [
+              "js_await_001",
+              "js_condition_and_001",
+              "js_condition_and_002",
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_conditional_001",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_new_001",
+              "js_expr_not_002",
+              "js_expr_object_001",
+              "js_expr_regex_001",
+              "js_expr_this_001",
+              "js_expr_typeof_001",
+              "js_function_001",
+              "js_function_002",
+              "js_function_003",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        },
+        "variableDefinitionRef": {
+          "variableDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          }
+        },
+        "initializerPresent,variableDefinitionRef": {
+          "variableDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "initializerPresent": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [],
+            "fixed": [
+              false
+            ]
+          }
+        },
+        "initializerPiece,initializerPresent,variableDefinitionRef": {
+          "variableDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "initializerPresent": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [],
+            "fixed": [
+              true
+            ]
+          },
+          "initializerPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_function_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_declare_001@draft-2": {
+      "variants": {
+        "declarationItemPieceList": {
+          "declarationItemPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_declaration_item_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_statement_declare_001@draft-2": {
+      "variants": {
+        "declarationPiece,endPiece": {
+          "declarationPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_declare_001",
+              "js_declare_002",
+              "js_declare_004"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "endPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_end_001",
+              "js_end_002"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_member_001@draft-2": {
+      "variants": {
+        "memberDefinitionRef,receiverPiece": {
+          "receiverPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_array_001",
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_new_001",
+              "js_expr_regex_001",
+              "js_expr_this_001",
+              "js_value_ref_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "memberDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier",
+              "private"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_new_001@draft-2": {
+      "variants": {
+        "argumentPieceList,constructorPiece": {
+          "argumentPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_object_001",
+              "js_expr_this_001",
+              "js_function_001",
+              "js_function_003",
+              "js_function_004",
+              "js_value_literal_001",
+              "js_value_ref_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "constructorPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_value_ref_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_assign_003@draft-2": {
+      "variants": {
+        "targetPiece,valuePiece": {
+          "targetPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_element_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_value_ref_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "valuePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_await_001",
+              "js_call_001",
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_conditional_001",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_new_001",
+              "js_expr_object_001",
+              "js_expr_positive_001",
+              "js_function_001",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_property_001@draft-2": {
+      "variants": {
+        "keyDefinitionOrStringRef,valuePiece": {
+          "keyDefinitionOrStringRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier",
+              "literal"
+            ],
+            "fixed": []
+          },
+          "valuePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_conditional_001",
+              "js_expr_element_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_new_001",
+              "js_expr_object_001",
+              "js_expr_this_001",
+              "js_function_001",
+              "js_value_literal_001",
+              "js_value_ref_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_object_001@draft-2": {
+      "variants": {
+        "propertyPieceList": {
+          "propertyPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_expr_property_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_element_001@draft-2": {
+      "variants": {
+        "indexPiece,receiverPiece": {
+          "receiverPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "indexPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_op_not_equal_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_expr_binary_001@draft-3": {
+      "variants": {
+        "leftPiece,operatorPiece,rightPiece": {
+          "leftPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_not_002",
+              "js_expr_positive_001",
+              "js_expr_typeof_001",
+              "js_value_literal_001",
+              "js_value_ref_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "operatorPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_op_add_001",
+              "js_op_bit_and_001",
+              "js_op_bit_or_001",
+              "js_op_divide_001",
+              "js_op_equal_001",
+              "js_op_greater_001",
+              "js_op_greater_equal_001",
+              "js_op_instanceof_001",
+              "js_op_less_001",
+              "js_op_less_equal_001",
+              "js_op_multiply_001",
+              "js_op_not_equal_001",
+              "js_op_or_001",
+              "js_op_remainder_001",
+              "js_op_shift_left_001",
+              "js_op_shift_right_001",
+              "js_op_strict_equal_001",
+              "js_op_strict_not_equal_001",
+              "js_op_subtract_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "rightPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_condition_and_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_not_002",
+              "js_expr_object_001",
+              "js_value_hex_001",
+              "js_value_literal_001",
+              "js_value_ref_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_if_009@draft-3": {
+      "variants": {
+        "conditionPiece,statementPieceList": {
+          "conditionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_condition_and_001",
+              "js_condition_and_002",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_not_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_break_001",
+              "js_continue_001",
+              "js_if_003",
+              "js_if_007",
+              "js_if_009",
+              "js_if_010",
+              "js_if_011",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_of_001",
+              "js_return_001",
+              "js_return_002",
+              "js_statement_declare_001",
+              "js_statement_expr_001",
+              "js_throw_001",
+              "js_try_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_array_001@draft-2": {
+      "variants": {
+        "elementPieceList": {
+          "elementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_object_001",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_block_001@draft-2": {
+      "variants": {
+        "statementPieceList": {
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_if_009",
+              "js_if_010",
+              "js_if_011",
+              "js_return_002",
+              "js_statement_declare_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_if_011@draft-4": {
+      "variants": {
+        "branchPiece": {
+          "branchPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_block_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_op_equal_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_comment_header_001@draft-3": {
+      "variants": {
+        "addRef,dateDataRef,deleteRef,modRef,summaryRef": {
+          "dateDataRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "date",
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "summaryRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "addRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "modRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "deleteRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_divider_003@draft-1": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_comment_note_001@draft-3": {
+      "variants": {
+        "designMeaningRef,notePrefixStyleRef": {
+          "notePrefixStyleRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "comment-style"
+            ],
+            "fixed": []
+          },
+          "designMeaningRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_section_001@draft-3": {
+      "variants": {
+        "dividerPiece,sectionMeaningRef": {
+          "dividerPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_comment_divider_001",
+              "js_comment_divider_002",
+              "js_comment_divider_003"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "sectionMeaningRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_divider_001@draft-1": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_comment_major_001@draft-3": {
+      "variants": {
+        "blockCloseStyleRef,blockContentPieceList,blockOpenStyleRef,sectionMeaningRef": {
+          "blockOpenStyleRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "comment-style"
+            ],
+            "fixed": []
+          },
+          "blockCloseStyleRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "comment-style"
+            ],
+            "fixed": []
+          },
+          "sectionMeaningRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "blockContentPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_comment_content_001",
+              "js_comment_empty_001",
+              "js_comment_note_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_file_001@draft-2": {
+      "variants": {
+        "fileHeaderCommentPieceList,topLevelStatementPieceList": {
+          "fileHeaderCommentPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_comment_header_001",
+              "js_comment_id_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "topLevelStatementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_class_001",
+              "js_statement_declare_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_loop_of_001@draft-2": {
+      "variants": {
+        "declarationPiece,iterablePiece,statementPieceList": {
+          "declarationPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_declare_001",
+              "js_declare_002",
+              "js_expr_identifier_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "iterablePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_call_002",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_new_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_break_001",
+              "js_if_007",
+              "js_if_009",
+              "js_loop_of_001",
+              "js_statement_declare_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_increment_001@draft-2": {
+      "variants": {
+        "targetPiece": {
+          "targetPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001",
+              "js_expr_member_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_op_add_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_if_007@draft-3": {
+      "variants": {
+        "conditionPiece,statementPiece": {
+          "conditionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_condition_and_001",
+              "js_condition_and_002",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_not_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_break_001",
+              "js_continue_001",
+              "js_return_001",
+              "js_return_002",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_return_002@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_expr_this_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_expr_not_002@draft-2": {
+      "variants": {
+        "expressionPiece": {
+          "expressionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_op_or_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_expr_conditional_001@draft-2": {
+      "variants": {
+        "conditionPiece,falsePiece,truePiece": {
+          "conditionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_condition_and_002",
+              "js_expr_binary_001",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "truePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_identifier_001",
+              "js_expr_negative_001",
+              "js_expr_new_001",
+              "js_expr_object_001",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "falsePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_new_001",
+              "js_expr_not_002",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_assign_add_001@draft-2": {
+      "variants": {
+        "targetPiece,valuePiece": {
+          "targetPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_element_001",
+              "js_expr_identifier_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "valuePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_return_001@draft-2": {
+      "variants": {
+        "expressionPiece": {
+          "expressionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_object_001",
+              "js_function_003",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_condition_and_002@draft-1": {
+      "variants": {
+        "conditionPieceList": {
+          "conditionPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_not_002"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_op_less_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_expr_regex_001@draft-2": {
+      "variants": {
+        "flagSet,patternDataRef": {
+          "patternDataRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "regex-pattern"
+            ],
+            "fixed": []
+          },
+          "flagSet": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "regex-flags"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_loop_while_001@draft-2": {
+      "variants": {
+        "conditionPiece,statementPieceList": {
+          "conditionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_condition_and_002",
+              "js_expr_binary_001",
+              "js_expr_call_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_if_007",
+              "js_statement_declare_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_process_001@draft-1": {
+      "variants": {
+        "processLabelRef": {
+          "processLabelRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_loop_for_002@draft-1": {
+      "variants": {
+        "conditionPiece,declarationPiece,statementPieceList,updatePiece": {
+          "declarationPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_declare_001",
+              "js_declare_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "conditionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_condition_and_002",
+              "js_expr_binary_001",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "updatePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_increment_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_if_007",
+              "js_if_009",
+              "js_loop_for_002",
+              "js_loop_of_001",
+              "js_statement_declare_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_if_010@draft-3": {
+      "variants": {
+        "branchPiece,conditionPiece": {
+          "conditionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_condition_and_001",
+              "js_condition_and_002",
+              "js_expr_binary_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_not_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "branchPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_block_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_op_less_equal_001@draft-1": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_op_greater_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_condition_and_001@draft-1": {
+      "variants": {
+        "comparisonPieceList": {
+          "comparisonPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_negative_001@draft-2": {
+      "variants": {
+        "expressionPiece": {
+          "expressionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_continue_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_op_greater_equal_001@draft-1": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_op_subtract_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_comment_disabled_001@draft-3": {
+      "variants": {
+        "disabledPrefixStyleRef,registeredCodePiece": {
+          "disabledPrefixStyleRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "comment-style",
+              "style"
+            ],
+            "fixed": []
+          },
+          "registeredCodePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_block_001",
+              "js_expr_binary_001",
+              "js_field_001",
+              "js_if_007",
+              "js_return_001",
+              "js_statement_declare_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_break_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_declare_002@draft-2": {
+      "variants": {
+        "declarationItemPieceList": {
+          "declarationItemPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_declaration_item_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_group_001@draft-2": {
+      "variants": {
+        "expressionPiece": {
+          "expressionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_assign_003",
+              "js_condition_and_001",
+              "js_condition_and_002",
+              "js_expr_binary_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_op_instanceof_001@draft-1": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_expr_typeof_001@draft-2": {
+      "variants": {
+        "expressionPiece": {
+          "expressionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_element_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_op_remainder_001@draft-1": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_try_001@draft-2": {
+      "variants": {
+        "catchParameterPiece,catchStatementPieceList,tryStatementPieceList": {
+          "tryStatementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_if_007",
+              "js_statement_declare_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "catchParameterPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001",
+              "js_parameter_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "catchStatementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_if_009",
+              "js_return_001",
+              "js_return_002",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_file_screen_001@draft-2": {
+      "variants": {
+        "declarationPieceList,functionDeclarationStatementPieceList,headerAndIndexCommentPieces,loadEventPiece": {
+          "headerAndIndexCommentPieces": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_comment_disabled_001",
+              "js_comment_divider_003",
+              "js_comment_empty_001",
+              "js_comment_function_001",
+              "js_comment_header_001",
+              "js_comment_index_001",
+              "js_comment_note_001",
+              "js_comment_section_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "loadEventPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_event_load_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "declarationPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_statement_declare_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "functionDeclarationStatementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_statement_declare_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_empty_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_comment_divider_002@draft-1": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_loop_in_001@draft-2": {
+      "variants": {
+        "declarationPiece,objectPiece,statementPieceList": {
+          "declarationPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_declare_001",
+              "js_declare_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "objectPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_break_001",
+              "js_if_007",
+              "js_if_009",
+              "js_loop_in_001",
+              "js_statement_declare_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_code_example_001@draft-2": {
+      "variants": {
+        "registeredCodePiece": {
+          "registeredCodePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_property_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_declare_004@draft-2": {
+      "variants": {
+        "declarationItemPieceList": {
+          "declarationItemPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_declaration_item_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_op_divide_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_op_multiply_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_throw_001@draft-1": {
+      "variants": {
+        "expressionPiece": {
+          "expressionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_function_002@draft-2": {
+      "variants": {
+        "parameterPieceList,statementPieceList": {
+          "parameterPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_if_007",
+              "js_if_009",
+              "js_statement_declare_001",
+              "js_statement_expr_001",
+              "js_try_002"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_await_001@draft-2": {
+      "variants": {
+        "expressionPiece": {
+          "expressionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_call_002",
+              "js_expr_new_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_try_002@draft-2": {
+      "variants": {
+        "catchParameterPiece,catchStatementPieceList,finallyStatementPieceList,tryStatementPieceList": {
+          "tryStatementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "catchParameterPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001",
+              "js_parameter_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "catchStatementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "finallyStatementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_class_001@draft-3": {
+      "variants": {
+        "classDefinitionRef,classMemberPieceList": {
+          "classDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "classMemberPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_constructor_001",
+              "js_field_001",
+              "js_field_002",
+              "js_field_003",
+              "js_method_001",
+              "js_method_async_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_constructor_001@draft-2": {
+      "variants": {
+        "parameterPieceList,statementPieceList": {
+          "parameterPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_statement_declare_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_method_001@draft-2": {
+      "variants": {
+        "methodDefinitionRef,parameterPieceList,statementPieceList": {
+          "parameterPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001",
+              "js_parameter_default_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "methodDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier",
+              "private"
+            ],
+            "fixed": []
+          },
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_if_007",
+              "js_if_009",
+              "js_if_010",
+              "js_if_011",
+              "js_if_012",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_return_001",
+              "js_return_002",
+              "js_statement_declare_001",
+              "js_statement_expr_001",
+              "js_try_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_field_001@draft-2": {
+      "variants": {
+        "privateDefinitionRef": {
+          "privateDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "private"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_op_strict_not_equal_001@draft-1": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_field_003@draft-1": {
+      "variants": {
+        "publicFieldDefinitionRef": {
+          "publicFieldDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_op_strict_equal_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_op_shift_right_001@draft-1": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_op_bit_and_001@draft-1": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_op_shift_left_001@draft-1": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_op_bit_or_001@draft-1": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_field_002@draft-2": {
+      "variants": {
+        "functionPiece,privateDefinitionRef": {
+          "privateDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "private"
+            ],
+            "fixed": []
+          },
+          "functionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_function_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_parameter_default_001@draft-1": {
+      "variants": {
+        "defaultValuePiece,parameterDefinitionRef": {
+          "parameterDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "defaultValuePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_method_async_001@draft-1": {
+      "variants": {
+        "methodDefinitionRef,parameterPieceList,statementPieceList": {
+          "parameterPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "methodDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_if_007",
+              "js_loop_of_001",
+              "js_return_001",
+              "js_statement_declare_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_content_001@draft-1": {
+      "variants": {
+        "registeredCommentContentPiece": {
+          "registeredCommentContentPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_comment_call_001",
+              "js_comment_code_example_001",
+              "js_comment_empty_001",
+              "js_comment_note_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_function_001@draft-1": {
+      "variants": {
+        "functionDescriptionRef": {
+          "functionDescriptionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier",
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_file_class_001@draft-2": {
+      "variants": {
+        "classPiece,headerAndIndexCommentPieces": {
+          "headerAndIndexCommentPieces": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_comment_disabled_001",
+              "js_comment_divider_003",
+              "js_comment_empty_001",
+              "js_comment_header_001",
+              "js_comment_id_001",
+              "js_comment_index_001",
+              "js_comment_note_001",
+              "js_comment_section_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "classPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_class_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_positive_001@draft-1": {
+      "variants": {
+        "expressionPiece": {
+          "expressionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_decrement_001@draft-1": {
+      "variants": {
+        "targetPiece": {
+          "targetPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_if_012@draft-1": {
+      "variants": {
+        "firstBranchHeadingPiece,ifChainPiece,parentHeadingPiece": {
+          "parentHeadingPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_comment_section_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "firstBranchHeadingPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_comment_section_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "ifChainPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_if_009"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_signature_001@draft-1": {
+      "variants": {
+        "functionDefinitionRef,parameterPieceList": {
+          "functionDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier",
+              "private"
+            ],
+            "fixed": []
+          },
+          "parameterPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_index_001@draft-3": {
+      "variants": {
+        "functionDescriptionRef,functionSignaturePiece": {
+          "functionDescriptionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier",
+              "meaning",
+              "private"
+            ],
+            "fixed": []
+          },
+          "functionSignaturePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_comment_signature_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_parameter_001@draft-3": {
+      "variants": {
+        "parameterDefinitionRef,parameterMeaningRef,parameterPrefixStyleRef": {
+          "parameterPrefixStyleRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "comment-style"
+            ],
+            "fixed": []
+          },
+          "parameterDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "parameterMeaningRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier",
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_condition_001@draft-1": {
+      "variants": {
+        "conditionMeaningRef": {
+          "conditionMeaningRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_delete_001@draft-1": {
+      "variants": {
+        "propertyReferencePiece": {
+          "propertyReferencePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_element_001",
+              "js_expr_member_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_call_001@draft-1": {
+      "variants": {
+        "argumentPieceList,functionRef": {
+          "functionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "argumentPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001",
+              "js_value_ref_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_call_001@draft-1": {
+      "variants": {
+        "functionDescriptionRef": {
+          "functionDescriptionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_attach_001@draft-2": {
+      "variants": {
+        "codePiece,inline,leadingCommentPieceList": {
+          "leadingCommentPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_comment_call_001",
+              "js_comment_condition_001",
+              "js_comment_disabled_001",
+              "js_comment_divider_002",
+              "js_comment_empty_001",
+              "js_comment_function_001",
+              "js_comment_id_001",
+              "js_comment_major_001",
+              "js_comment_note_001",
+              "js_comment_parameter_001",
+              "js_comment_process_001",
+              "js_comment_section_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "codePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_break_001",
+              "js_class_001",
+              "js_constructor_001",
+              "js_event_load_001",
+              "js_field_001",
+              "js_field_002",
+              "js_if_007",
+              "js_if_009",
+              "js_loop_for_001",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_method_001",
+              "js_return_001",
+              "js_return_002",
+              "js_statement_declare_001",
+              "js_statement_expr_001",
+              "js_try_001",
+              "js_try_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "inline": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [],
+            "fixed": [
+              0
+            ]
+          }
+        }
+      }
+    },
+    "js_value_ref_001@draft-1": {
+      "variants": {
+        "definitionRef": {
+          "definitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_function_003@draft-2": {
+      "variants": {
+        "parameterPieceList,statementPieceList": {
+          "parameterPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_statement_declare_001",
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_list_003@draft-2": {
+      "variants": {
+        "itemPieceList": {
+          "itemPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_expr_property_001",
+              "js_parameter_001",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_id_001@draft-3": {
+      "variants": {
+        "commentContentPiece,designIdRefList": {
+          "designIdRefList": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "design-ids"
+            ],
+            "fixed": []
+          },
+          "commentContentPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_comment_content_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_init_001@draft-1": {
+      "variants": {
+        "valuePiece,variableRef": {
+          "variableRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "valuePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_object_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_event_load_001@draft-3": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_end_002@draft-2": {
+      "variants": {
+        "statementBoundary": {
+          "statementBoundary": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "statement-boundary"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_field_001@draft-1": {
+      "variants": {
+        "fieldLabelRef,fieldMeaningRef,fieldPrefixStyleRef": {
+          "fieldPrefixStyleRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "comment-style"
+            ],
+            "fixed": []
+          },
+          "fieldLabelRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "fieldMeaningRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_list_001@draft-2": {
+      "variants": {
+        "itemPieceList": {
+          "itemPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_declaration_item_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_new_001",
+              "js_expr_object_001",
+              "js_expr_property_001",
+              "js_expr_regex_001",
+              "js_expr_this_001",
+              "js_function_001",
+              "js_function_003",
+              "js_function_004",
+              "js_parameter_001",
+              "js_value_literal_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_op_and_001@draft-2": {
+      "variants": {
+        "": {}
+      }
+    },
+    "js_value_hex_001@draft-1": {
+      "variants": {
+        "hexMaskDataRef": {
+          "hexMaskDataRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "hex-mask"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_loop_for_001@draft-2": {
+      "variants": {
+        "conditionPiece,declarationPiece,statementPiece,updatePiece": {
+          "declarationPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_declare_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "conditionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "updatePiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_increment_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_function_004@draft-2": {
+      "variants": {
+        "expressionPiece,parameterPiece": {
+          "parameterPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "expressionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_call_002"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_if_003@draft-1": {
+      "variants": {
+        "callPiece_1,callPiece_2,callPiece_3,conditionMeaningRef_1,conditionMeaningRef_2,conditionMeaningRef_3,conditionPiece_1,conditionPiece_2,conditionPiece_3,functionDescriptionRef_1,functionDescriptionRef_2,functionDescriptionRef_3": {
+          "conditionMeaningRef_1": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "conditionPiece_1": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "callPiece_1": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_call_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "functionDescriptionRef_1": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "conditionMeaningRef_2": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "conditionPiece_2": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "callPiece_2": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_call_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "functionDescriptionRef_2": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "conditionMeaningRef_3": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "conditionPiece_3": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "callPiece_3": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_call_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "functionDescriptionRef_3": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    }
+  }
+}

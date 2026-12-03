@@ -1,0 +1,3 @@
+# Pin distributed v18 bytes, including reference and converter SHA inputs.
+.rules_v18/** -text
+pull_rules.sh text eol=lf

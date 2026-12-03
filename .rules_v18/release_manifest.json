@@ -307,6 +307,18 @@
       "sha256": "e042ef03be1235d0e9a5ae80abbf3d2b388816d2f0e6ba3e2d0790dc48d1716e"
     },
     {
+      "path": "dev/examples/pieces-js/README.md",
+      "sha256": "4c57a4ccc218f6937169d2105c1ff2a8e108c31437a7f1f6aa213cb2bab4ac78"
+    },
+    {
+      "path": "dev/examples/pieces-js/selectPositiveAmountTotal.js",
+      "sha256": "c22dfada40d629e87c0e008e92d9cbcc2900332782eca47df69cbf117bc57362"
+    },
+    {
+      "path": "dev/examples/pieces-js/selectPositiveAmountTotal.js.pieces.json",
+      "sha256": "576d0b5e5237fc3271819f0bf8f57f6b75ff2f848708faef54c81d9254bff253"
+    },
+    {
       "path": "dev/performance/performance_optimization_confirm.md",
       "sha256": "c05753bd0937ad1875d4c69adbf696f8e54950a2edcab9c5afdf8c6e4d8f9cc2"
     },
@@ -680,6 +692,16 @@
       "wholeModels": 75,
       "reexecutedForPackaging": false,
       "basis": "生成・更新・形式検証・描画の実装を同一バイトで移植。CLIは配布パス表示だけを変更。配布配置では44項目を実行。"
+    },
+    "examples": {
+      "path": "dev/examples/pieces-js",
+      "sample": "selectPositiveAmountTotal",
+      "behaviorTests": {
+        "pass": 5,
+        "fail": 0
+      },
+      "wholeFileGenerationMatch": true,
+      "modelAndCodeMatchSource": true
     }
   }
 }

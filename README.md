@@ -4,6 +4,44 @@ AI エージェント向けの開発・確認ルールを管理するための�
 
 複数バージョンの `.rules_*` ディレクトリを保持し、別プロジェクトでは必要なルールセットを `.rules` として取り込んで利用します。
 
+## Hybrid AI-Driven Development
+
+**100% Reproducible Code Generation with a Hybrid Approach**
+
+As AI development rules become more detailed, the cost of enforcing and verifying them can undermine the productivity gains of AI itself. This project separates AI-driven design decisions from deterministic code generation.
+
+- Reusable, ID-based code pieces with customizable coding conventions
+- Structured JSON as the single source of truth for implementation
+- Deterministic source generation, formatting and machine validation
+- Reduced repeated manual or AI-based code verification
+- JavaScript and Java tooling in v18, within the supported reference and converter capabilities
+
+```mermaid
+flowchart TD
+    A[Requirements] --> B[AI-driven detailed design]
+    R[Piece reference files] --> B
+    B --> C[Piece code file - JSON]
+    C --> D[Deterministic code generator]
+    R --> D
+    D --> E[Source code]
+    D --> F[Generated reference documentation]
+    E --> G[Machine validation]
+    G --> H[Required behavior tests]
+```
+
+Identical piece code, references, converter, output settings and execution conditions produce identical source bytes. This does not guarantee that AI design decisions are identical or that generated software is defect-free.
+
+**Let AI make design decisions. Let programs handle deterministic operations.**
+
+- [English article](docs/hybrid_code_generation_en.md)
+- [Japanese article](docs/hybrid_code_generation_ja.md) / [Qiita](https://qiita.com/qiiChan/items/ee342ed5d49f8e63cb15)
+- [Development rules v18](.rules_v18/)
+- [JavaScript piece references](.rules_v18/dev/reference/js/)
+- [JavaScript code generator](.rules_v18/dev/tools/js-pieces/)
+- [JavaScript example](.rules_v18/dev/examples/pieces-js/)
+- [Java code generator](.rules_v18/dev/tools/java-pieces/)
+- [Java examples](.rules_v18/dev/examples/pieces-java/README.md)
+
 ## 使用準備
 
 ### 手順1. 取り込み先プロジェクトへルールを配置する

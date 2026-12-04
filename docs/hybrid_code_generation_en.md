@@ -72,24 +72,9 @@ Preparing the code pieces takes time upfront. But conversion itself is fast, and
 
 The pieces can also be customized to match your own coding conventions.
 
-```mermaid
-flowchart TB
-    subgraph A[Traditional text-based approach]
-        A1[Requirements and rules] --> A2[AI: design and coding]
-        A2 --> A3[AI: rule verification]
-        A3 -->|Fix and recheck| A2
-        A3 --> A4[Source code]
-    end
-    subgraph B[Hybrid approach]
-        B1[Requirements and rules] --> B2[AI: design and piece assembly]
-        B2 --> B3[Program: generation and validation]
-        B3 --> B4[Source code]
-    end
-    classDef analog fill:#e0ecfa,stroke:#5481b5,color:#17365c
-    classDef digital fill:#e1f1e5,stroke:#519368,color:#17462a
-    class A2,A3,B2 analog
-    class B3 digital
-```
+[![Traditional vs. hybrid approach](images/en/01_comparison.svg)](images/en/01_comparison.svg)
+
+[View full-size diagram](images/en/01_comparison.svg)
 
 This article focuses on that hybrid approach.
 
@@ -164,14 +149,9 @@ Of course, this is not limited to if statements. Functions, variable declaration
 
 Which patterns to register is up to your coding conventions and preferences.
 
-```mermaid
-flowchart TD
-    A["If statement: js_if_007"] --> E[Combine pieces]
-    B["Binary expression: js_expr_binary_001"] --> E
-    C["Addition assignment: js_assign_add_001"] --> E
-    D["Identifier reference: js_expr_identifier_001"] --> E
-    E --> F["if(amount > 0)amountTotal += amount;"]
-```
+[![Assembling code pieces](images/en/02_pieces.svg)](images/en/02_pieces.svg)
+
+[View full-size diagram](images/en/02_pieces.svg)
 
 **Rather than asking AI to decide how to write code every time, decide how it should be written in advance.**
 
@@ -259,21 +239,9 @@ The pieces are connected through IDs.
 
 ### 5.3 Converting pieces to code
 
-```mermaid
-flowchart TD
-    A["SIf: if statement"] -->|Condition| B["EPositive: binary expression"]
-    A -->|Statement| C["SAdd: expression statement"]
-    B --> D["EAmount: amount"]
-    B --> E["OGreater: greater-than operator"]
-    B --> F["EZero: 0"]
-    C --> G["EAdd: addition assignment"]
-    C --> H["End: semicolon"]
-    G --> I["ETotal: amountTotal"]
-    G --> D
-    style A fill:#dbeafe,stroke:#5481b5,color:#17365c
-    style B fill:#fff0ce,stroke:#bf9348,color:#67450d
-    style C fill:#e1f1e5,stroke:#519368,color:#17462a
-```
+[![Piece structure of an if statement](images/en/03_if_graph.svg)](images/en/03_if_graph.svg)
+
+[View full-size diagram](images/en/03_if_graph.svg)
 
 Once the combination has been defined, a program simply expands it:
 
@@ -304,27 +272,9 @@ When changing existing code, AI decides how to represent the new requirements wi
 
 Updating the pieces and converting them to source code are digital operations performed by programs.
 
-```mermaid
-flowchart TD
-    A[New or changed requirements] --> B
-    R[Piece references] --> B
-    E[Existing piece code] --> B
-    subgraph Analog[Analog processing: AI]
-        B[Detailed design] --> C[Select pieces and define updates]
-    end
-    C --> D
-    E --> D
-    subgraph Digital[Digital processing: program]
-        D[Create or update piece code] --> F[Convert to source code]
-        R --> F
-        F --> G[Machine validation]
-    end
-    G --> H[Required behavior tests]
-    classDef analog fill:#e0ecfa,stroke:#5481b5,color:#17365c
-    classDef digital fill:#e1f1e5,stroke:#519368,color:#17462a
-    class B,C analog
-    class D,F,G digital
-```
+[![From detailed design to source code](images/en/04_workflow.svg)](images/en/04_workflow.svg)
+
+[View full-size diagram](images/en/04_workflow.svg)
 
 Since detailed design has already determined the information needed for implementation, AI does not need to decide how to write the code again during implementation.
 
@@ -406,20 +356,9 @@ For example, the function's overall structure is defined like this:
 
 The function consists of initialization, amount aggregation and returning the result.
 
-```mermaid
-flowchart TD
-    A["Function: sum positive amounts"] --> P["Parameter: amount array"]
-    A --> B["SInit: initialization"]
-    A --> C["SFor: aggregation"]
-    A --> D["SReturn: return result"]
-    C --> E["SAmount: get amount"]
-    C --> F["SIf: positive check"]
-    F --> G["EPositive: condition"]
-    F --> H["SAdd: addition"]
-    style A fill:#dbeafe,stroke:#5481b5,color:#17365c
-    style C fill:#e1f1e5,stroke:#519368,color:#17462a
-    style F fill:#fff0ce,stroke:#bf9348,color:#67450d
-```
+[![Piece structure of the function](images/en/05_function.svg)](images/en/05_function.svg)
+
+[View full-size diagram](images/en/05_function.svg)
 
 The if statement from section 5 is one of the pieces making up this function.
 
@@ -504,15 +443,9 @@ As you can see, the program generates not only the logic, but also comments and 
 | Piece Code Reference File | MD (`.js.pieces.md`) | Human-readable documentation |
 | Source code file | JS | Generated source |
 
-```mermaid
-flowchart TD
-    A["Piece Reference Files (MD)"] --> C
-    B["Piece Code File (JSON)"] --> C
-    C[Code converter] --> D["Source code (JS)"]
-    C --> E["Piece Code Reference File (MD)"]
-    style B fill:#dbeafe,stroke:#5481b5,color:#17365c
-    style C fill:#e1f1e5,stroke:#519368,color:#17462a
-```
+[![File relationships](images/en/06_files.svg)](images/en/06_files.svg)
+
+[View full-size diagram](images/en/06_files.svg)
 
 The JSON Piece Code File is the single source of truth for implementation. The source code and reference Markdown are generated from it.
 

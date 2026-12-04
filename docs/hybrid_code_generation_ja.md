@@ -80,24 +80,9 @@ AIが行うのは、仕様に合わせて、どのピースを使い、どのよ
 
 また、コードのピースは、自分の好みやコーディング規約に合わせてカスタマイズすることも可能です。
 
-```mermaid
-flowchart TB
-    subgraph A[従来のテキスト命令方式]
-        A1[仕様・開発ルール] --> A2[AI：設計・コード実装]
-        A2 --> A3[AI：ルール確認]
-        A3 -->|修正・再確認| A2
-        A3 --> A4[コードファイル]
-    end
-    subgraph B[ハイブリッド方式]
-        B1[仕様・開発ルール] --> B2[AI：設計・ピースの組み立て]
-        B2 --> B3[プログラム：コード生成・機械検証]
-        B3 --> B4[コードファイル]
-    end
-    classDef analog fill:#e0ecfa,stroke:#5481b5,color:#17365c
-    classDef digital fill:#e1f1e5,stroke:#519368,color:#17462a
-    class A2,A3,B2 analog
-    class B3 digital
-```
+[![従来方式とハイブリッド方式](images/ja/01_comparison.svg)](images/ja/01_comparison.svg)
+
+[拡大表示](images/ja/01_comparison.svg)
 
 今回は、このハイブリッド方式について説明します。
 
@@ -174,22 +159,9 @@ if(conditionA){
 
 どのような書き方をピースとして登録するかは、自分のコーディング規約や好みに合わせて決めればよいと思います。
 
-```mermaid
-flowchart TD
-    A["if文<br/>js_if_007"]
-    B["比較式<br/>js_expr_binary_001"]
-    C["加算代入<br/>js_assign_add_001"]
-    D["変数参照<br/>js_expr_identifier_001"]
-    A --> E[ピースを組み合わせる]
-    B --> E
-    C --> E
-    D --> E
-    E --> F["if(amount > 0)amountTotal += amount;"]
-    style A fill:#dbeafe,stroke:#5481b5,color:#17365c
-    style B fill:#e1f1e5,stroke:#519368,color:#17462a
-    style C fill:#fff0ce,stroke:#bf9348,color:#67450d
-    style D fill:#eee5fa,stroke:#9475b8,color:#49316a
-```
+[![ピースを組み合わせる](images/ja/02_pieces.svg)](images/ja/02_pieces.svg)
+
+[拡大表示](images/ja/02_pieces.svg)
 
 **コードの書き方をAIに毎回考えさせるのではなく、あらかじめ決めておくという考え方です。**
 
@@ -279,21 +251,9 @@ if(<conditionPiece>)<statementPiece>
 
 ### 5.3 ピースからコードへの変換
 
-```mermaid
-flowchart TD
-    A["SIf：if文"] -->|条件式| B["EPositive：二項式"]
-    A -->|実行文| C["SAdd：式文"]
-    B --> D["EAmount：amount"]
-    B --> E["OGreater：大なり演算子"]
-    B --> F["EZero：0"]
-    C --> G["EAdd：加算代入"]
-    C --> H["End：セミコロン"]
-    G --> I["ETotal：amountTotal"]
-    G --> D
-    style A fill:#dbeafe,stroke:#5481b5,color:#17365c
-    style B fill:#fff0ce,stroke:#bf9348,color:#67450d
-    style C fill:#e1f1e5,stroke:#519368,color:#17462a
-```
+[![if文のピース構成](images/ja/03_if_graph.svg)](images/ja/03_if_graph.svg)
+
+[拡大表示](images/ja/03_if_graph.svg)
 
 ピースの組み合わせが決まっているので、あとはプログラムで展開していくだけです。
 
@@ -324,27 +284,9 @@ if(amount > 0)amountTotal += amount;
 
 それ以降のピースの更新やコードへの変換は、プログラムによるデジタル処理となります。
 
-```mermaid
-flowchart TD
-    A[新規仕様・変更仕様] --> B
-    R[ピースリファレンス] --> B
-    E[現行ピースコード] --> B
-    subgraph Analog[アナログ処理：AI]
-        B[詳細設計] --> C[ピース・更新内容の確定]
-    end
-    C --> D
-    E --> D
-    subgraph Digital[デジタル処理：プログラム]
-        D[ピースコードの生成・更新] --> F[コードへの変換]
-        R --> F
-        F --> G[機械検証]
-    end
-    G --> H[必要な動作確認]
-    classDef analog fill:#e0ecfa,stroke:#5481b5,color:#17365c
-    classDef digital fill:#e1f1e5,stroke:#519368,color:#17462a
-    class B,C analog
-    class D,F,G digital
-```
+[![詳細設計からコード実装へ](images/ja/04_workflow.svg)](images/ja/04_workflow.svg)
+
+[拡大表示](images/ja/04_workflow.svg)
 
 詳細設計で実装に必要な情報が決まっているので、実装時にAIが再びコードの書き方を考える必要はありません。
 
@@ -432,20 +374,9 @@ selectPositiveAmountTotal.js.pieces.json
 
 処理の構成としては、初期化、金額集計、結果返却の3つになります。
 
-```mermaid
-flowchart TD
-    A["Function：正数金額合計取得"] --> P["Parameter：金額配列"]
-    A --> B["SInit：初期化"]
-    A --> C["SFor：金額集計"]
-    A --> D["SReturn：結果返却"]
-    C --> E["SAmount：金額取得"]
-    C --> F["SIf：正数判定"]
-    F --> G["EPositive：条件式"]
-    F --> H["SAdd：加算処理"]
-    style A fill:#dbeafe,stroke:#5481b5,color:#17365c
-    style C fill:#e1f1e5,stroke:#519368,color:#17462a
-    style F fill:#fff0ce,stroke:#bf9348,color:#67450d
-```
+[![関数全体のピース構成](images/ja/05_function.svg)](images/ja/05_function.svg)
+
+[拡大表示](images/ja/05_function.svg)
 
 第5章で説明したif文も、この関数を構成するピースの一部ということになります。
 
@@ -536,15 +467,9 @@ let selectPositiveAmountTotal = function(
 | ピースコード参照ファイル | MD（`.js.pieces.md`） | 人間が確認するための資料 |
 | コードファイル | JS | 自動生成したコード |
 
-```mermaid
-flowchart TD
-    A["ピースリファレンスファイル（MD）"] --> C
-    B["ピースコードファイル（JSON）"] --> C
-    C[コード変換プログラム] --> D["コードファイル（JS）"]
-    C --> E["ピースコード参照ファイル（MD）"]
-    style B fill:#dbeafe,stroke:#5481b5,color:#17365c
-    style C fill:#e1f1e5,stroke:#519368,color:#17462a
-```
+[![ファイルの関係](images/ja/06_files.svg)](images/ja/06_files.svg)
+
+[拡大表示](images/ja/06_files.svg)
 
 ピースコードファイル（JSON）を実装の正本とし、コードファイルと参照用のMDファイルは、そこから自動生成します。
 

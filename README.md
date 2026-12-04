@@ -16,18 +16,9 @@ As AI development rules become more detailed, the cost of enforcing and verifyin
 - Reduced repeated manual or AI-based code verification
 - JavaScript and Java tooling in v18, within the supported reference and converter capabilities
 
-```mermaid
-flowchart TD
-    A[Requirements] --> B[AI-driven detailed design]
-    R[Piece reference files] --> B
-    B --> C[Piece code file - JSON]
-    C --> D[Deterministic code generator]
-    R --> D
-    D --> E[Source code]
-    D --> F[Generated reference documentation]
-    E --> G[Machine validation]
-    G --> H[Required behavior tests]
-```
+[![Hybrid AI-driven development](docs/images/en/00_overview.svg)](docs/images/en/00_overview.svg)
+
+[View full-size diagram](docs/images/en/00_overview.svg)
 
 Identical piece code, references, converter, output settings and execution conditions produce identical source bytes. This does not guarantee that AI design decisions are identical or that generated software is defect-free.
 

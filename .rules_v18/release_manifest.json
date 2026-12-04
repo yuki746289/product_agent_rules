@@ -55,12 +55,12 @@
       "sha256": "7d67a3982eade9430aad5d1d2201739d8655581c541f023433b83953aa931506"
     },
     {
-      "path": "dev/app/rules_app_10_final_confirm.md",
-      "sha256": "ba5ae4b9986c708218a9d7ded638501b130356f7256b18f514da4d3dbbb2ba6d"
-    },
-    {
       "path": "dev/app/rules_app_1_spec.md",
       "sha256": "a6dac74dcddb2bb3094e07818270145119b7dd097e63ee1264a130b12b8c3fe7"
+    },
+    {
+      "path": "dev/app/rules_app_10_final_confirm.md",
+      "sha256": "ba5ae4b9986c708218a9d7ded638501b130356f7256b18f514da4d3dbbb2ba6d"
     },
     {
       "path": "dev/app/rules_app_2_spec_confirm.md",
@@ -119,52 +119,52 @@
       "sha256": "e5d7cfaaffd353364b9c3f2ee7c193ad6721f2d8083a1613d1bc385ee17e1779"
     },
     {
-      "path": "dev/app/rules_app_8_code/rules_app_8_code_css.md",
-      "sha256": "3fc762337591d5460537b20d82072cab9b5e73d81459a7a8d8dfa2a6ed9bc64f"
-    },
-    {
       "path": "dev/app/rules_app_8_code/rules_app_8_code_css_confirm.md",
       "sha256": "4e3e004cfac32e1ee37cfd82c42af36451475e2a2349acf3a92d3c04f00f9b1c"
     },
     {
-      "path": "dev/app/rules_app_8_code/rules_app_8_code_html.md",
-      "sha256": "eb352edb606c91c7e5f59f90bc6306c14de731b25a8fd91a2716331462f86b0a"
+      "path": "dev/app/rules_app_8_code/rules_app_8_code_css.md",
+      "sha256": "3fc762337591d5460537b20d82072cab9b5e73d81459a7a8d8dfa2a6ed9bc64f"
     },
     {
       "path": "dev/app/rules_app_8_code/rules_app_8_code_html_confirm.md",
       "sha256": "c26db4da7fa49890f6763b89b796d39b36a2dbba2afd770cb5e419dae16e5b4b"
     },
     {
-      "path": "dev/app/rules_app_8_code/rules_app_8_code_java.md",
-      "sha256": "f02ce781b7e548735a3cf18703057ed6d7f9e804432a79701db2cbe2db4d57a6"
+      "path": "dev/app/rules_app_8_code/rules_app_8_code_html.md",
+      "sha256": "eb352edb606c91c7e5f59f90bc6306c14de731b25a8fd91a2716331462f86b0a"
     },
     {
       "path": "dev/app/rules_app_8_code/rules_app_8_code_java_confirm.md",
       "sha256": "f87f4bc36953144778f7a4c0f2818006aab7ab4e8a7da3c6440de9fd67c6e6ec"
     },
     {
-      "path": "dev/app/rules_app_8_code/rules_app_8_code_javascript.md",
-      "sha256": "f6198b836a985cdfd8c0477c260e0579ba2c613c109e9a0d883c131bc709d6dc"
+      "path": "dev/app/rules_app_8_code/rules_app_8_code_java.md",
+      "sha256": "f02ce781b7e548735a3cf18703057ed6d7f9e804432a79701db2cbe2db4d57a6"
     },
     {
       "path": "dev/app/rules_app_8_code/rules_app_8_code_javascript_confirm.md",
       "sha256": "09a1091fe6241e05e5eef76c4d707c6f0a91be24a00f5efe3149a39afaff7793"
     },
     {
-      "path": "dev/app/rules_app_8_code/rules_app_8_code_python.md",
-      "sha256": "1cc943eb164ae48a27978e72a2a590e1fd9d1dc6306c2dcf803257a3b4d8d7fe"
+      "path": "dev/app/rules_app_8_code/rules_app_8_code_javascript.md",
+      "sha256": "f6198b836a985cdfd8c0477c260e0579ba2c613c109e9a0d883c131bc709d6dc"
     },
     {
       "path": "dev/app/rules_app_8_code/rules_app_8_code_python_confirm.md",
       "sha256": "497015de8494050ab6bd2922db7c26e984e4a0223250f4423afe1e542d3d854e"
     },
     {
-      "path": "dev/app/rules_app_8_code/rules_app_8_code_sql.md",
-      "sha256": "978e8759e5bb85681883dcbf7be5ff04f58d8b6ef417f6dc29afa9943df41515"
+      "path": "dev/app/rules_app_8_code/rules_app_8_code_python.md",
+      "sha256": "1cc943eb164ae48a27978e72a2a590e1fd9d1dc6306c2dcf803257a3b4d8d7fe"
     },
     {
       "path": "dev/app/rules_app_8_code/rules_app_8_code_sql_confirm.md",
       "sha256": "a090db2fb21c2c4ce54c445527a5a45a4cf5b6f4012ff0292d877432fd6ac0ec"
+    },
+    {
+      "path": "dev/app/rules_app_8_code/rules_app_8_code_sql.md",
+      "sha256": "978e8759e5bb85681883dcbf7be5ff04f58d8b6ef417f6dc29afa9943df41515"
     },
     {
       "path": "dev/app/rules_app_8_code/rules_code_id_confirm.md",
@@ -191,12 +191,12 @@
       "sha256": "8101db1712b55a6c0f9c64eded5beccc09d01b297ecd951c17d94239829feb0c"
     },
     {
-      "path": "dev/batch/rules_batch_10_final_confirm.md",
-      "sha256": "afa074b9a500992eca3c6e5758c031a638ca869d9fe6fbc951ddcba4fe463329"
-    },
-    {
       "path": "dev/batch/rules_batch_1_spec.md",
       "sha256": "6a4784ad78e93af4f6ecac74e8869113772e0e4f50a6b3cbcbe624853d76d390"
+    },
+    {
+      "path": "dev/batch/rules_batch_10_final_confirm.md",
+      "sha256": "afa074b9a500992eca3c6e5758c031a638ca869d9fe6fbc951ddcba4fe463329"
     },
     {
       "path": "dev/batch/rules_batch_2_spec_confirm.md",
@@ -227,52 +227,52 @@
       "sha256": "cbda084e4f28fbca931dda685ec0fd23cbcaa7230bd215bf4d6e4d860de5534b"
     },
     {
-      "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_css.md",
-      "sha256": "32e1b9295bc3f9bc3de95c538e827bd6d9cd924013bc1af5ba66ab17a5547bb9"
-    },
-    {
       "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_css_confirm.md",
       "sha256": "b982b83272ff509ef110ad774f69e5f66c3820ec89911f5019a1eaa25a433c6b"
     },
     {
-      "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_html.md",
-      "sha256": "50ce8f981b4913368f7d18798651fc385d3427246b46bbf09151fef7299ae438"
+      "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_css.md",
+      "sha256": "32e1b9295bc3f9bc3de95c538e827bd6d9cd924013bc1af5ba66ab17a5547bb9"
     },
     {
       "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_html_confirm.md",
       "sha256": "fada0cdd8bf8a977d311bb712df5ba1a4e443a9d9c20fd84d7bf6ac96d94bf50"
     },
     {
-      "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_java.md",
-      "sha256": "efdaaf534a8a801f771655e54adf2f017a47a30c58362ecc3847e033054495f8"
+      "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_html.md",
+      "sha256": "50ce8f981b4913368f7d18798651fc385d3427246b46bbf09151fef7299ae438"
     },
     {
       "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_java_confirm.md",
       "sha256": "698be2a66fd4e4b894d679e4291022b1080fbb8141f01fef8af97d010fe238de"
     },
     {
-      "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_javascript.md",
-      "sha256": "8601d50533dc0e0ef34541f48240561a4b6b4c1f455d7d8a27b0f5ec4b9c274b"
+      "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_java.md",
+      "sha256": "efdaaf534a8a801f771655e54adf2f017a47a30c58362ecc3847e033054495f8"
     },
     {
       "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_javascript_confirm.md",
       "sha256": "dc124e2ebb67cb6d4a1697086baa3153c20cb424158c4a1fbc7d2679e0ac5fea"
     },
     {
-      "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_python.md",
-      "sha256": "5729e0936169b68430c739dee0670e0ff538d6f38abae447d703f1489c98d38c"
+      "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_javascript.md",
+      "sha256": "8601d50533dc0e0ef34541f48240561a4b6b4c1f455d7d8a27b0f5ec4b9c274b"
     },
     {
       "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_python_confirm.md",
       "sha256": "95f33477d48e45a7cc566831e75b6468ba54a029bc341444f4063b88cddfaba6"
     },
     {
-      "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_sql.md",
-      "sha256": "7b86ad80a33d4d4b63eeb931a3ac043ad1bc168557e6096adfbb42bb68e92ef4"
+      "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_python.md",
+      "sha256": "5729e0936169b68430c739dee0670e0ff538d6f38abae447d703f1489c98d38c"
     },
     {
       "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_sql_confirm.md",
       "sha256": "c6c7daa10c041bbcee1024c53473a829d71b079fde23a18d6c3ea5635325df89"
+    },
+    {
+      "path": "dev/batch/rules_batch_8_code/rules_batch_8_code_sql.md",
+      "sha256": "7b86ad80a33d4d4b63eeb931a3ac043ad1bc168557e6096adfbb42bb68e92ef4"
     },
     {
       "path": "dev/batch/rules_batch_9_code_confirm.md",
@@ -295,16 +295,48 @@
       "sha256": "9dfb94fe29d49261a84839e65276e66c1a222c3b938f66e3fd6998c3b1fdb703"
     },
     {
+      "path": "dev/custom/rules_dev_java_pieces.md",
+      "sha256": "0f1a9eced47d8bec91057847b8ddae7dd60000a5fdeb16b7282ca405fb87bc00"
+    },
+    {
       "path": "dev/custom/rules_dev_js_pieces.md",
       "sha256": "6f96a9ede97bbb090812fba9f60c5a9e7a6a9b3ffbadbcfd7a17519714b0b971"
     },
     {
       "path": "dev/custom/rules_dev_pieces.md",
-      "sha256": "50d5b3bba2e895cd1fd6263094f45392b24909181a9e3b2cccd3c0c73cffe3eb"
+      "sha256": "8976a85f3ddadd3b4f2a0462945e9f8f1ddeab99c5e5eaddd2f7c780d80536df"
     },
     {
       "path": "dev/custom/rules_dev_rule_execution.md",
       "sha256": "e042ef03be1235d0e9a5ae80abbf3d2b388816d2f0e6ba3e2d0790dc48d1716e"
+    },
+    {
+      "path": "dev/examples/pieces-java/LibAmountSample.java",
+      "sha256": "838f5cc3b0246032e273ebe15e2c83a762a16ab050543206e6bd53c218d33fb8"
+    },
+    {
+      "path": "dev/examples/pieces-java/LibAmountSample.java.documentation.json",
+      "sha256": "785becdddd4da7f233707ea3da06ac08c5e6b874b6dfd8bc73778037b09f8adb"
+    },
+    {
+      "path": "dev/examples/pieces-java/LibAmountSample.java.pieces.json",
+      "sha256": "f49013f85c0688fbafdcb6e76d101e45c848b77615f90908ffeff4f7c4bb6f7f"
+    },
+    {
+      "path": "dev/examples/pieces-java/LibStoreSample.java",
+      "sha256": "3532b5ee26987c5c0bb10c8879415c243789fa2984d5213a475983ac12691930"
+    },
+    {
+      "path": "dev/examples/pieces-java/LibStoreSample.java.documentation.json",
+      "sha256": "34e2fd5bec1a5e21afacc4a88291889c0d51f4e105bf0130ceceda1baef60363"
+    },
+    {
+      "path": "dev/examples/pieces-java/LibStoreSample.java.pieces.json",
+      "sha256": "4353d16ac5496396bc050f3517ea2737ef352328b6f4ed213216dd650d81ab6e"
+    },
+    {
+      "path": "dev/examples/pieces-java/README.md",
+      "sha256": "90e34989efe4577a0f4e73363bde014d863b8b4235ef713b17f0a24aab5da53c"
     },
     {
       "path": "dev/examples/pieces-js/README.md",
@@ -337,6 +369,58 @@
     {
       "path": "dev/quick_fix/rules_quick_fix_3_code_confirm.md",
       "sha256": "72a9374ec55042865efe9bf5a82670c9c1c5b366edc29ff4e5e5fd85eed76d8a"
+    },
+    {
+      "path": "dev/reference/java/1.0/code/ref_java_code_expression.md",
+      "sha256": "91e104a3550370ef834f68394072684c98ad31617f931590322510701c6a5d52"
+    },
+    {
+      "path": "dev/reference/java/1.0/code/ref_java_code_file.md",
+      "sha256": "181b5e9fd9e48ca55fa461b5cd7a88eb6a4192432a22d0a79fc0bbe4d19362d7"
+    },
+    {
+      "path": "dev/reference/java/1.0/code/ref_java_code_method.md",
+      "sha256": "21a23e2a9461f1b5d07f684d29b12ff886102b377d985b1f007ea397cfeff24f"
+    },
+    {
+      "path": "dev/reference/java/1.0/code/ref_java_code_statement.md",
+      "sha256": "e82805c4c94765d912e0cfba9898f94fda6c0ce1f6cdf493be2237a2a74c5a19"
+    },
+    {
+      "path": "dev/reference/java/1.0/code/ref_java_code_type.md",
+      "sha256": "d8d547ff3cda370eeba909be253829a36f101af3dec73a38d5d74f3f864ef5dc"
+    },
+    {
+      "path": "dev/reference/java/1.0/ref_java_blank_rules.md",
+      "sha256": "99639cdcf64aa91e6f1bd8467383bb4dda59cd8df5ca3bb98b5c682214ab8e47"
+    },
+    {
+      "path": "dev/reference/java/1.0/ref_java_comment.md",
+      "sha256": "f40661c1a46336c01fe7e5cd201f3bfd76061aac260e51b4be5baa90c07690a4"
+    },
+    {
+      "path": "dev/reference/java/1.0/ref_java_design.md",
+      "sha256": "423385931b89ce759570cc86cd554c1fece605d3cb822eb26a5f70711327b47f"
+    },
+    {
+      "path": "dev/reference/java/1.0/ref_java_format.md",
+      "sha256": "43494faf1c454f798ad0005be7d605be1be48a68d99528bb5ed963ec0524cd40"
+    },
+    {
+      "path": "dev/reference/java/1.0/ref_java_layout.md",
+      "sha256": "5d212e9528dad8657b0cf3727299fd71d028257ea16f2abbca99465e6db654ec"
+    },
+    {
+      "path": "dev/reference/java/1.0/ref_java_naming.md",
+      "sha256": "7f1184cf5b1171df2f9150717dc8da7caba103111f58fa88b5f12799de9c2e3f"
+    },
+    {
+      "path": "dev/reference/java/1.0/ref_java_structure.md",
+      "sha256": "ceb3d6d3c3a38ad8bdd6c8a7cb8dc095367a4f75bce9bab071d574b8a77a66d5"
+    },
+    {
+      "path": "dev/reference/java/1.0/reference_manifest.json",
+      "sha256": "bf9a46f1af4e44df3b912137c266fde4c2e6ad31c30227930fda99c8e0039d6c"
     },
     {
       "path": "dev/reference/js/1.0/code/ref_js_code_assign.md",
@@ -415,16 +499,12 @@
       "sha256": "5b712d83d496adeb3a043d6d3823d9cac00c47c986a4708774cd898c9f67b1dd"
     },
     {
-      "path": "dev/reference/js/1.0/structure/ref_js_structure.md",
-      "sha256": "95c7368c8fdd7f4f104394293fde594ed97389c2ccd0fcf93401b83b2f41425e"
+      "path": "dev/reference/js/1.0/structure/ref_js_structure_library_transport.md",
+      "sha256": "55247b642be4cca3e8d88a0783c8e97abd1823b6dce8cfd70be21c7b2b5871f7"
     },
     {
       "path": "dev/reference/js/1.0/structure/ref_js_structure_library.md",
       "sha256": "c78af06e44cea47e3355b803c2b2d66afcc0ed4a3179ce115a59284956e90df7"
-    },
-    {
-      "path": "dev/reference/js/1.0/structure/ref_js_structure_library_transport.md",
-      "sha256": "55247b642be4cca3e8d88a0783c8e97abd1823b6dce8cfd70be21c7b2b5871f7"
     },
     {
       "path": "dev/reference/js/1.0/structure/ref_js_structure_loader.md",
@@ -439,24 +519,28 @@
       "sha256": "49f4b2bb01f172b06890707ea9049417565b7b4dd60d40396132d0db3103860a"
     },
     {
+      "path": "dev/reference/js/1.0/structure/ref_js_structure_server_method.md",
+      "sha256": "0eb25e1ba38ee1f34484f6ef266354966ffcdbf40137335b43de61c34ed2ac94"
+    },
+    {
       "path": "dev/reference/js/1.0/structure/ref_js_structure_server.md",
       "sha256": "e40960a1b720605a0d318cd47a13c907c4571243f071e3bb7dea7d4098248d32"
     },
     {
-      "path": "dev/reference/js/1.0/structure/ref_js_structure_server_method.md",
-      "sha256": "0eb25e1ba38ee1f34484f6ef266354966ffcdbf40137335b43de61c34ed2ac94"
+      "path": "dev/reference/js/1.0/structure/ref_js_structure.md",
+      "sha256": "95c7368c8fdd7f4f104394293fde594ed97389c2ccd0fcf93401b83b2f41425e"
     },
     {
       "path": "dev/reference/js/1.1/reference_manifest.json",
       "sha256": "02a9a539bc919b0b64bc2db54ee415faf20e24b69d70dbc7157a5d2cb0c8cc5b"
     },
     {
-      "path": "dev/reference/js/1.1/structure/ref_js_structure.md",
-      "sha256": "afba360d289583c47f8ce32f4d6cd83a0416cb8219999308888503b7925b7a42"
-    },
-    {
       "path": "dev/reference/js/1.1/structure/ref_js_structure_main_class_facade.md",
       "sha256": "5b3fdb8566cd23fd0b9adced017cba4ad2b55705883c5586c4f5d7b32531842b"
+    },
+    {
+      "path": "dev/reference/js/1.1/structure/ref_js_structure.md",
+      "sha256": "afba360d289583c47f8ce32f4d6cd83a0416cb8219999308888503b7925b7a42"
     },
     {
       "path": "dev/reference/js/1.2/code/ref_js_code_expression.md",
@@ -519,10 +603,6 @@
       "sha256": "15b4011259ba22f350a35247a0720637852bd8b11bfdb7d569ebba56fae85d50"
     },
     {
-      "path": "dev/rules_dev.md",
-      "sha256": "719a1cd29187d5070a8c926f901e6862c2361813e1aad8908cb01c76d77e52f7"
-    },
-    {
       "path": "dev/rules_dev_custom.md",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
@@ -531,16 +611,60 @@
       "sha256": "4e2e8ed23e725bd94720041f9a8d4cffcab8c400255d5f0f3ab8d41f5df4f927"
     },
     {
-      "path": "dev/tools/js-pieces/PIECE_FORMAT.md",
-      "sha256": "19ecb46bb4169b2588195c33376ee6baead70edcdd650c7851fdc7c632b28566"
+      "path": "dev/rules_dev.md",
+      "sha256": "b9f33e22e5840de7ef11f46dac04b09ba1999adb99019c12756dbb5bef0aace5"
     },
     {
-      "path": "dev/tools/js-pieces/README.md",
-      "sha256": "f8da369aed050e3ed89caef714f57d6d8c7c109e40b29aac645fc7038008ed6c"
+      "path": "dev/tools/java-pieces/case-report.cjs",
+      "sha256": "46100b316c8f50f547ee556e52775ab0a6086491f9acdfd3b1a7595bb5828e52"
     },
     {
-      "path": "dev/tools/js-pieces/REPORT_FORMAT.md",
-      "sha256": "ad54e9bc9e884f4344f25a06f8c3dcda8c9f7eabe0a0d6e30893459b5a6c3084"
+      "path": "dev/tools/java-pieces/core.cjs",
+      "sha256": "e5a202e549f6a21f5423e62a2a2aed4b547d0d3c54b5a3b1981eb567291fa062"
+    },
+    {
+      "path": "dev/tools/java-pieces/data/capabilities.json",
+      "sha256": "0692ee95dba7d1453956c6c12a26eb79fbcba744bc778947107b6f48cd020c10"
+    },
+    {
+      "path": "dev/tools/java-pieces/documentation.cjs",
+      "sha256": "276d5af18e806229d670c50694d12422187aa123765143dc5ed53443a6c49eb1"
+    },
+    {
+      "path": "dev/tools/java-pieces/java-pieces.cjs",
+      "sha256": "72c6bc6e3b056c4c46c9ca186aaa8b0a6e9b98cfdf5541aa2d2a1ba861f37f61"
+    },
+    {
+      "path": "dev/tools/java-pieces/JavaAudit.java",
+      "sha256": "9d52027b1fe889d823c4f01cf0071dcb5257023cbad6790f4fe4241524169afc"
+    },
+    {
+      "path": "dev/tools/java-pieces/README.md",
+      "sha256": "6276099361d1fe7e342e006e617c1fe1d1dbbbe9b9e4e341cf8d43208a69dbde"
+    },
+    {
+      "path": "dev/tools/java-pieces/REPORT_FORMAT.md",
+      "sha256": "bb216886fcc1052da19a5b966dd68978fe3501025af937213cb92061fc7cdf5b"
+    },
+    {
+      "path": "dev/tools/java-pieces/sample-models.cjs",
+      "sha256": "7e875426386a254c0927d59d0a45f8d71027d4efdacb9f79549ba57220f7e9f8"
+    },
+    {
+      "path": "dev/tools/java-pieces/schema.cjs",
+      "sha256": "1d88d4129c9c1b30ef578e5d605694608d6d4de0f266c9e3e43aa680330a48da"
+    },
+    {
+      "path": "dev/tools/java-pieces/test-report.cjs",
+      "sha256": "c1d5be98f2d1be012b1b6dca47fa46ac9ac6dfef716cb8ecc002fa51edcd359d"
+    },
+    {
+      "path": "dev/tools/java-pieces/test.cjs",
+      "sha256": "e14c5eb7f376ba2e814eec788f0b64beaf11ff25b04d87bd99f3b7cb844d68f5"
+    },
+    {
+      "path": "dev/tools/java-pieces/update.cjs",
+      "sha256": "a236a993d2ce87017ad1a683bff5bf1db3dd89f315658db34c460b004ec02ae4"
     },
     {
       "path": "dev/tools/js-pieces/data/capabilities.json",
@@ -589,6 +713,18 @@
     {
       "path": "dev/tools/js-pieces/lib/validate.cjs",
       "sha256": "9b57587fd77f4655f2f36723872bcea3219a2b0c8166d36e72c62cd734bfe4c4"
+    },
+    {
+      "path": "dev/tools/js-pieces/PIECE_FORMAT.md",
+      "sha256": "19ecb46bb4169b2588195c33376ee6baead70edcdd650c7851fdc7c632b28566"
+    },
+    {
+      "path": "dev/tools/js-pieces/README.md",
+      "sha256": "f8da369aed050e3ed89caef714f57d6d8c7c109e40b29aac645fc7038008ed6c"
+    },
+    {
+      "path": "dev/tools/js-pieces/REPORT_FORMAT.md",
+      "sha256": "ad54e9bc9e884f4344f25a06f8c3dcda8c9f7eabe0a0d6e30893459b5a6c3084"
     },
     {
       "path": "dev/tools/js-pieces/test/portable.cjs",
@@ -702,6 +838,307 @@
       },
       "wholeFileGenerationMatch": true,
       "modelAndCodeMatchSource": true
+    },
+    "java": {
+      "packagingStatus": "verified-with-known-environment-issue",
+      "converterTests": {
+        "pass": 39,
+        "fail": 0,
+        "skipped": 0
+      },
+      "execution": {
+        "checks": 58,
+        "fail": 0
+      },
+      "compiledClasses": 41,
+      "classFilesWritten": 0,
+      "workflowTests": {
+        "runs": [
+          {
+            "report": "java-workflow-report.json",
+            "summary": {
+              "pass": 16,
+              "fail": 1
+            },
+            "toolFiles": [
+              {
+                "path": ".rules/dev/tools/js-pieces/lib/documentation.cjs",
+                "sha256": "9c95afbdadc7d71d03fb315b530712f5a83a867bda1a833239b07f6f6192e0ea"
+              },
+              {
+                "path": ".rules/dev/tools/js-pieces/lib/io.cjs",
+                "sha256": "e839ad56df56396035cb07d9ee33ff49970db61eef2d79f9b85bd7ea26444a54"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/JavaAudit.java",
+                "sha256": "9d52027b1fe889d823c4f01cf0071dcb5257023cbad6790f4fe4241524169afc"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/case-report.cjs",
+                "sha256": "46100b316c8f50f547ee556e52775ab0a6086491f9acdfd3b1a7595bb5828e52"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/core.cjs",
+                "sha256": "e5a202e549f6a21f5423e62a2a2aed4b547d0d3c54b5a3b1981eb567291fa062"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/data/capabilities.json",
+                "sha256": "0692ee95dba7d1453956c6c12a26eb79fbcba744bc778947107b6f48cd020c10"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/documentation.cjs",
+                "sha256": "276d5af18e806229d670c50694d12422187aa123765143dc5ed53443a6c49eb1"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/java-pieces.cjs",
+                "sha256": "72c6bc6e3b056c4c46c9ca186aaa8b0a6e9b98cfdf5541aa2d2a1ba861f37f61"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/schema.cjs",
+                "sha256": "1d88d4129c9c1b30ef578e5d605694608d6d4de0f266c9e3e43aa680330a48da"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/update.cjs",
+                "sha256": "a236a993d2ce87017ad1a683bff5bf1db3dd89f315658db34c460b004ec02ae4"
+              }
+            ],
+            "test": {
+              "path": ".rules/dev/tools/java-pieces/test-report.cjs",
+              "sha256": "c1d5be98f2d1be012b1b6dca47fa46ac9ac6dfef716cb8ecc002fa51edcd359d"
+            }
+          },
+          {
+            "report": "java-workflow-report-retry.json",
+            "summary": {
+              "pass": 16,
+              "fail": 1
+            },
+            "toolFiles": [
+              {
+                "path": ".rules/dev/tools/js-pieces/lib/documentation.cjs",
+                "sha256": "9c95afbdadc7d71d03fb315b530712f5a83a867bda1a833239b07f6f6192e0ea"
+              },
+              {
+                "path": ".rules/dev/tools/js-pieces/lib/io.cjs",
+                "sha256": "e839ad56df56396035cb07d9ee33ff49970db61eef2d79f9b85bd7ea26444a54"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/JavaAudit.java",
+                "sha256": "9d52027b1fe889d823c4f01cf0071dcb5257023cbad6790f4fe4241524169afc"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/case-report.cjs",
+                "sha256": "46100b316c8f50f547ee556e52775ab0a6086491f9acdfd3b1a7595bb5828e52"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/core.cjs",
+                "sha256": "e5a202e549f6a21f5423e62a2a2aed4b547d0d3c54b5a3b1981eb567291fa062"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/data/capabilities.json",
+                "sha256": "0692ee95dba7d1453956c6c12a26eb79fbcba744bc778947107b6f48cd020c10"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/documentation.cjs",
+                "sha256": "276d5af18e806229d670c50694d12422187aa123765143dc5ed53443a6c49eb1"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/java-pieces.cjs",
+                "sha256": "72c6bc6e3b056c4c46c9ca186aaa8b0a6e9b98cfdf5541aa2d2a1ba861f37f61"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/schema.cjs",
+                "sha256": "1d88d4129c9c1b30ef578e5d605694608d6d4de0f266c9e3e43aa680330a48da"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/update.cjs",
+                "sha256": "a236a993d2ce87017ad1a683bff5bf1db3dd89f315658db34c460b004ec02ae4"
+              }
+            ],
+            "test": {
+              "path": ".rules/dev/tools/java-pieces/test-report.cjs",
+              "sha256": "c1d5be98f2d1be012b1b6dca47fa46ac9ac6dfef716cb8ecc002fa51edcd359d"
+            }
+          },
+          {
+            "report": "java-workflow-report-final.json",
+            "summary": {
+              "pass": 15,
+              "fail": 2
+            },
+            "toolFiles": [
+              {
+                "path": ".rules/dev/tools/js-pieces/lib/documentation.cjs",
+                "sha256": "9c95afbdadc7d71d03fb315b530712f5a83a867bda1a833239b07f6f6192e0ea"
+              },
+              {
+                "path": ".rules/dev/tools/js-pieces/lib/io.cjs",
+                "sha256": "e839ad56df56396035cb07d9ee33ff49970db61eef2d79f9b85bd7ea26444a54"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/JavaAudit.java",
+                "sha256": "9d52027b1fe889d823c4f01cf0071dcb5257023cbad6790f4fe4241524169afc"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/case-report.cjs",
+                "sha256": "46100b316c8f50f547ee556e52775ab0a6086491f9acdfd3b1a7595bb5828e52"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/core.cjs",
+                "sha256": "e5a202e549f6a21f5423e62a2a2aed4b547d0d3c54b5a3b1981eb567291fa062"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/data/capabilities.json",
+                "sha256": "0692ee95dba7d1453956c6c12a26eb79fbcba744bc778947107b6f48cd020c10"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/documentation.cjs",
+                "sha256": "276d5af18e806229d670c50694d12422187aa123765143dc5ed53443a6c49eb1"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/java-pieces.cjs",
+                "sha256": "72c6bc6e3b056c4c46c9ca186aaa8b0a6e9b98cfdf5541aa2d2a1ba861f37f61"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/schema.cjs",
+                "sha256": "1d88d4129c9c1b30ef578e5d605694608d6d4de0f266c9e3e43aa680330a48da"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/update.cjs",
+                "sha256": "a236a993d2ce87017ad1a683bff5bf1db3dd89f315658db34c460b004ec02ae4"
+              }
+            ],
+            "test": {
+              "path": ".rules/dev/tools/java-pieces/test-report.cjs",
+              "sha256": "c1d5be98f2d1be012b1b6dca47fa46ac9ac6dfef716cb8ecc002fa51edcd359d"
+            }
+          },
+          {
+            "report": "java-workflow-report-quiescent.json",
+            "summary": {
+              "pass": 17,
+              "fail": 0
+            },
+            "toolFiles": [
+              {
+                "path": ".rules/dev/tools/js-pieces/lib/documentation.cjs",
+                "sha256": "9c95afbdadc7d71d03fb315b530712f5a83a867bda1a833239b07f6f6192e0ea"
+              },
+              {
+                "path": ".rules/dev/tools/js-pieces/lib/io.cjs",
+                "sha256": "e839ad56df56396035cb07d9ee33ff49970db61eef2d79f9b85bd7ea26444a54"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/JavaAudit.java",
+                "sha256": "9d52027b1fe889d823c4f01cf0071dcb5257023cbad6790f4fe4241524169afc"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/case-report.cjs",
+                "sha256": "46100b316c8f50f547ee556e52775ab0a6086491f9acdfd3b1a7595bb5828e52"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/core.cjs",
+                "sha256": "e5a202e549f6a21f5423e62a2a2aed4b547d0d3c54b5a3b1981eb567291fa062"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/data/capabilities.json",
+                "sha256": "0692ee95dba7d1453956c6c12a26eb79fbcba744bc778947107b6f48cd020c10"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/documentation.cjs",
+                "sha256": "276d5af18e806229d670c50694d12422187aa123765143dc5ed53443a6c49eb1"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/java-pieces.cjs",
+                "sha256": "72c6bc6e3b056c4c46c9ca186aaa8b0a6e9b98cfdf5541aa2d2a1ba861f37f61"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/schema.cjs",
+                "sha256": "1d88d4129c9c1b30ef578e5d605694608d6d4de0f266c9e3e43aa680330a48da"
+              },
+              {
+                "path": ".rules/dev/tools/java-pieces/update.cjs",
+                "sha256": "a236a993d2ce87017ad1a683bff5bf1db3dd89f315658db34c460b004ec02ae4"
+              }
+            ],
+            "test": {
+              "path": ".rules/dev/tools/java-pieces/test-report.cjs",
+              "sha256": "c1d5be98f2d1be012b1b6dca47fa46ac9ac6dfef716cb8ecc002fa51edcd359d"
+            }
+          }
+        ],
+        "cases": 17,
+        "observedPassingCases": 17,
+        "allCasesPassInSingleRun": true,
+        "saveFailures": 4
+      },
+      "knownIssue": "Windows directory publish rename intermittently returns EPERM. Failed pending outputs remain intact. Cause is unconfirmed; no retry/copy fallback was added.",
+      "wholeFileSamplesMatch": true,
+      "modelCodeAndContractsMatchSource": true,
+      "referenceManifestSha256": "bf9a46f1af4e44df3b912137c266fde4c2e6ad31c30227930fda99c8e0039d6c",
+      "converterFiles": [
+        {
+          "path": ".rules/dev/tools/js-pieces/lib/documentation.cjs",
+          "sha256": "9c95afbdadc7d71d03fb315b530712f5a83a867bda1a833239b07f6f6192e0ea"
+        },
+        {
+          "path": ".rules/dev/tools/js-pieces/lib/io.cjs",
+          "sha256": "e839ad56df56396035cb07d9ee33ff49970db61eef2d79f9b85bd7ea26444a54"
+        },
+        {
+          "path": ".rules/dev/tools/java-pieces/JavaAudit.java",
+          "sha256": "9d52027b1fe889d823c4f01cf0071dcb5257023cbad6790f4fe4241524169afc"
+        },
+        {
+          "path": ".rules/dev/tools/java-pieces/case-report.cjs",
+          "sha256": "46100b316c8f50f547ee556e52775ab0a6086491f9acdfd3b1a7595bb5828e52"
+        },
+        {
+          "path": ".rules/dev/tools/java-pieces/core.cjs",
+          "sha256": "e5a202e549f6a21f5423e62a2a2aed4b547d0d3c54b5a3b1981eb567291fa062"
+        },
+        {
+          "path": ".rules/dev/tools/java-pieces/data/capabilities.json",
+          "sha256": "0692ee95dba7d1453956c6c12a26eb79fbcba744bc778947107b6f48cd020c10"
+        },
+        {
+          "path": ".rules/dev/tools/java-pieces/documentation.cjs",
+          "sha256": "276d5af18e806229d670c50694d12422187aa123765143dc5ed53443a6c49eb1"
+        },
+        {
+          "path": ".rules/dev/tools/java-pieces/java-pieces.cjs",
+          "sha256": "72c6bc6e3b056c4c46c9ca186aaa8b0a6e9b98cfdf5541aa2d2a1ba861f37f61"
+        },
+        {
+          "path": ".rules/dev/tools/java-pieces/schema.cjs",
+          "sha256": "1d88d4129c9c1b30ef578e5d605694608d6d4de0f266c9e3e43aa680330a48da"
+        },
+        {
+          "path": ".rules/dev/tools/java-pieces/update.cjs",
+          "sha256": "a236a993d2ce87017ad1a683bff5bf1db3dd89f315658db34c460b004ec02ae4"
+        },
+        {
+          "path": ".rules/dev/tools/java-pieces/test.cjs",
+          "sha256": "e14c5eb7f376ba2e814eec788f0b64beaf11ff25b04d87bd99f3b7cb844d68f5"
+        },
+        {
+          "path": ".rules/dev/tools/java-pieces/sample-models.cjs",
+          "sha256": "7e875426386a254c0927d59d0a45f8d71027d4efdacb9f79549ba57220f7e9f8"
+        }
+      ]
     }
+  },
+  "java": {
+    "referenceCollection": "1.0",
+    "definitions": 68,
+    "referenceMarkdownFiles": 12,
+    "converterVersion": "1.1.0",
+    "runtime": "Node.js 24; JDK 21+",
+    "sourceRelease": 14,
+    "examples": [
+      "LibAmountSample",
+      "LibStoreSample"
+    ],
+    "applicationScope": "Project-defined product source files; no universal src/main exclusion"
   }
 }

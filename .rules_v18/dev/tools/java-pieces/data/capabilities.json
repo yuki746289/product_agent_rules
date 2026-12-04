@@ -1,0 +1,7 @@
+{
+  "format": "java-piece-capabilities",
+  "version": 1,
+  "collections": {
+    ".rules/dev/reference/java/1.0/reference_manifest.json": "bf9a46f1af4e44df3b912137c266fde4c2e6ad31c30227930fda99c8e0039d6c"
+  }
+}

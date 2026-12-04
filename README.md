@@ -25,16 +25,16 @@ AI エージェント向けの開発・確認ルールを管理するための�
 
 ## v18：ピース管理と自動生成
 
-v17を保持してv18を新規作成しました。全開発区分の製品コードで、ファイル全体のピースJSONを正本とし、コードと参照MDを完全自動生成する方式を標準にします。現在の同梱対応言語はJavaScriptです。未対応の言語・構文は不足として扱います。
+v17を保持してv18を新規作成しました。全開発区分の製品コードで、ファイル全体のピースJSONを正本とし、コードと参照MDを完全自動生成する方式を標準にします。現在の同梱対応言語はJavaScriptとJavaです。未対応の言語・構文は不足として扱います。
 
 - 手順6〜7は仕様判断・ピース選択・入力・変更影響を確定し、同じ完成コード・全要素を二重入力しません。
 - 手順8〜9は機械検証・反映照合・必要な実試験を対応付け、生成コードの全行再読を原則不要とします。
 - 手順10は有効な各工程結果の集約で完了判定し、同じ検査を繰り返しません。未確認・失効・不合格を合格にしません。
 - 関数一覧・変更一覧・確認表・最終集約表を実データから生成します。承認済みの工程はその範囲で続行し、新しい判断・不整合・失敗・指定停止点では停止します。
 
-[ピース共通運用](.rules_v18/dev/custom/rules_dev_pieces.md)、[JS規則](.rules_v18/dev/custom/rules_dev_js_pieces.md)、[同梱変換器1.1.0](.rules_v18/dev/tools/js-pieces/README.md)、[変更・確認記録](修正_v18.md)を参照してください。
+[ピース共通運用](.rules_v18/dev/custom/rules_dev_pieces.md)、[JS規則](.rules_v18/dev/custom/rules_dev_js_pieces.md)、[JS変換器1.1.0](.rules_v18/dev/tools/js-pieces/README.md)、[Java規則](.rules_v18/dev/custom/rules_dev_java_pieces.md)、[Java変換器1.1.0](.rules_v18/dev/tools/java-pieces/README.md)、[変更・確認記録](修正_v18.md)を参照してください。
 
-配布用dev/rules_dev_custom.mdは空のままです。JSリファレンスは採用集合1.7とその依存版を同梱し、ID・版・SHAを保持します。コード生成の合格だけで仕様判断・機能・連携・ブラウザの合格にはしません。
+配布用dev/rules_dev_custom.mdは空のままです。JSリファレンスは採用集合1.7とその依存版を同梱し、ID・版・SHAを保持します。Javaは参照集合1.0の12 MD・68定義、変換器・更新処理・工程資料生成と[独立サンプル2組](.rules_v18/dev/examples/pieces-java/README.md)を同梱します。Java変換器の対応構文はrelease 14です。コード生成の合格だけで仕様判断・機能・連携・ブラウザの合格にはしません。
 
 旧v17は[当時の変更記録](修正_v17.md)とルールセットを保持します。v17までの全行目視・証跡帳票の規定は、v18ではピース共通運用による読替えを優先します。
 
@@ -51,7 +51,7 @@ v16では追補として、確認記録、CSS規約、設計ID、画面比較お
 - ファイル読込・構造解析は共有し、実検査結果から記録を生成します。静的・実行/ブラウザ・全体最終は別々に判定し、未実施を合格へ読み替えません。
 - 共通の実行・安全ルールは`dev/custom/rules_dev_rule_execution.md`と`dev/custom/rules_dev_file_operation.md`に同梱し、`dev/rules_dev.md`から必ず参照します。`dev/rules_dev_custom.md`は空のまま維持し、取り込み先の固有設定を保持します。
 - 既存の言語別規約にあるWebContent等のパス・クラス構成は例です。実配置、サイト正式名称、URL、環境および追加規約は取り込み先の承認済み仕様・カスタム規約で対応付けます。
-- `scripts/document/code-id-confirm-check.js`等の従来検査器は同梱していません。JSピース変換・一覧/確認表生成はdev/tools/js-piecesに同梱しています。コマンド例は別途導入・回帰確認した対応ツール向けです。導入契約は[共通コード確認ルール](.rules_v18/dev/app/rules_app_8_code/rules_code_id_confirm.md)を参照してください。未導入・未実行を合格にしません。
+- `scripts/document/code-id-confirm-check.js`等の従来検査器は同梱していません。JSピース変換・一覧/確認表生成はdev/tools/js-pieces、Java用はdev/tools/java-piecesに同梱しています。コマンド例は別途導入・回帰確認した対応ツール向けです。導入契約は[共通コード確認ルール](.rules_v18/dev/app/rules_app_8_code/rules_code_id_confirm.md)を参照してください。未導入・未実行を合格にしません。
 - レールビュー固有の設定、案件成果物、製品コードおよび作業ログは今回の反映対象に含めません。
 
 ## 使用方法

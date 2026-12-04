@@ -1,0 +1,825 @@
+{
+  "format": "java-pieces",
+  "formatVersion": "1.0",
+  "language": "java",
+  "structure": "library",
+  "target": {
+    "path": ".rules/dev/examples/pieces-java/LibStoreSample.java",
+    "encoding": "utf-8",
+    "lineEnding": "LF",
+    "finalNewline": true,
+    "release": 14
+  },
+  "references": {
+    "manifestPath": ".rules/dev/reference/java/1.0/reference_manifest.json",
+    "manifestSha256": "bf9a46f1af4e44df3b912137c266fde4c2e6ad31c30227930fda99c8e0039d6c"
+  },
+  "definitions": [
+    {
+      "id": "TStringName",
+      "kind": "qualified",
+      "value": "String"
+    },
+    {
+      "id": "TIntegerName",
+      "kind": "qualified",
+      "value": "Integer"
+    },
+    {
+      "id": "TIntName",
+      "kind": "qualified",
+      "value": "int"
+    },
+    {
+      "id": "TVoidName",
+      "kind": "qualified",
+      "value": "void"
+    },
+    {
+      "id": "TMapBaseName",
+      "kind": "qualified",
+      "value": "java.util.Map"
+    },
+    {
+      "id": "THashMapBaseName",
+      "kind": "qualified",
+      "value": "java.util.HashMap"
+    },
+    {
+      "id": "FieldName",
+      "kind": "identifier",
+      "value": "mapAmount"
+    },
+    {
+      "id": "CInitMeaning",
+      "kind": "meaning",
+      "value": "初期化"
+    },
+    {
+      "id": "DConstructorName",
+      "kind": "identifier",
+      "value": "LibStoreSample"
+    },
+    {
+      "id": "CConstructorMeaning",
+      "kind": "meaning",
+      "value": "初期化"
+    },
+    {
+      "id": "KeyName",
+      "kind": "identifier",
+      "value": "key"
+    },
+    {
+      "id": "InputAmountName",
+      "kind": "identifier",
+      "value": "amount"
+    },
+    {
+      "id": "EPutName",
+      "kind": "identifier",
+      "value": "put"
+    },
+    {
+      "id": "CPutMeaning",
+      "kind": "meaning",
+      "value": "登録"
+    },
+    {
+      "id": "CPutItemMeaning",
+      "kind": "meaning",
+      "value": "金額"
+    },
+    {
+      "id": "RegistName",
+      "kind": "identifier",
+      "value": "registAmount"
+    },
+    {
+      "id": "CRegistMeaning",
+      "kind": "meaning",
+      "value": "金額登録"
+    },
+    {
+      "id": "GetKeyName",
+      "kind": "identifier",
+      "value": "key"
+    },
+    {
+      "id": "EGetName",
+      "kind": "identifier",
+      "value": "get"
+    },
+    {
+      "id": "ObtainedName",
+      "kind": "identifier",
+      "value": "amount"
+    },
+    {
+      "id": "CGetMeaning",
+      "kind": "meaning",
+      "value": "金額取得"
+    },
+    {
+      "id": "EZeroValue",
+      "kind": "integer",
+      "value": 0
+    },
+    {
+      "id": "CGuardMeaning",
+      "kind": "meaning",
+      "value": "金額が未登録"
+    },
+    {
+      "id": "CDefaultMeaning",
+      "kind": "meaning",
+      "value": "既定金額設定"
+    },
+    {
+      "id": "CReturnMeaning",
+      "kind": "meaning",
+      "value": "金額返却"
+    },
+    {
+      "id": "SelectName",
+      "kind": "identifier",
+      "value": "selectAmount"
+    },
+    {
+      "id": "CSelectMeaning",
+      "kind": "meaning",
+      "value": "金額取得"
+    },
+    {
+      "id": "ClassName",
+      "kind": "identifier",
+      "value": "LibStoreSample"
+    },
+    {
+      "id": "ClassCommentMeaning",
+      "kind": "meaning",
+      "value": "金額保持ライブラリ"
+    },
+    {
+      "id": "PackageName",
+      "kind": "qualified",
+      "value": "examples.piecesjava"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "TString",
+      "ref": "java_type_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "TStringName"
+      }
+    },
+    {
+      "id": "TInteger",
+      "ref": "java_type_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "TIntegerName"
+      }
+    },
+    {
+      "id": "TInt",
+      "ref": "java_type_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "TIntName"
+      }
+    },
+    {
+      "id": "TVoid",
+      "ref": "java_type_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "TVoidName"
+      }
+    },
+    {
+      "id": "TMapBase",
+      "ref": "java_type_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "TMapBaseName"
+      }
+    },
+    {
+      "id": "TMap",
+      "ref": "java_type_generic_001",
+      "version": "1.0",
+      "slots": {
+        "base": "TMapBase",
+        "arguments": [
+          "TString",
+          "TInteger"
+        ]
+      }
+    },
+    {
+      "id": "THashMapBase",
+      "ref": "java_type_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "THashMapBaseName"
+      }
+    },
+    {
+      "id": "THashMap",
+      "ref": "java_type_generic_001",
+      "version": "1.0",
+      "slots": {
+        "base": "THashMapBase",
+        "arguments": [
+          "TString",
+          "TInteger"
+        ]
+      }
+    },
+    {
+      "id": "Field",
+      "ref": "java_variable_001",
+      "version": "1.0",
+      "slots": {
+        "type": "TMap",
+        "name": "FieldName",
+        "modifiers": [
+          "private"
+        ],
+        "value": null
+      }
+    },
+    {
+      "id": "EThis",
+      "ref": "java_this_001",
+      "version": "1.0",
+      "slots": {}
+    },
+    {
+      "id": "EField",
+      "ref": "java_member_001",
+      "version": "1.0",
+      "slots": {
+        "receiver": "EThis",
+        "name": "FieldName"
+      }
+    },
+    {
+      "id": "ENew",
+      "ref": "java_new_001",
+      "version": "1.0",
+      "slots": {
+        "type": "THashMap",
+        "arguments": [],
+        "layout": "inline",
+        "anonymousBody": null
+      }
+    },
+    {
+      "id": "EInit",
+      "ref": "java_assign_001",
+      "version": "1.0",
+      "slots": {
+        "target": "EField",
+        "operator": "=",
+        "value": "ENew"
+      }
+    },
+    {
+      "id": "Init",
+      "ref": "java_statement_001",
+      "version": "1.0",
+      "slots": {
+        "expression": "EInit"
+      }
+    },
+    {
+      "id": "CInit",
+      "ref": "java_comment_process_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CInitMeaning"
+      }
+    },
+    {
+      "id": "ConstructorBody",
+      "ref": "java_block_001",
+      "version": "1.0",
+      "slots": {
+        "items": [
+          "Init"
+        ],
+        "boundaries": [
+          {
+            "ref": "java_blank_none_001",
+            "version": "1.0",
+            "count": 0
+          },
+          {
+            "ref": "java_blank_none_001",
+            "version": "1.0",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Constructor",
+      "ref": "java_constructor_001",
+      "version": "1.0",
+      "slots": {
+        "name": "DConstructorName",
+        "modifiers": [
+          "public"
+        ],
+        "annotations": [],
+        "parameters": [],
+        "throws": [],
+        "parameterLayout": "inline",
+        "body": "ConstructorBody"
+      }
+    },
+    {
+      "id": "CConstructor",
+      "ref": "java_comment_function_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CConstructorMeaning",
+        "style": "library"
+      }
+    },
+    {
+      "id": "Key",
+      "ref": "java_parameter_001",
+      "version": "1.0",
+      "slots": {
+        "type": "TString",
+        "name": "KeyName",
+        "final": false,
+        "varargs": false,
+        "annotations": []
+      }
+    },
+    {
+      "id": "InputAmount",
+      "ref": "java_parameter_001",
+      "version": "1.0",
+      "slots": {
+        "type": "TInt",
+        "name": "InputAmountName",
+        "final": false,
+        "varargs": false,
+        "annotations": []
+      }
+    },
+    {
+      "id": "EKey",
+      "ref": "java_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "KeyName"
+      }
+    },
+    {
+      "id": "EInput",
+      "ref": "java_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "InputAmountName"
+      }
+    },
+    {
+      "id": "EPutMember",
+      "ref": "java_member_001",
+      "version": "1.0",
+      "slots": {
+        "receiver": "EField",
+        "name": "EPutName"
+      }
+    },
+    {
+      "id": "EPut",
+      "ref": "java_call_001",
+      "version": "1.0",
+      "slots": {
+        "callee": "EPutMember",
+        "arguments": [
+          "EKey",
+          "EInput"
+        ],
+        "layout": "inline"
+      }
+    },
+    {
+      "id": "Put",
+      "ref": "java_statement_001",
+      "version": "1.0",
+      "slots": {
+        "expression": "EPut"
+      }
+    },
+    {
+      "id": "CPut",
+      "ref": "java_comment_process_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CPutMeaning"
+      }
+    },
+    {
+      "id": "CPutItem",
+      "ref": "java_comment_process_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CPutItemMeaning"
+      }
+    },
+    {
+      "id": "RegistBody",
+      "ref": "java_block_001",
+      "version": "1.0",
+      "slots": {
+        "items": [
+          "Put"
+        ],
+        "boundaries": [
+          {
+            "ref": "java_blank_none_001",
+            "version": "1.0",
+            "count": 0
+          },
+          {
+            "ref": "java_blank_none_001",
+            "version": "1.0",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Regist",
+      "ref": "java_method_001",
+      "version": "1.0",
+      "slots": {
+        "name": "RegistName",
+        "modifiers": [
+          "public"
+        ],
+        "annotations": [],
+        "typeParameters": [],
+        "returns": "TVoid",
+        "parameters": [
+          "Key",
+          "InputAmount"
+        ],
+        "throws": [],
+        "parameterLayout": "multiline",
+        "body": "RegistBody"
+      }
+    },
+    {
+      "id": "CRegist",
+      "ref": "java_comment_function_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CRegistMeaning",
+        "style": "library"
+      }
+    },
+    {
+      "id": "GetKey",
+      "ref": "java_parameter_001",
+      "version": "1.0",
+      "slots": {
+        "type": "TString",
+        "name": "GetKeyName",
+        "final": false,
+        "varargs": false,
+        "annotations": []
+      }
+    },
+    {
+      "id": "EGetKey",
+      "ref": "java_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "GetKeyName"
+      }
+    },
+    {
+      "id": "EGetMember",
+      "ref": "java_member_001",
+      "version": "1.0",
+      "slots": {
+        "receiver": "EField",
+        "name": "EGetName"
+      }
+    },
+    {
+      "id": "EGet",
+      "ref": "java_call_001",
+      "version": "1.0",
+      "slots": {
+        "callee": "EGetMember",
+        "arguments": [
+          "EGetKey"
+        ],
+        "layout": "inline"
+      }
+    },
+    {
+      "id": "Obtained",
+      "ref": "java_variable_001",
+      "version": "1.0",
+      "slots": {
+        "type": "TInteger",
+        "name": "ObtainedName",
+        "modifiers": [],
+        "value": "EGet"
+      }
+    },
+    {
+      "id": "EObtained",
+      "ref": "java_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "ObtainedName"
+      }
+    },
+    {
+      "id": "CGet",
+      "ref": "java_comment_process_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CGetMeaning"
+      }
+    },
+    {
+      "id": "ENull",
+      "ref": "java_null_001",
+      "version": "1.0",
+      "slots": {}
+    },
+    {
+      "id": "ENullCheck",
+      "ref": "java_binary_001",
+      "version": "1.0",
+      "slots": {
+        "left": "EObtained",
+        "operator": "==",
+        "right": "ENull"
+      }
+    },
+    {
+      "id": "EZero",
+      "ref": "java_literal_integer_001",
+      "version": "1.0",
+      "slots": {
+        "value": "EZeroValue"
+      }
+    },
+    {
+      "id": "EDefault",
+      "ref": "java_assign_001",
+      "version": "1.0",
+      "slots": {
+        "target": "EObtained",
+        "operator": "=",
+        "value": "EZero"
+      }
+    },
+    {
+      "id": "Default",
+      "ref": "java_statement_001",
+      "version": "1.0",
+      "slots": {
+        "expression": "EDefault"
+      }
+    },
+    {
+      "id": "IfDefault",
+      "ref": "java_if_single_001",
+      "version": "1.0",
+      "slots": {
+        "condition": "ENullCheck",
+        "then": "Default"
+      }
+    },
+    {
+      "id": "CGuard",
+      "ref": "java_comment_condition_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CGuardMeaning"
+      }
+    },
+    {
+      "id": "CDefault",
+      "ref": "java_comment_process_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CDefaultMeaning"
+      }
+    },
+    {
+      "id": "Return",
+      "ref": "java_return_001",
+      "version": "1.0",
+      "slots": {
+        "value": "EObtained"
+      }
+    },
+    {
+      "id": "CReturn",
+      "ref": "java_comment_process_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CReturnMeaning"
+      }
+    },
+    {
+      "id": "SelectBody",
+      "ref": "java_block_001",
+      "version": "1.0",
+      "slots": {
+        "items": [
+          "Obtained",
+          "IfDefault",
+          "Return"
+        ],
+        "boundaries": [
+          {
+            "ref": "java_blank_unit_001",
+            "version": "1.0",
+            "count": 1
+          },
+          {
+            "ref": "java_blank_unit_001",
+            "version": "1.0",
+            "count": 1
+          },
+          {
+            "ref": "java_blank_unit_001",
+            "version": "1.0",
+            "count": 1
+          },
+          {
+            "ref": "java_blank_none_001",
+            "version": "1.0",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Select",
+      "ref": "java_method_001",
+      "version": "1.0",
+      "slots": {
+        "name": "SelectName",
+        "modifiers": [
+          "public"
+        ],
+        "annotations": [],
+        "typeParameters": [],
+        "returns": "TInt",
+        "parameters": [
+          "GetKey"
+        ],
+        "throws": [],
+        "parameterLayout": "inline",
+        "body": "SelectBody"
+      }
+    },
+    {
+      "id": "CSelect",
+      "ref": "java_comment_function_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CSelectMeaning",
+        "style": "library"
+      }
+    },
+    {
+      "id": "ClassBody",
+      "ref": "java_block_001",
+      "version": "1.0",
+      "slots": {
+        "items": [
+          "Field",
+          "Constructor",
+          "Regist",
+          "Select"
+        ],
+        "boundaries": [
+          {
+            "ref": "java_blank_none_001",
+            "version": "1.0",
+            "count": 0
+          },
+          {
+            "ref": "java_blank_section_001",
+            "version": "1.0",
+            "count": 2
+          },
+          {
+            "ref": "java_blank_section_001",
+            "version": "1.0",
+            "count": 2
+          },
+          {
+            "ref": "java_blank_section_001",
+            "version": "1.0",
+            "count": 2
+          },
+          {
+            "ref": "java_blank_none_001",
+            "version": "1.0",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Class",
+      "ref": "java_class_001",
+      "version": "1.0",
+      "slots": {
+        "name": "ClassName",
+        "modifiers": [
+          "public",
+          "final"
+        ],
+        "annotations": [],
+        "typeParameters": [],
+        "extends": null,
+        "implements": [],
+        "body": "ClassBody"
+      }
+    },
+    {
+      "id": "ClassComment",
+      "ref": "java_comment_function_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "ClassCommentMeaning",
+        "style": "library"
+      }
+    },
+    {
+      "id": "File",
+      "ref": "java_file_001",
+      "version": "1.0",
+      "slots": {
+        "headers": [],
+        "package": "PackageName",
+        "imports": [],
+        "types": [
+          "Class"
+        ]
+      }
+    }
+  ],
+  "root": "File",
+  "comments": {
+    "leading": {
+      "Init": [
+        "CInit"
+      ],
+      "Constructor": [
+        "CConstructor"
+      ],
+      "Put": [
+        "CPut"
+      ],
+      "Regist": [
+        "CRegist"
+      ],
+      "Obtained": [
+        "CGet"
+      ],
+      "IfDefault": [
+        "CGuard",
+        "CDefault"
+      ],
+      "Return": [
+        "CReturn"
+      ],
+      "Select": [
+        "CSelect"
+      ],
+      "Class": [
+        "ClassComment"
+      ]
+    },
+    "inline": {
+      "Put": [
+        "CPutItem"
+      ]
+    }
+  },
+  "alignment": []
+}

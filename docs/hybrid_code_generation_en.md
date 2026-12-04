@@ -72,9 +72,44 @@ Preparing the code pieces takes time upfront. But conversion itself is fast, and
 
 The pieces can also be customized to match your own coding conventions.
 
-[![Traditional vs. hybrid approach](images/en/01_comparison.svg)](images/en/01_comparison.svg)
+```mermaid
+flowchart LR
+    subgraph T["Traditional approach"]
+        direction TB
+        T1("Requirements and rules") --> T2("AI: detailed design")
+        T2 --> T3("AI: code creation")
+        T3 --> T4("Source code")
+        T4 --> T5("AI: code review")
+        T5 -->|Issues found| T6("AI: code fixes")
+        T6 --> T4
+        T5 -->|No issues| T7("Implementation complete")
+    end
 
-[View full-size diagram](images/en/01_comparison.svg)
+    subgraph H["Hybrid approach"]
+        direction TB
+        H1("Requirements and rules") --> H2("AI: detailed design and piece assembly")
+        H2 --> H3("Piece Code File")
+        H3 --> H4("Automatic code generation")
+        H4 --> H5("Source code")
+        H5 --> H6("Machine validation")
+        H6 -->|Pass| H7("Implementation complete")
+    end
+
+    T ~~~ H
+
+    classDef ai fill:#30343b,stroke:#5481b5,color:#ffffff;
+    classDef digital fill:#303a34,stroke:#519368,color:#ffffff;
+    classDef normal fill:#333333,stroke:#999999,color:#ffffff;
+    classDef issue fill:#3d3030,stroke:#c76b6b,color:#ffffff;
+
+    class T2,T3,H2 ai;
+    class T5,T6 issue;
+    class H4,H6 digital;
+    class T1,T4,T7,H1,H3,H5,H7 normal;
+
+    style T fill:#292929,stroke:#555555,color:#ffffff;
+    style H fill:#292929,stroke:#555555,color:#ffffff;
+```
 
 This article focuses on that hybrid approach.
 
@@ -149,9 +184,24 @@ Of course, this is not limited to if statements. Functions, variable declaration
 
 Which patterns to register is up to your coding conventions and preferences.
 
-[![Assembling code pieces](images/en/02_pieces.svg)](images/en/02_pieces.svg)
+```mermaid
+flowchart TD
+    A("If statement<br/>js_if_007")
+    B("Binary expression<br/>js_expr_binary_001")
+    C("Addition assignment<br/>js_assign_add_001")
+    D("Identifier reference<br/>js_expr_identifier_001")
+    A --> E("Assemble pieces")
+    B --> E
+    C --> E
+    D --> E
+    E --> F("if(amount > 0)amountTotal += amount;")
+    style A fill:#30343b,stroke:#5481b5,color:#ffffff
+    style B fill:#303a34,stroke:#519368,color:#ffffff
+    style C fill:#3a352d,stroke:#bf9348,color:#ffffff
+    style D fill:#37313e,stroke:#9475b8,color:#ffffff
 
-[View full-size diagram](images/en/02_pieces.svg)
+    classDef default fill:#333333,stroke:#999999,color:#ffffff;
+```
 
 **Rather than asking AI to decide how to write code every time, decide how it should be written in advance.**
 
@@ -239,9 +289,23 @@ The pieces are connected through IDs.
 
 ### 5.3 Converting pieces to code
 
-[![Piece structure of an if statement](images/en/03_if_graph.svg)](images/en/03_if_graph.svg)
+```mermaid
+flowchart TD
+    A("SIf: If statement") -->|Condition| B("EPositive: Binary expression")
+    A -->|Statement| C("SAdd: Expression statement")
+    B --> D("EAmount: amount")
+    B --> E("OGreater: Greater-than operator")
+    B --> F("EZero: 0")
+    C --> G("EAdd: Addition assignment")
+    C --> H("End: Semicolon")
+    G --> I("ETotal: amountTotal")
+    G --> D
+    style A fill:#30343b,stroke:#5481b5,color:#ffffff
+    style B fill:#3a352d,stroke:#bf9348,color:#ffffff
+    style C fill:#303a34,stroke:#519368,color:#ffffff
 
-[View full-size diagram](images/en/03_if_graph.svg)
+    classDef default fill:#333333,stroke:#999999,color:#ffffff;
+```
 
 Once the combination has been defined, a program simply expands it:
 
@@ -272,9 +336,31 @@ When changing existing code, AI decides how to represent the new requirements wi
 
 Updating the pieces and converting them to source code are digital operations performed by programs.
 
-[![From detailed design to source code](images/en/04_workflow.svg)](images/en/04_workflow.svg)
+```mermaid
+flowchart TD
+    A("New or changed requirements") --> B
+    R("Piece references") --> B
+    E("Existing piece code") --> B
+    subgraph Analog[Analog processing: AI]
+        B("Detailed design") --> C("Select pieces and define updates")
+    end
+    C --> D
+    E --> D
+    subgraph Digital[Digital processing: program]
+        D("Create or update piece code") --> F("Convert to source code")
+        R --> F
+        F --> G("Machine validation")
+    end
+    G --> H("Required behavior tests")
+    classDef analog fill:#30343b,stroke:#5481b5,color:#ffffff
+    classDef digital fill:#303a34,stroke:#519368,color:#ffffff
+    class B,C analog
+    class D,F,G digital
 
-[View full-size diagram](images/en/04_workflow.svg)
+    classDef default fill:#333333,stroke:#999999,color:#ffffff;
+    style Analog fill:#292929,stroke:#555555,color:#ffffff;
+    style Digital fill:#292929,stroke:#555555,color:#ffffff;
+```
 
 Since detailed design has already determined the information needed for implementation, AI does not need to decide how to write the code again during implementation.
 
@@ -356,9 +442,22 @@ For example, the function's overall structure is defined like this:
 
 The function consists of initialization, amount aggregation and returning the result.
 
-[![Piece structure of the function](images/en/05_function.svg)](images/en/05_function.svg)
+```mermaid
+flowchart TD
+    A("Function: Sum positive amounts") --> P("Parameter: Amount array")
+    A --> B("SInit: Initialization")
+    A --> C("SFor: Aggregation")
+    A --> D("SReturn: Return result")
+    C --> E("SAmount: Get amount")
+    C --> F("SIf: Positive check")
+    F --> G("EPositive: Condition")
+    F --> H("SAdd: Addition")
+    style A fill:#30343b,stroke:#5481b5,color:#ffffff
+    style C fill:#303a34,stroke:#519368,color:#ffffff
+    style F fill:#3a352d,stroke:#bf9348,color:#ffffff
 
-[View full-size diagram](images/en/05_function.svg)
+    classDef default fill:#333333,stroke:#999999,color:#ffffff;
+```
 
 The if statement from section 5 is one of the pieces making up this function.
 
@@ -443,9 +542,17 @@ As you can see, the program generates not only the logic, but also comments and 
 | Piece Code Reference File | MD (`.js.pieces.md`) | Human-readable documentation |
 | Source code file | JS | Generated source |
 
-[![File relationships](images/en/06_files.svg)](images/en/06_files.svg)
+```mermaid
+flowchart TD
+    A("Piece Reference Files (MD)") --> C
+    B("Piece Code File (JSON)") --> C
+    C("Code converter") --> D("Source code (JS)")
+    C --> E("Piece Code Reference File (MD)")
+    style B fill:#30343b,stroke:#5481b5,color:#ffffff
+    style C fill:#303a34,stroke:#519368,color:#ffffff
 
-[View full-size diagram](images/en/06_files.svg)
+    classDef default fill:#333333,stroke:#999999,color:#ffffff;
+```
 
 The JSON Piece Code File is the single source of truth for implementation. The source code and reference Markdown are generated from it.
 

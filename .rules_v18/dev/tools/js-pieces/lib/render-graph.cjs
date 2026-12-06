@@ -10,8 +10,14 @@ function renderGraph(g, registry, layout, blank, annotate = false) {
                 propertyWidths.set(p.id, width);
         }
     let alignment = g.alignment || { groups: [], assignment: {}, call: {}, argument: {}, subscript: {} }, blocked = new Set(), childMemo = new Map();
+
+    const memberWidths=new Map();for(const group of alignment.groups)if(group.ref==='js_align_member_001')for(const id of group.ids)memberWidths.set(id,group.width);
+    function isAndExpression(id) {
+        const piece = pm.get(id);
+        return !!piece && (/^js_condition_and_/.test(piece.ref) || piece.ref === 'js_expr_group_001' && isAndExpression(piece.slots.expressionPiece) || piece.ref === 'js_expr_binary_001' && pm.get(piece.slots.operatorPiece)?.ref === 'js_op_or_001' && [piece.slots.leftPiece, piece.slots.rightPiece].some(isAndExpression));
+    }
     for (let p of g.pieces)
-        if (["js_if_007", "js_if_010", "js_if_011", "js_loop_for_001"].includes(p.ref)) {
+        if (["js_if_007", "js_if_010", "js_if_011", "js_loop_for_001", "js_function_005"].includes(p.ref)) {
             for (let k of ["statementPiece", "branchPiece"])
                 if (p.slots[k] && pm.get(p.slots[k])?.ref !== "js_block_001")
                     blocked.add(p.slots[k]);
@@ -47,7 +53,7 @@ function renderGraph(g, registry, layout, blank, annotate = false) {
                 out.push(tag);
             }
         } for (let rule of g.composition?.rules || [])
-        if (rule.ids.includes(id)) {
+        if (rule.ids.includes(id) && !(p.ref === "js_if_008" && rule.ref === p.ref && rule.version === p.version)) {
             let tag = rule.ref + '@' + rule.version;
             if (!unique.has(tag)) {
                 unique.add(tag);
@@ -55,7 +61,7 @@ function renderGraph(g, registry, layout, blank, annotate = false) {
             }
         } childMemo.set(id, out); return out; }
     function annotation(id) { let p = pm.get(id), rows = []; for (let rule of g.composition?.rules || [])
-        if (rule.ids.includes(id))
+        if (rule.ids.includes(id) && !(p.ref === "js_if_008" && rule.ref === p.ref && rule.version === p.version))
             rows.push("// @piece " + rule.ref + "@" + rule.version + " use=" + id); for (let macro of g.composition?.decompositions || [])
         if (macro.roots.includes(id)) {
             let m = pm.get(macro.id);
@@ -104,16 +110,32 @@ function renderGraph(g, registry, layout, blank, annotate = false) {
             let width = Math.max(...peers.map(x => data(x.slots.parameterDefinitionRef).length));
             return data(q.parameterPrefixStyleRef) + name.padEnd(width) + ' : ' + meaning;
         }
+
+        if(p.ref==='js_comment_divider_004'){
+            const label=data(q.dividerLabelRef);
+            if(!['クラス','変数'].includes(label))throw Error('unregistered divider label');
+            return '//'+label+'-'.repeat(label==='クラス'?72:74);
+        }
+        if(p.ref==='js_comment_continuation_001'){
+            const previous=pm.get(q.previousItemPiece);
+            if(previous?.ref!=='js_comment_field_001')throw Error('continuation requires its field item');
+            const style=dm.get(previous.slots.fieldPrefixStyleRef)?.value?.value;
+            const label=data(previous.slots.fieldLabelRef),width=[...label].reduce((sum,c)=>sum+(c.charCodeAt(0)<128?1:2),0);
+            return '//'+' '.repeat(style+width+3)+data(q.continuationMeaningRef);
+        }
+
         if (p.ref === 'js_comment_content_001')
             return r(q.registeredCommentContentPiece, true).replace(/^\/\/\s?/, '');
         if (p.ref === "js_comment_index_001") {
             let name = data(q.functionDescriptionRef, "functionDescriptionRef"), sig = r(q.functionSignaturePiece, true);
             return "//      " + name + "\n" + sig.split("\n").map(s => "//      " + s).join("\n");
         }
-        if (p.ref === "js_comment_signature_001")
-            return data(q.functionDefinitionRef) + "(" + q.parameterPieceList.map(x => r(x, true)).join(", ") + ");";
+        if (p.ref === "js_comment_signature_001") {
+            const nested=[...pm.values()].some(parent=>parent.ref==="js_comment_index_001"&&parent.slots.functionSignaturePiece===id);
+            return (nested?"":"//      ")+data(q.functionDefinitionRef)+"("+q.parameterPieceList.map(x=>r(x,true)).join(", ")+");";
+        }
         if (p.ref === "js_comment_disabled_001" || p.ref === "js_comment_code_example_001") {
-            let code = commentCode(q.registeredCodePiece), prefix = p.ref === "js_comment_disabled_001" ? data(q.disabledPrefixStyleRef) : "//  ";
+            let code = commentCode(q.registeredCodePiece).trimEnd(), prefix = p.ref === "js_comment_disabled_001" ? data(q.disabledPrefixStyleRef) : "//  ";
             return code.split("\n").map(s => prefix + s).join("\n");
         }
         if (p.ref === "js_comment_id_001") {
@@ -128,16 +150,79 @@ function renderGraph(g, registry, layout, blank, annotate = false) {
         return registry.get(p.ref).template.replace(/<([\w]+)>/g, (a, k) => { let v = q[k]; if (v === undefined)
             throw Error(p.ref + " missing " + k); return Array.isArray(v) ? v.map(x => pm.has(x) ? r(x, true) : data(x, k)).join("\n") : pm.has(v) ? r(v, true) : data(v, k); });
     }
-    function r(id, suppress = false, skipLeading = false) {
+
+    const compactRules = new Map((g.composition?.rules || []).filter(rule =>
+        rule.ref === 'js_if_003' && rule.version === 'draft-2' && Array.isArray(rule.roles?.branches))
+        .map(rule => [rule.ids[0], rule]));
+    function compactChain(rule) {
+        const prefixIds = rule.roles.prefixComments || [];
+        const rendered = rule.roles.branches.map((id, index) => {
+            const branch = pm.get(id), block = pm.get(branch.slots.branchPiece);
+            const ids = branch.slots.statementPieceList || block?.slots.statementPieceList ||
+                (branch.slots.statementPiece ? [branch.slots.statementPiece] : [branch.slots.branchPiece]);
+            if (ids.length !== 1) throw Error('compact branch requires one statement');
+            const statement = pm.get(ids[0]);
+            const code = r(statement.id, true).trimEnd();
+            const condition = branch.ref === 'js_if_011' ? null : r(branch.slots.conditionPiece, true);
+            if (/[\r\n]/.test(code + (condition || ''))) throw Error('compact branch child must be single-line');
+            const connection = (g.branchConnections || []).find(c => c.next === id);
+            const before = index ? [...(connection?.comments || []), ...(layout.leading[id] || [])] : [];
+            const plan = blank.plans[(block?.id || id) + ':statementPieceList'];
+            const after = [...(plan?.entities.filter(e => e.comment).map(e => e.id) || []),
+                ...(layout.inline[statement.id] || []), ...(layout.inline[block?.id] || []), ...(layout.inline[id] || [])];
+            return { condition, code, before: [...new Set(before)].filter(id => !prefixIds.includes(id)), after: [...new Set(after)] };
+        });
+        const width = Math.max(...rendered.map(row => row.condition?.length || 0));
+        const bodyWidth = Math.max(...rendered.map(row => row.code.length));
+        const prefix = prefixIds.filter(id => !(layout.leading[rule.ids[0]] || []).includes(id)).map(id => r(id,true).replace(/\u0001/g,'')).join('\n');
+        return (prefix ? prefix + '\n' : '') + rendered.map((row,index) => {
+            const prefix = row.before.map(id => r(id,true).replace(/\u0001/g,'')).join('\n');
+            const condition = row.condition === null ? 'else'.padEnd(7) + ' '.repeat(width + 2)
+                : (index ? 'else if' : '     if') + '(' + row.condition.padEnd(width) + ')';
+            const notes = row.after.map(id => r(id,true).replace(/\u0001/g,''));
+            const line = condition + '{' + row.code.padEnd(bodyWidth) + '}' +
+                (notes.length ? '  ' + notes[0] : '');
+            return (prefix ? prefix + '\n' : '') + line + (notes.length > 1 ? '\n' + notes.slice(1).join('\n') : '');
+        }).join('\n');
+    }
+
+
+function commaBeforeOwnedInline(code,id){
+  const seen=new Set(),stack=[id];
+  while(stack.length){const at=stack.pop();if(seen.has(at))continue;seen.add(at);const piece=pm.get(at);if(!piece)continue;
+    const comments=layout.inline[at]||[];
+    if(comments.length){const suffix='  //'+comments.map(x=>r(x,true).replace(/^\/\/\s?/, '')).join(' / ');if(code.endsWith(suffix))return code.slice(0,-suffix.length)+','+suffix;}
+    for(const value of Object.values(piece.slots).flat())if(pm.has(value))stack.push(value);
+  }
+  return code+',';
+}
+
+    function r(id, suppress = false, skipLeading = false, skipAnnotation = false) {
         let p = pm.get(id);
         if (!p)
             throw Error("missing " + id);
         let q = p.slots, result;
-        if (p.ref.startsWith("js_comment_"))
+        if (compactRules.has(id))
+            result = compactChain(compactRules.get(id));
+        else if (p.ref.startsWith("js_comment_"))
             result = ctext(id);
+        else if(p.ref==="js_expr_string_single_001"){
+            const value=dm.get(q.stringDataRef)?.value;
+            if(typeof value!=="string")throw Error("single-quoted literal must contain a string");
+            result="'"+JSON.stringify(value).slice(1,-1).replace(/\\\"/g,'"').replace(/'/g,"\\'")+"'";
+        }
         else if (p.ref === 'js_call_001')
             result = data(q.functionRef) + '(' + q.argumentPieceList.map(x => r(x, suppress)).join(', ') + ')';
-        else if (p.ref === 'js_expr_property_001')
+        else if (p.ref === "js_if_008") {
+            const condition = r(q.conditionPiece, true);
+            const statements = q.statementPieceList.map(id => r(id, true).trimEnd());
+            if ([condition, ...statements].some(code => /[\r\n]/.test(code)))
+                throw Error("single-line if requires inline children");
+            result = "if(" + condition + "){" + statements.join("") + "}";
+        }
+        else if (p.ref === "js_function_004" && q.parameterPiece)
+            result = r(q.parameterPiece, suppress) + " => " + r(q.expressionPiece, suppress);
+        else if (p.ref === "js_expr_property_001")
             result = data(q.keyDefinitionOrStringRef).padEnd(propertyWidths.get(p.id) || 0) + " : " + r(q.valuePiece, suppress);
         else if (/^js_condition_and_/.test(p.ref)) {
             let ids = q.conditionPieceList || q.comparisonPieceList;
@@ -150,9 +235,31 @@ function renderGraph(g, registry, layout, blank, annotate = false) {
             let rows = parts.map(x => x.plain || x.left.padEnd(width) + " " + x.op.padEnd(ow) + " " + x.right), max = Math.max(...rows.map(x => x.length));
             result = rows.map((s, i) => i === rows.length - 1 ? s : s.padEnd(max) + " &&").join("\n");
         }
+        else if (p.ref === "js_expr_array_rows_001") {
+            if (q.elementPieceList.length < 20) throw Error("array rows require at least 20 elements");
+            const comments = (id, seen = new Set()) => {
+                if (seen.has(id)) return false;
+                seen.add(id);
+                const piece = pm.get(id);
+                return /^js_comment_/.test(piece.ref) || (layout.leading[id] || []).length > 0 || (layout.inline[id] || []).length > 0
+                    || Object.entries(layout.tails).some(([key, values]) => key.startsWith(id + ":") && values.length)
+                    || Object.values(piece.slots).flat().some(child => pm.has(child) && comments(child, seen));
+            };
+            const codes = q.elementPieceList.map(id => r(id, suppress).trimEnd());
+            if (codes.some(code => /[\r\n]/.test(code)) || q.elementPieceList.some(id => comments(id))) throw Error("array rows require single-line elements without owned comments");
+            const rows = [];
+            for (let i = 0; i < codes.length; i += 5) rows.push(codes.slice(i, i + 5).join(", "));
+            result = "[\n" + ind("  " + rows.join("\n, ")) + "\n]";
+        }
+        else if (p.ref === "js_if_003") {
+            const rows=[1,2,3].map(i=>({condition:r(q["conditionPiece_"+i],true),call:r(q["callPiece_"+i],true),meaning:data(q["conditionMeaningRef_"+i]),description:data(q["functionDescriptionRef_"+i])}));
+            if(rows.some(x=>/[\r\n]/.test(x.condition+x.call)||!x.call.endsWith(")")))throw Error("compact if requires single-line conditions and calls");
+            const conditionWidth=Math.max(...rows.map(x=>x.condition.length)),callWidth=Math.max(...rows.map(x=>x.call.length));
+            result=rows.map(x=>"//"+x.meaning+"の場合").join("\n")+"\n"+rows.map((x,i)=>(i?"else if":"     if")+"("+x.condition.padEnd(conditionWidth)+"){"+x.call.slice(0,-1)+" ".repeat(callWidth-x.call.length)+");}  //"+x.description).join("\n");
+        }
         else if (p.ref === "js_declaration_item_001") {
             let name = data(q.variableDefinitionRef), prefix = name.padEnd(alignment.assignment[p.id]?.leftWidth || name.length) + " = ", text = q.initializerPiece ? r(q.initializerPiece, suppress) : "";
-            if (q.initializerPiece && /^js_condition_and_/.test(pm.get(q.initializerPiece).ref)) {
+            if (q.initializerPiece && isAndExpression(q.initializerPiece)) {
                 let decl = [...pm.values()].find(x => x.slots.declarationItemPieceList?.includes(p.id));
                 let kw = decl?.ref === "js_declare_003" ? 6 : 4;
                 text = text.replace(/\n/g, "\n" + " ".repeat(prefix.length + kw));
@@ -161,7 +268,7 @@ function renderGraph(g, registry, layout, blank, annotate = false) {
         }
         else if (["js_assign_003", "js_assign_add_001"].includes(p.ref)) {
             let left = r(q.targetPiece, suppress), prefix = left.padEnd(alignment.assignment[p.id]?.leftWidth || left.length) + (p.ref === "js_assign_003" ? " = " : " += "), right = r(q.valuePiece, suppress);
-            if (/^js_condition_and_/.test(pm.get(q.valuePiece).ref))
+            if (isAndExpression(q.valuePiece))
                 right = right.replace(/\n/g, "\n" + " ".repeat(prefix.length));
             result = prefix + right;
         }
@@ -176,29 +283,32 @@ function renderGraph(g, registry, layout, blank, annotate = false) {
                 if (value === undefined)
                     throw Error(p.ref + " missing " + key);
                 if (Array.isArray(value)) {
-                    if (!suppress && blank.plans[p.id + ":" + key])
+                    if (!suppress && blank.plans[p.id + ":" + key] && !["parameterPieceList","argumentPieceList","elementPieceList","propertyPieceList"].includes(key))
                         return ind(joinPlan(p.id + ":" + key));
                     let items = value.map(x => r(x, suppress).trimEnd());
                     let tail = suppress ? [] : layout.tails[p.id + ":" + key] || [];
                     if (tail.length)
                         items.push(...tail.map(x => r(x, true)));
                     if (key === "parameterPieceList") {
-                        let inline = (g.composition?.rules || []).some(rule => /^js_structure_server_00[234]$/.test(rule.ref) && rule.ids.includes(p.id)) && p.ref === "js_method_001" || (g.inlineParameters || []).includes(p.id);
+                        let inline = p.ref === "js_function_005" || (g.composition?.rules || []).some(rule => /^js_structure_server_00[234]$/.test(rule.ref) && rule.ids.includes(p.id)) && p.ref === "js_method_001" || (g.inlineParameters || []).includes(p.id);
                         return inline ? items.join(", ") : items.length ? "\n" + ind("  " + items.join("\n, ")) + "\n" : "";
                     }
                     if (/^(statementPieceList|classMemberPieceList|tryStatementPieceList|catchStatementPieceList|finallyStatementPieceList)$/.test(key))
                         return ind(items.join("\n"));
                     if (["elementPieceList", "propertyPieceList"].includes(key)) {
                         let codes = value.map(x => r(x, suppress).trimEnd()), more = tail.length ? "\n" + tail.map(x => r(x, true)).join("\n") : "";
-                        return codes.length > 1 || more || codes.some(s => s.includes("\n") || s.includes("//")) ? "\n" + ind((codes.length ? "  " + codes.join("\n, ") : "") + more) + "\n" : codes.join(", ");
+                        const list=(g.composition?.rules||[]).find(rule=>/^js_list_00[123]$/.test(rule.ref)&&rule.ids[0]===p.id&&rule.roles?.slot===key);
+                        const separator=list?.roles.layout==='trailing-comma'?',\n':'\n, ',suffix=list?.roles.trailingComma?',':'';
+                        return codes.length > 1 || more || codes.some(s => s.includes("\n") || s.includes("//")) ? "\n" + ind((codes.length ? "  " + (list?.roles.layout==='trailing-comma'?codes.map((code,index)=>(index<codes.length-1||list.roles.trailingComma)?commaBeforeOwnedInline(code,value[index]):code).join('\n'):codes.join(separator)+suffix) : "") + more) + "\n" : codes.join(", ");
                     }
                     return value.map((x, i) => { let text = r(x, suppress); return key === "argumentPieceList" && alignment.argument[p.id] && !text.includes("\n") ? text.padEnd(alignment.argument[p.id].widths[i]) : text; }).join(", ") + (tail.length ? "\n" + tail.map(x => r(x, true)).join("\n") + "\n" : "");
                 }
                 if (pm.has(value)) {
                     let text = r(value, suppress);
+                    if(key==='receiverPiece'&&p.ref==='js_expr_member_001'&&memberWidths.has(p.id))text=text.padEnd(memberWidths.get(p.id));
                     if (["calleePiece", "constructorPiece"].includes(key) && alignment.call[p.id])
                         text = text.padEnd(alignment.call[p.id].calleeWidth);
-                    if (/^js_condition_and_/.test(pm.get(value).ref)) {
+                    if (isAndExpression(value)) {
                         let prefix = template.slice(0, template.indexOf("<" + key + ">")).replace(/<([\w]+)>/g, (a, k) => pm.has(q[k]) ? r(q[k], suppress) : data(q[k], k));
                         let column = prefix.split("\n").at(-1).length;
                         text = text.replace(/\n/g, "\n" + " ".repeat(column));
@@ -210,9 +320,15 @@ function renderGraph(g, registry, layout, blank, annotate = false) {
             if (p.ref === "js_if_011" && pm.get(q.branchPiece)?.ref !== "js_block_001")
                 result = result.replace(/^else/, "else\n");
             result = result.replace(/\{\n\n\}/g, "{\n}");
+            if (p.ref === "js_class_001" && q.classMemberPieceList.length === 0 && !suppress) {
+                const plan = blank.plans[p.id + ":classMemberPieceList"];
+                if (plan && plan.entities.length === 0)
+                    result = result.replace(/\{\n\}$/, "{\n" + "\n".repeat(plan.boundaries[0].count) + "}");
+            }
         }
+        if (p.ref === "js_function_005" && /[\r\n]/.test(result)) throw Error("single-line function requires an inline child");
         if (!suppress) {
-            let inline = layout.inline[id] || [];
+            let inline = compactRules.has(id) ? [] : layout.inline[id] || [];
             if (inline.length) {
                 let notes = inline.map(x => r(x, true).replace(/^\/\/\s?/, "")).join(" / ");
                 result += "  //" + notes + "\n";
@@ -221,7 +337,7 @@ function renderGraph(g, registry, layout, blank, annotate = false) {
             if (leading.length)
                 result = (blank.plans[id + ":leading"]?.entities.length ? joinPlan(id + ":leading") : leading.map(x => r(x, true)).join("\n")) + "\n" + result;
         }
-        if (p.continuation) {
+        if (p.continuation && !compactRules.has(id)) {
             let previousClause = p.id;
             for (let next of p.continuation) {
                 const previous = pm.get(previousClause);
@@ -239,17 +355,59 @@ function renderGraph(g, registry, layout, blank, annotate = false) {
         }
         if (branchHeadingIds.has(id))
             result = result.split("\n").map(x => "\u0001" + x).join("\n");
-        if (annotate && commentCodeDepth === 0 && !suppress && !blocked.has(p.id) && /^(js_statement_|js_method_|js_constructor_|js_field_|js_class_|js_return_|js_if_00[789]|js_loop_|js_try_|js_break|js_continue)/.test(p.ref))
+        if (annotate && commentCodeDepth === 0 && !suppress && !skipAnnotation && !blocked.has(p.id) && /^(js_import_named_|js_export_named_|js_statement_|js_method_|js_constructor_|js_field_|js_class_|js_return_|js_if_00[1235789]|js_loop_|js_try_|js_break|js_continue)/.test(p.ref))
             result = annotation(p.id) + result;
         return result;
     }
-    function joinPlan(key) { let plan = blank.plans[key]; if (!plan)
-        return ""; let out = ""; for (let i = 0; i < plan.entities.length; i++) {
-        let e = plan.entities[i];
-        out += "\n".repeat((i ? 1 : 0) + plan.boundaries[i].count) + r(e.id, e.comment, !e.leading).trimEnd();
-    } if (plan.entities.length)
-        out += "\n".repeat(plan.boundaries.at(-1).count); return out; }
-    return (annotate ? annotation(g.roots[0]) : "") + joinPlan("FILE:roots") + "\n";
+    function joinPlan(key) {
+        const plan = blank.plans[key];
+        if (!plan) return "";
+        const automaticIndex = key === 'FILE:roots' ? require('./function-index.cjs').renderIndex({graph:g,spacing:blank,comments:layout},registry,id=>r(id,true).trimEnd()) : null;
+        const starts = new Map((plan.annotationGroups || []).map(group => [group.ids[0], group]));
+        const grouped = new Set((plan.annotationGroups || []).flatMap(group => group.ids));
+        const conditionGroups = (g.composition.rules || []).filter(rule => rule.ref === 'js_if_guard_group_001' && rule.roles.guards.every(id => plan.entities.some(entity => entity.id === id)));
+        const conditionStarts = new Map(conditionGroups.map(rule => [rule.ids[0],rule]));
+        const conditionMembers = new Set(conditionGroups.flatMap(rule => rule.roles.guards));
+
+        const inlineWidths = new Map();
+        for (const rule of g.composition.rules.filter(rule => ['js_init_group_001','js_assign_002'].includes(rule.ref) && rule.ids.every(id => plan.entities.some(entity => entity.id === id)))) {
+            const codes = rule.ids.map(id => r(id,true).trimEnd());
+            if (codes.some(code => /[\r\n]/.test(code))) continue;
+            const width = Math.max(...codes.map(code => code.length));
+            rule.ids.forEach(id => inlineWidths.set(id,width));
+        }
+        function alignInline(text,id) {
+            if (!inlineWidths.has(id) || !(layout.inline[id] || []).length) return text;
+            const notes = layout.inline[id].map(id => r(id,true).replace(/^\/\/\s?/,'')).join(' / ');
+            const suffix = '  //' + notes, rows = text.split('\n'), last = rows.at(-1);
+            if (last.endsWith(suffix)) rows[rows.length-1] = last.slice(0,-suffix.length).padEnd(inlineWidths.get(id)) + suffix;
+            return rows.join('\n');
+        }
+
+        let out = "";
+        for (let i = 0; i < plan.entities.length; i++) {
+            const entity = plan.entities[i], group = starts.get(entity.id);
+            if (automaticIndex && i === automaticIndex.start) {
+                out += "\n".repeat((i ? 1 : 0) + plan.boundaries[i].count) + automaticIndex.text;
+                i = automaticIndex.end;
+                continue;
+            }
+            const active = annotate && commentCodeDepth === 0;
+            const prefix = active && group ? group.ids.map(annotation).join("") : "";
+            out += "\n".repeat((i ? 1 : 0) + plan.boundaries[i].count)
+                + prefix + (conditionStarts.has(entity.id) ? conditionStarts.get(entity.id).roles.prefixComments.map(id => r(id,true)).join('\n') + '\n' : '')
+                + alignInline(r(entity.id, entity.comment, !entity.leading || conditionMembers.has(entity.id), active && grouped.has(entity.id)).trimEnd(),entity.id);
+        }
+        if (plan.entities.length) out += "\n".repeat(plan.boundaries.at(-1).count);
+        return out;
+    }
+    // Executable roots receive their annotation in r(). Keep the standalone
+    // prefix only for roots (comments/wrappers) that are not annotated there.
+    const firstRoot = pm.get(g.roots[0]);
+    const rootHasInlineAnnotation = !blocked.has(firstRoot.id)
+        && /^(js_import_named_|js_export_named_|js_statement_|js_method_|js_constructor_|js_field_|js_class_|js_return_|js_if_00[3789]|js_loop_|js_try_|js_break|js_continue)/.test(firstRoot.ref)
+        && blank.plans["FILE:roots"].entities.some(entity => entity.id === firstRoot.id && !entity.comment);
+    return (annotate && !rootHasInlineAnnotation ? annotation(firstRoot.id) : "") + joinPlan("FILE:roots") + "\n";
 }
 
 module.exports = renderGraph;

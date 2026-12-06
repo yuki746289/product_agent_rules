@@ -300,11 +300,11 @@
     },
     {
       "path": "dev/custom/rules_dev_js_pieces.md",
-      "sha256": "6f96a9ede97bbb090812fba9f60c5a9e7a6a9b3ffbadbcfd7a17519714b0b971"
+      "sha256": "59bb5d4a81081deaf54ffe506623689af5031aec85f98824baa9a8ba4cf96ad2"
     },
     {
       "path": "dev/custom/rules_dev_pieces.md",
-      "sha256": "8976a85f3ddadd3b4f2a0462945e9f8f1ddeab99c5e5eaddd2f7c780d80536df"
+      "sha256": "7f926b82add7ca5f73eddfe64dfd5d31abc1c7952c6ed9d9fe2d318202022270"
     },
     {
       "path": "dev/custom/rules_dev_rule_execution.md",
@@ -543,6 +543,94 @@
       "sha256": "afba360d289583c47f8ce32f4d6cd83a0416cb8219999308888503b7925b7a42"
     },
     {
+      "path": "dev/reference/js/1.10/reference_manifest.json",
+      "sha256": "1567fd39d05642cfef019025a69c420e17e84affa39a98f945b62e141404b876"
+    },
+    {
+      "path": "dev/reference/js/1.10/structure/ref_js_structure_page_pre_init.md",
+      "sha256": "067c44784929db823c840b8345f5d407cd69b75f55b0e927b816ec8d21fce07b"
+    },
+    {
+      "path": "dev/reference/js/1.11/ref_js_layout_special.md",
+      "sha256": "79c829bccba4432c8f8d9ae51e91ad4c3615bdba56e0b8ea7ef3c5d72a493049"
+    },
+    {
+      "path": "dev/reference/js/1.11/reference_manifest.json",
+      "sha256": "3c5e07602f25db6f9a8d7a5448dbb293ab1a9f10ed5e7695e32f34cffc1f9555"
+    },
+    {
+      "path": "dev/reference/js/1.12/code/ref_js_code_if_result.md",
+      "sha256": "9b17e3053a7f563fdcc03f4f7ad2b1ebe729cf20732dac0226720d84471b7aae"
+    },
+    {
+      "path": "dev/reference/js/1.12/reference_manifest.json",
+      "sha256": "6c0ab9375331def4e3306c776a6298ee5159dd40f80e41f8e5d3f4a0f314c46e"
+    },
+    {
+      "path": "dev/reference/js/1.13/code/ref_js_code_assign.md",
+      "sha256": "9c357233918fbaf643e4533ed445b0f3ab759113ddcfb40b1d2d89777c1db5db"
+    },
+    {
+      "path": "dev/reference/js/1.13/code/ref_js_code_function.md",
+      "sha256": "1df540d8e108b1fd454903a832f3ae807aa9bb244aa1892ad647da10a3f2aa45"
+    },
+    {
+      "path": "dev/reference/js/1.13/code/ref_js_code_if.md",
+      "sha256": "2800e47efc4904d1c4c3065a470688830df0016eacd6e87e005cd95aa1faf7d9"
+    },
+    {
+      "path": "dev/reference/js/1.13/code/ref_js_code_init.md",
+      "sha256": "a2f5d5b6c39fed211a3b9e259cdc3baa40965a433cf8a558416c6741bea1d933"
+    },
+    {
+      "path": "dev/reference/js/1.13/reference_manifest.json",
+      "sha256": "736ee6491d3353b429fc247de884d5b7af6f955fe2e43feb7a4579b7f6d018a8"
+    },
+    {
+      "path": "dev/reference/js/1.14/ref_js_guard_condition_group.md",
+      "sha256": "2b941e41aac951f4c221e9382e192b12c1c6f50ba93e6e580010a89c7bce82ed"
+    },
+    {
+      "path": "dev/reference/js/1.14/reference_manifest.json",
+      "sha256": "9aae7410cabbec28b515f0e7dd3a3cb89d9b6f250e1b79de6ee5da0def0883ba"
+    },
+    {
+      "path": "dev/reference/js/1.15/code/ref_js_code_module.md",
+      "sha256": "006a2b336a634da0ffe5bd94438fc900a47ecf9c3cadc9dce105dee7a4b3cb68"
+    },
+    {
+      "path": "dev/reference/js/1.15/reference_manifest.json",
+      "sha256": "2714f688aa0ab895847f723d1e507c36d0a0e9347019a46e84474ceb4ba2727a"
+    },
+    {
+      "path": "dev/reference/js/1.16/ref_js_comment_index_section.md",
+      "sha256": "2d8087196ba29e786857b4e15fb9aaec94b0b57dc88e7a8c4ce750aef91a1c18"
+    },
+    {
+      "path": "dev/reference/js/1.16/ref_js_comment_major.md",
+      "sha256": "7cdb5a17b3901bbb79c5cd6a8b9d681cf7ccee728c70a0ce45d043688c5c8dec"
+    },
+    {
+      "path": "dev/reference/js/1.16/reference_manifest.json",
+      "sha256": "f95f410eb94891cf91838e5170de1f2449b3f78902f32d61323f9d7ad6161f51"
+    },
+    {
+      "path": "dev/reference/js/1.17/ref_js_comment_function_index.md",
+      "sha256": "3800c1902cad0b31afd5e491e9ac271ce99a782fbe6536993d0c4a53577941f7"
+    },
+    {
+      "path": "dev/reference/js/1.17/reference_manifest.json",
+      "sha256": "0133ea278e941852ef671d5812975f157649bedf7230e723a60ac490b736b289"
+    },
+    {
+      "path": "dev/reference/js/1.18/ref_js_comment_function_index.md",
+      "sha256": "25be583891d36657409bcbb27364a29c1feca010b1baa571b65819e0bafd60fb"
+    },
+    {
+      "path": "dev/reference/js/1.18/reference_manifest.json",
+      "sha256": "813d5e2e01cdb5bbe7d4450970339974a75ef107cb2ac40f7ada586952c30b7e"
+    },
+    {
       "path": "dev/reference/js/1.2/code/ref_js_code_expression.md",
       "sha256": "0eceead7e9107a90703c75f055ec265514496dfb8e4e9f90a5ae322aee83c01b"
     },
@@ -601,6 +689,22 @@
     {
       "path": "dev/reference/js/1.7/reference_manifest.json",
       "sha256": "15b4011259ba22f350a35247a0720637852bd8b11bfdb7d569ebba56fae85d50"
+    },
+    {
+      "path": "dev/reference/js/1.8/ref_js_comment_function_reason.md",
+      "sha256": "4e8f51066aa1e7d7ee331b16d096279104e4dcc4827c82f6fb6088f7159a91bf"
+    },
+    {
+      "path": "dev/reference/js/1.8/reference_manifest.json",
+      "sha256": "c156ca9f8d91664326b8a5a307f14c066e5b89b5d3e7d1a425c8337677a2fc45"
+    },
+    {
+      "path": "dev/reference/js/1.9/ref_js_comment_file_header.md",
+      "sha256": "f691ccd3922ea82ba99d4cdde6a04099e8b5d7e438536500da46cb025ff9b80c"
+    },
+    {
+      "path": "dev/reference/js/1.9/reference_manifest.json",
+      "sha256": "95b2ac560697de6695980894be8e859007af824cd4d6ab1885f001182ea35ea1"
     },
     {
       "path": "dev/rules_dev_custom.md",
@@ -668,7 +772,7 @@
     },
     {
       "path": "dev/tools/js-pieces/data/capabilities.json",
-      "sha256": "43bef281b9b969681b9a138ab1ed25651bc4b0b56df8347d4fa4e1036971c4af"
+      "sha256": "d00447effcc52869e2059c10c61ad965f745fca37f7151cf3f6be1673963d263"
     },
     {
       "path": "dev/tools/js-pieces/js-pieces.cjs",
@@ -676,19 +780,27 @@
     },
     {
       "path": "dev/tools/js-pieces/lib/case-report.cjs",
-      "sha256": "80c2f1859aa6fc89af826c62bdaba90b07db083299894c86bc8376500c688070"
+      "sha256": "16d85a9ec6bd67494735432c925160d8af17fc318626b648857b6560e648ab2d"
     },
     {
       "path": "dev/tools/js-pieces/lib/documentation.cjs",
       "sha256": "9c95afbdadc7d71d03fb315b530712f5a83a867bda1a833239b07f6f6192e0ea"
     },
     {
+      "path": "dev/tools/js-pieces/lib/function-index.cjs",
+      "sha256": "5c106f586972ca493f3d24cd1659e20f6234a797f9a3f7e666a7f32d63138339"
+    },
+    {
+      "path": "dev/tools/js-pieces/lib/function-source.cjs",
+      "sha256": "911d22e30d831cf6d359068ce2befedcc73d9f914f963e31e127b4d843ee69ab"
+    },
+    {
       "path": "dev/tools/js-pieces/lib/generate-js.cjs",
-      "sha256": "c0490937144bda0e39c20e9c6ab1462cb0de7a3029ac438c15a9ab8f6985dcee"
+      "sha256": "d302027cdae094c5908396b14250bc249e459672050f2b1e3f52c6965b030235"
     },
     {
       "path": "dev/tools/js-pieces/lib/generate-md.cjs",
-      "sha256": "cc313864140ac2c0fdc2b9053e9e13ddfc4aa1db72ef4c74c7a9e1c1db278de8"
+      "sha256": "dc86ab5e9a26d53eca5e54d469ec6332de07dde4759f5f7b753aaa2c7c21a215"
     },
     {
       "path": "dev/tools/js-pieces/lib/io.cjs",
@@ -700,11 +812,11 @@
     },
     {
       "path": "dev/tools/js-pieces/lib/render-graph.cjs",
-      "sha256": "c3e093a5c78ea61091abdcf4ac7bb27154972a6af95475e0c596e3ec4c76cbbe"
+      "sha256": "05f1abd60c03e9a18ca18349e106cb8f3c5318ee58cb4d9ed0e87f5785e5f597"
     },
     {
       "path": "dev/tools/js-pieces/lib/runner.cjs",
-      "sha256": "81aac2e335b823d01a53690e99a6b7cac539268a61ff06d82a88dbbce95ccfeb"
+      "sha256": "e696e8d4288bcfe40616f5dc93acbc801d769dbe1d007e676246d4dae5ffff79"
     },
     {
       "path": "dev/tools/js-pieces/lib/update.cjs",
@@ -712,7 +824,7 @@
     },
     {
       "path": "dev/tools/js-pieces/lib/validate.cjs",
-      "sha256": "9b57587fd77f4655f2f36723872bcea3219a2b0c8166d36e72c62cd734bfe4c4"
+      "sha256": "4de04215ce1bdf8915cdcc86f108e2e083524830e978f4acace3f27072ad86fa"
     },
     {
       "path": "dev/tools/js-pieces/PIECE_FORMAT.md",
@@ -720,15 +832,15 @@
     },
     {
       "path": "dev/tools/js-pieces/README.md",
-      "sha256": "f8da369aed050e3ed89caef714f57d6d8c7c109e40b29aac645fc7038008ed6c"
+      "sha256": "bc7460c59e297cc18f8296b5e0f900e0883556043a768e058f445194cf4466b3"
     },
     {
       "path": "dev/tools/js-pieces/REPORT_FORMAT.md",
-      "sha256": "ad54e9bc9e884f4344f25a06f8c3dcda8c9f7eabe0a0d6e30893459b5a6c3084"
+      "sha256": "c2509614b610ffc4db796ab5589aa55755aa5b46d8640580a5cf98b323245812"
     },
     {
       "path": "dev/tools/js-pieces/test/portable.cjs",
-      "sha256": "847f98b2098edae05599671e681998103baf3eafd609caca1687bcee9d10fe92"
+      "sha256": "27f68e0436cb4c3fb73324e692528688d4e47c1a39970e74c0e931fb2b0f3fda"
     },
     {
       "path": "log/.gitkeep",
@@ -756,7 +868,7 @@
     },
     {
       "path": "rules_common.md",
-      "sha256": "58eb1f731e35ac4afd4fa4d6887378891fd69252d0bd5e756f898d9098d823e4"
+      "sha256": "f5a0c9239bae7f1a5b3ddb13c9add48cc6b26103c342af9aadbc639ed57e2dd1"
     },
     {
       "path": "rules_execution_check.md",
@@ -768,59 +880,119 @@
     "bytes": 0
   },
   "javascript": {
-    "referenceCollection": "1.7",
-    "definitions": 259,
-    "referenceFiles": 45,
-    "converterVersion": "1.1.0",
-    "runtime": "Node.js 24"
+    "referenceCollection": "1.18",
+    "definitions": 273,
+    "referenceFiles": 71,
+    "converterVersion": "1.2.2",
+    "runtime": "Node.js 24; TypeScript parser for automatic function indexes (1.17+)",
+    "parserResolution": "Node module typescript, JS_PIECES_TYPESCRIPT explicit path, or detected Cursor bundle; explicit invalid path fails"
   },
   "verification": {
     "portableTests": {
-      "pass": 44,
+      "pass": 59,
       "fail": 0,
-      "skipped": 0
+      "skipped": 0,
+      "testSha256": "27f68e0436cb4c3fb73324e692528688d4e47c1a39970e74c0e931fb2b0f3fda",
+      "retainedSuccess": 56,
+      "reexecutedFailures": 3,
+      "method": "Input-equivalence checked aggregation; initial failures retained in javascriptUpdate.testAggregation."
     },
-    "portableTestSha256": "847f98b2098edae05599671e681998103baf3eafd609caca1687bcee9d10fe92",
+    "portableTestSha256": "27f68e0436cb4c3fb73324e692528688d4e47c1a39970e74c0e931fb2b0f3fda",
     "referenceManifests": [
       {
         "path": ".rules/dev/reference/js/1.0/reference_manifest.json",
-        "definitions": 252,
-        "sha256": "5b712d83d496adeb3a043d6d3823d9cac00c47c986a4708774cd898c9f67b1dd"
+        "sha256": "5b712d83d496adeb3a043d6d3823d9cac00c47c986a4708774cd898c9f67b1dd",
+        "definitions": 252
       },
       {
         "path": ".rules/dev/reference/js/1.1/reference_manifest.json",
-        "definitions": 254,
-        "sha256": "02a9a539bc919b0b64bc2db54ee415faf20e24b69d70dbc7157a5d2cb0c8cc5b"
+        "sha256": "02a9a539bc919b0b64bc2db54ee415faf20e24b69d70dbc7157a5d2cb0c8cc5b",
+        "definitions": 254
+      },
+      {
+        "path": ".rules/dev/reference/js/1.10/reference_manifest.json",
+        "sha256": "1567fd39d05642cfef019025a69c420e17e84affa39a98f945b62e141404b876",
+        "definitions": 262
+      },
+      {
+        "path": ".rules/dev/reference/js/1.11/reference_manifest.json",
+        "sha256": "3c5e07602f25db6f9a8d7a5448dbb293ab1a9f10ed5e7695e32f34cffc1f9555",
+        "definitions": 265
+      },
+      {
+        "path": ".rules/dev/reference/js/1.12/reference_manifest.json",
+        "sha256": "6c0ab9375331def4e3306c776a6298ee5159dd40f80e41f8e5d3f4a0f314c46e",
+        "definitions": 265
+      },
+      {
+        "path": ".rules/dev/reference/js/1.13/reference_manifest.json",
+        "sha256": "736ee6491d3353b429fc247de884d5b7af6f955fe2e43feb7a4579b7f6d018a8",
+        "definitions": 266
+      },
+      {
+        "path": ".rules/dev/reference/js/1.14/reference_manifest.json",
+        "sha256": "9aae7410cabbec28b515f0e7dd3a3cb89d9b6f250e1b79de6ee5da0def0883ba",
+        "definitions": 267
+      },
+      {
+        "path": ".rules/dev/reference/js/1.15/reference_manifest.json",
+        "sha256": "2714f688aa0ab895847f723d1e507c36d0a0e9347019a46e84474ceb4ba2727a",
+        "definitions": 270
+      },
+      {
+        "path": ".rules/dev/reference/js/1.16/reference_manifest.json",
+        "sha256": "f95f410eb94891cf91838e5170de1f2449b3f78902f32d61323f9d7ad6161f51",
+        "definitions": 272
+      },
+      {
+        "path": ".rules/dev/reference/js/1.17/reference_manifest.json",
+        "sha256": "0133ea278e941852ef671d5812975f157649bedf7230e723a60ac490b736b289",
+        "definitions": 273
+      },
+      {
+        "path": ".rules/dev/reference/js/1.18/reference_manifest.json",
+        "sha256": "813d5e2e01cdb5bbe7d4450970339974a75ef107cb2ac40f7ada586952c30b7e",
+        "definitions": 273
       },
       {
         "path": ".rules/dev/reference/js/1.2/reference_manifest.json",
-        "definitions": 255,
-        "sha256": "b538c941e191b0c0256ee5117f0e777f6084eb81af3fad196ba4b9897ed097a5"
+        "sha256": "b538c941e191b0c0256ee5117f0e777f6084eb81af3fad196ba4b9897ed097a5",
+        "definitions": 255
       },
       {
         "path": ".rules/dev/reference/js/1.3/reference_manifest.json",
-        "definitions": 255,
-        "sha256": "ec48c91a8926e969d39327f16ce425a6d0ff14542c653f1bdc71cd130c2a4ce6"
+        "sha256": "ec48c91a8926e969d39327f16ce425a6d0ff14542c653f1bdc71cd130c2a4ce6",
+        "definitions": 255
       },
       {
         "path": ".rules/dev/reference/js/1.4/reference_manifest.json",
-        "definitions": 259,
-        "sha256": "a9f9ac5c99df3e2787b50988e4964edd44d1ab4034a7186592b230b25919ddd4"
+        "sha256": "a9f9ac5c99df3e2787b50988e4964edd44d1ab4034a7186592b230b25919ddd4",
+        "definitions": 259
       },
       {
         "path": ".rules/dev/reference/js/1.5/reference_manifest.json",
-        "definitions": 259,
-        "sha256": "e108c71411442e0acb788ce2f6a66ff28d2f88f8dc8e90b1aa08b4bf973d135a"
+        "sha256": "e108c71411442e0acb788ce2f6a66ff28d2f88f8dc8e90b1aa08b4bf973d135a",
+        "definitions": 259
       },
       {
         "path": ".rules/dev/reference/js/1.6/reference_manifest.json",
-        "definitions": 259,
-        "sha256": "7f2dceecaea23e2e4cd3b046b85f3c79d79ba38322ea1d02ca3a07835f3338d5"
+        "sha256": "7f2dceecaea23e2e4cd3b046b85f3c79d79ba38322ea1d02ca3a07835f3338d5",
+        "definitions": 259
       },
       {
         "path": ".rules/dev/reference/js/1.7/reference_manifest.json",
-        "definitions": 259,
-        "sha256": "15b4011259ba22f350a35247a0720637852bd8b11bfdb7d569ebba56fae85d50"
+        "sha256": "15b4011259ba22f350a35247a0720637852bd8b11bfdb7d569ebba56fae85d50",
+        "definitions": 259
+      },
+      {
+        "path": ".rules/dev/reference/js/1.8/reference_manifest.json",
+        "sha256": "c156ca9f8d91664326b8a5a307f14c066e5b89b5d3e7d1a425c8337677a2fc45",
+        "definitions": 260
+      },
+      {
+        "path": ".rules/dev/reference/js/1.9/reference_manifest.json",
+        "sha256": "95b2ac560697de6695980894be8e859007af824cd4d6ab1885f001182ea35ea1",
+        "definitions": 261
       }
     ],
     "priorGeneratorRegression": {
@@ -1126,6 +1298,534 @@
           "sha256": "7e875426386a254c0927d59d0a45f8d71027d4efdacb9f79549ba57220f7e9f8"
         }
       ]
+    },
+    "previousPortablePackaging": {
+      "portableTests": {
+        "pass": 44,
+        "fail": 0,
+        "skipped": 0
+      },
+      "portableTestSha256": "847f98b2098edae05599671e681998103baf3eafd609caca1687bcee9d10fe92",
+      "note": "Historical packaging result for converter 1.1.0; not a current-source execution claim."
+    },
+    "javascriptUpdate": {
+      "status": "verified-with-known-environment-issue",
+      "completedAt": "2026-12-06T02:32:30.684Z",
+      "elapsedSeconds": 317.857,
+      "portable": {
+        "pass": 59,
+        "fail": 0,
+        "skipped": 0,
+        "testSha256": "27f68e0436cb4c3fb73324e692528688d4e47c1a39970e74c0e931fb2b0f3fda"
+      },
+      "syntaxFiles": 14,
+      "referenceSets": [
+        {
+          "path": ".rules/dev/reference/js/1.0/reference_manifest.json",
+          "sha256": "5b712d83d496adeb3a043d6d3823d9cac00c47c986a4708774cd898c9f67b1dd",
+          "definitions": 252
+        },
+        {
+          "path": ".rules/dev/reference/js/1.1/reference_manifest.json",
+          "sha256": "02a9a539bc919b0b64bc2db54ee415faf20e24b69d70dbc7157a5d2cb0c8cc5b",
+          "definitions": 254
+        },
+        {
+          "path": ".rules/dev/reference/js/1.10/reference_manifest.json",
+          "sha256": "1567fd39d05642cfef019025a69c420e17e84affa39a98f945b62e141404b876",
+          "definitions": 262
+        },
+        {
+          "path": ".rules/dev/reference/js/1.11/reference_manifest.json",
+          "sha256": "3c5e07602f25db6f9a8d7a5448dbb293ab1a9f10ed5e7695e32f34cffc1f9555",
+          "definitions": 265
+        },
+        {
+          "path": ".rules/dev/reference/js/1.12/reference_manifest.json",
+          "sha256": "6c0ab9375331def4e3306c776a6298ee5159dd40f80e41f8e5d3f4a0f314c46e",
+          "definitions": 265
+        },
+        {
+          "path": ".rules/dev/reference/js/1.13/reference_manifest.json",
+          "sha256": "736ee6491d3353b429fc247de884d5b7af6f955fe2e43feb7a4579b7f6d018a8",
+          "definitions": 266
+        },
+        {
+          "path": ".rules/dev/reference/js/1.14/reference_manifest.json",
+          "sha256": "9aae7410cabbec28b515f0e7dd3a3cb89d9b6f250e1b79de6ee5da0def0883ba",
+          "definitions": 267
+        },
+        {
+          "path": ".rules/dev/reference/js/1.15/reference_manifest.json",
+          "sha256": "2714f688aa0ab895847f723d1e507c36d0a0e9347019a46e84474ceb4ba2727a",
+          "definitions": 270
+        },
+        {
+          "path": ".rules/dev/reference/js/1.16/reference_manifest.json",
+          "sha256": "f95f410eb94891cf91838e5170de1f2449b3f78902f32d61323f9d7ad6161f51",
+          "definitions": 272
+        },
+        {
+          "path": ".rules/dev/reference/js/1.17/reference_manifest.json",
+          "sha256": "0133ea278e941852ef671d5812975f157649bedf7230e723a60ac490b736b289",
+          "definitions": 273
+        },
+        {
+          "path": ".rules/dev/reference/js/1.18/reference_manifest.json",
+          "sha256": "813d5e2e01cdb5bbe7d4450970339974a75ef107cb2ac40f7ada586952c30b7e",
+          "definitions": 273
+        },
+        {
+          "path": ".rules/dev/reference/js/1.2/reference_manifest.json",
+          "sha256": "b538c941e191b0c0256ee5117f0e777f6084eb81af3fad196ba4b9897ed097a5",
+          "definitions": 255
+        },
+        {
+          "path": ".rules/dev/reference/js/1.3/reference_manifest.json",
+          "sha256": "ec48c91a8926e969d39327f16ce425a6d0ff14542c653f1bdc71cd130c2a4ce6",
+          "definitions": 255
+        },
+        {
+          "path": ".rules/dev/reference/js/1.4/reference_manifest.json",
+          "sha256": "a9f9ac5c99df3e2787b50988e4964edd44d1ab4034a7186592b230b25919ddd4",
+          "definitions": 259
+        },
+        {
+          "path": ".rules/dev/reference/js/1.5/reference_manifest.json",
+          "sha256": "e108c71411442e0acb788ce2f6a66ff28d2f88f8dc8e90b1aa08b4bf973d135a",
+          "definitions": 259
+        },
+        {
+          "path": ".rules/dev/reference/js/1.6/reference_manifest.json",
+          "sha256": "7f2dceecaea23e2e4cd3b046b85f3c79d79ba38322ea1d02ca3a07835f3338d5",
+          "definitions": 259
+        },
+        {
+          "path": ".rules/dev/reference/js/1.7/reference_manifest.json",
+          "sha256": "15b4011259ba22f350a35247a0720637852bd8b11bfdb7d569ebba56fae85d50",
+          "definitions": 259
+        },
+        {
+          "path": ".rules/dev/reference/js/1.8/reference_manifest.json",
+          "sha256": "c156ca9f8d91664326b8a5a307f14c066e5b89b5d3e7d1a425c8337677a2fc45",
+          "definitions": 260
+        },
+        {
+          "path": ".rules/dev/reference/js/1.9/reference_manifest.json",
+          "sha256": "95b2ac560697de6695980894be8e859007af824cd4d6ab1885f001182ea35ea1",
+          "definitions": 261
+        }
+      ],
+      "latestDefinitions": 273,
+      "oldExampleByteEquality": true,
+      "protectedFiles": 746,
+      "localLinks": 64,
+      "linkIssues": 0,
+      "scope": "Shared v18 package only; no product/server/authentication test claimed",
+      "testAggregation": {
+        "retainedSuccess": 56,
+        "reexecutedFailures": 3,
+        "sourceEquivalence": "Original test source reconstructed exactly by removing only the missing fixed: js_blank_108 field. Assertions unchanged.",
+        "initial": {
+          "summary": {
+            "pass": 56,
+            "fail": 3,
+            "skipped": 0
+          },
+          "testSha256": "b5511bdd85ba2f869f3dde33f8f5b256f1844a837ffb71bffd5957f6ba9a9083",
+          "resultSha256": "ea7c1237191b8f841a2a7cf56a8beb05a453a6d58708b6637af3a4e3776b1e52",
+          "failures": [
+            {
+              "name": "documentation preserves code and existing reference MD bytes",
+              "cause": "EPERM on publication rename"
+            },
+            {
+              "name": "same inputs generate byte-identical tables and case-report payload",
+              "cause": "EPERM on publication rename"
+            },
+            {
+              "name": "latest scope excludes nested named functions while auditing them",
+              "cause": "Missing fixed: js_blank_108 in test fixture"
+            }
+          ]
+        },
+        "targeted": {
+          "summary": {
+            "pass": 3,
+            "fail": 0,
+            "skipped": 0
+          },
+          "resultSha256": "e7978eb5efde952eb8cf3239b4b2b1c999e50fbf9614e2fc9e1d4780a6332e5c",
+          "wrapperSha256": "a4441553b759357d4dbf9df442e9f73ae13f29944fbb8e77533e800e20404395",
+          "command": "node .tmp/rules-v18-sync-20261206/resume-tests.cjs",
+          "effectiveHarnessSha256": "6382c9a135166b5200a0ad78d5fa5743648eed57f851ba86509e88cc6199e32d",
+          "executionScope": "The packaged runner is compiled with a name filter selecting only the three failed cases. Assertions and test bodies are unchanged; only the nested fixture gained the required fixed marker."
+        },
+        "tests": [
+          {
+            "name": "documentation preserves code and existing reference MD bytes",
+            "pass": true,
+            "evidenceRun": "targeted-after-fixture-correction"
+          },
+          {
+            "name": "catalog derives names, order and ID instead of duplicating them",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "missing metadata is unknown, not a guessed description",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "rejects unknown function",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "rejects duplicate function",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "rejects missing description",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "rejects wrong parameter count",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "rejects unknown metadata field",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "rejects wrong constructor return",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "rejects duplicate design ID",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "catalog excludes commented function examples",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "parameter metadata is checked in implementation order",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "change catalog records ADD MOD DEL and reordering without insertion noise",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "documentation update is guarded by the previous null SHA",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "successful real execution and design evidence can complete aggregation",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "same inputs generate byte-identical tables and case-report payload",
+            "pass": true,
+            "evidenceRun": "targeted-after-fixture-correction"
+          },
+          {
+            "name": "null conversion executes once without an extra generate pass",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "unchanged model is validated once during check or generate",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "failed test cannot become complete",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "nonzero exit cannot become complete",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "skipped test cannot become complete",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "unknown test cannot become complete",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "different conditions cannot become complete",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "missing source binding cannot become complete",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "changed source SHA cannot become complete",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "missing item is unknown",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "empty requirement plan adds missing design and test coverage",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "changed applied code fails the byte comparison",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "not applied cannot become complete",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "changed preservation target fails",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "changed direct evidence invalidates result",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "changed specification invalidates fixed context",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "unrelated target changes do not invalidate narrowly scoped evidence",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "changed generated bundle invalidates conversion without regeneration",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "incomplete bundle cannot be reused",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "changed acceptance criterion invalidates past results",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "changed function confirmation scope invalidates past results",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "invalid confirmation function is rejected",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "missing required metadata prevents completion",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "out-of-scope unknown metadata is listed without forcing a full rewrite",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "evidence kind mismatch is rejected",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "duplicate requirements and invalid paths are rejected",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "existing output is never overwritten",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "CLI incomplete aggregation exits 3 and argument error exits 2",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "latest automatic index matches and executes standalone function",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "latest generated index is deterministic",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "previous all-function index version remains usable",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "latest scope excludes nested named functions while auditing them",
+            "pass": true,
+            "evidenceRun": "targeted-after-fixture-correction"
+          },
+          {
+            "name": "automatic index rejects missing classification",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "automatic index rejects duplicate entry",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "automatic index rejects wrong scope",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "automatic index rejects missing description",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "automatic index rejects missing automatic index",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "automatic index rejects wrong header-body spacing",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "automatic index audit rejects altered signature",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "automatic index audit rejects altered description",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "automatic index audit rejects altered marker indent",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "automatic index audit rejects altered actual function name",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          },
+          {
+            "name": "explicit unavailable parser fails and does not publish output",
+            "pass": true,
+            "evidenceRun": "initial-unchanged-case"
+          }
+        ],
+        "environmentIssue": {
+          "status": "reproduced-cause-unidentified",
+          "renameProbe": {
+            "attempts": 40,
+            "pass": 39,
+            "fail": 1,
+            "failures": [
+              {
+                "id": 8,
+                "pass": false,
+                "code": "EPERM",
+                "fromExists": true,
+                "toExists": false
+              }
+            ],
+            "directory": ".tmp/rules-v18-sync-20261206/rename-probe"
+          },
+          "handleSearch": "handle.exe -nobanner rules-v18-sync-20261206: No matching handles found (after failures).",
+          "note": "No save retries/workarounds or runtime changes. Original pending outputs retained. Later successful cases do not resolve the intermittent EPERM."
+        }
+      },
+      "sourceRuntimeMapping": [
+        {
+          "path": "dev/tools/js-pieces/lib/case-report.cjs",
+          "sha256": "16d85a9ec6bd67494735432c925160d8af17fc318626b648857b6560e648ab2d"
+        },
+        {
+          "path": "dev/tools/js-pieces/lib/function-index.cjs",
+          "sha256": "5c106f586972ca493f3d24cd1659e20f6234a797f9a3f7e666a7f32d63138339"
+        },
+        {
+          "path": "dev/tools/js-pieces/lib/function-source.cjs",
+          "sha256": "911d22e30d831cf6d359068ce2befedcc73d9f914f963e31e127b4d843ee69ab"
+        },
+        {
+          "path": "dev/tools/js-pieces/lib/generate-js.cjs",
+          "sha256": "d302027cdae094c5908396b14250bc249e459672050f2b1e3f52c6965b030235"
+        },
+        {
+          "path": "dev/tools/js-pieces/lib/generate-md.cjs",
+          "sha256": "dc86ab5e9a26d53eca5e54d469ec6332de07dde4759f5f7b753aaa2c7c21a215"
+        },
+        {
+          "path": "dev/tools/js-pieces/lib/render-graph.cjs",
+          "sha256": "05f1abd60c03e9a18ca18349e106cb8f3c5318ee58cb4d9ed0e87f5785e5f597"
+        },
+        {
+          "path": "dev/tools/js-pieces/lib/runner.cjs",
+          "sha256": "e696e8d4288bcfe40616f5dc93acbc801d769dbe1d007e676246d4dae5ffff79"
+        },
+        {
+          "path": "dev/tools/js-pieces/lib/validate.cjs",
+          "sha256": "4de04215ce1bdf8915cdcc86f108e2e083524830e978f4acace3f27072ad86fa"
+        }
+      ],
+      "priorTests": "Prior case67/case57 results retained; no claim that all original product or selection-authoring tests were rerun in the shared package.",
+      "stagingRoot": ".tmp/rules-v18-sync-20261206/project",
+      "temporaryFiles": "Initial failed pending outputs and reports were archived in source case57/shared-rules-v18-evidence.json.gz before approved local staging cleanup. No directory-removal exception is applied to the distributed converter.",
+      "parserUsed": {
+        "version": "6.0.3",
+        "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+      },
+      "timingScope": "Elapsed from preparation start through package verification, including conversation/interruption and waits; not pure work time. Final record writing is outside that value.",
+      "evidenceArchive": {
+        "file": "shared-rules-v18-evidence.json.gz",
+        "sha256": "55f5bb353ba41d7ca70429a135b1553f39f9c08a7f8efef7e6e360495b66e30e",
+        "entries": 25
+      }
     }
   },
   "java": {

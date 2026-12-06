@@ -108,7 +108,7 @@ criterionSha256は、項目id・kind・description・対象IDと各対象の確�
 ## 実行と出力
 
 ```text
-node .rules/dev/tools/js-pieces/js-pieces.cjs case-report --root . --plan <案件計画.json> --out-dir <新しい出力先>
+node scripts/pieces/js-pieces.cjs case-report --root . --plan <案件計画.json> --out-dir <新しい出力先>
 ```
 
 既存出力・製品を上書きしない。functions.json/.md、changes.json/.md、checks.md、final.md、case-report.json、実行記録result.jsonを出力する。case-report.jsonのsummary.completeが完了判定、result.jsonのsuccessは資料生成処理の成功を表す。

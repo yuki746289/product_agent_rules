@@ -35,8 +35,20 @@ module.exports = function generateMd(m, root, mdp, man) { const cell = x => (typ
 } out += '[目次へ戻る](#toc)\n\n<a id="spacing"></a>\n## 配置・空行\n\n'; for (var [key, plan] of Object.entries(m.spacing.plans)) {
     out += '### ' + key + '\n\n|順|配置ID|種別|\n|---|---|---|\n';
     plan.entities.forEach((e, i) => out += '|' + (i + 1) + '|' + e.id + '|' + (e.comment ? 'コメント' : 'コード') + '|\n');
+    if (plan.annotationGroups?.length) {
+        out += '\n|処理目的|注記を先頭へまとめる使用箇所ID（順序固定）|\n|---|---|\n';
+        for (const group of plan.annotationGroups)
+            out += '|' + cell(group.purpose) + '|' + cell(group.ids) + '|\n';
+    }
     out += '\n|前|後|空行数|ピース|\n|---|---|---:|---|\n';
     for (var b of plan.boundaries)
         out += '|' + (b.before || '先頭') + '|' + (b.after || '末尾') + '|' + b.count + '|' + b.ref + '@' + b.version + '|\n';
     out += '\n';
-} return out; })(m); };
+}
+const automaticIndex=require('./function-index.cjs').indexData(m,new Map(man.definitions.map(entry=>[entry.id,entry])));
+if(automaticIndex){
+ out=out.replace('- [配置・空行](#spacing)','- [配置・空行](#spacing)\n- [自動関数一覧](#function-index)');
+ out+='\n<a id="function-index"></a>\n## 自動関数一覧\n\n構成：js_comment_index_auto_001@'+automaticIndex.rule.version+'。'+(automaticIndex.rule.roles.scope==='file-named-functions'?'ファイル直下の名前付き関数を正本から取得する。':'内部関数・無名コールバックを含む全実関数を正本から取得する。')+'\n\n|使用箇所|名前|引数順|所属|分類|説明|\n|---|---|---|---|---|---|\n';
+ for(const row of automaticIndex.rows)out+='|'+[row.pieceId,row.name??'無名コールバック',row.parameters.map(p=>p.name).join(', ')||'なし',row.ownerPieceId??'ファイル',automaticIndex.sections.find(s=>s.id===row.sectionPieceId).label,row.description].map(cell).join('|')+'|\n';
+}
+return out; })(m); };

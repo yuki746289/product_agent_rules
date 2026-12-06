@@ -287,6 +287,47 @@ test('CLI incomplete aggregation exits 3 and argument error exits 2', () => {
   const bad = spawnSync(process.execPath, [cli, 'case-report', '--root', root], { encoding: 'utf8' }); assert.equal(bad.status, 2);
 });
 
+
+// Standalone latest-reference cases. No product source or case archive is read.
+function indexedFixture(version='1.18') {
+  const m=fixture(); delete m.documentation;
+  const manifestPath='.rules/dev/reference/js/'+version+'/reference_manifest.json';
+  m.references={manifestPath,manifestSha256:sha256(fs.readFileSync(path.join(root,manifestPath)))};
+  m.graph.defs.push({id:'DSection',role:'meaning',value:'値取得'},{id:'DDescription',role:'meaning',value:'固定値取得'});
+  m.graph.pieces.push(
+    {id:'PEmptyA',ref:'js_comment_empty_001',version:'draft-2',slots:{}},
+    {id:'PEmptyB',ref:'js_comment_empty_001',version:'draft-2',slots:{}},
+    {id:'PDivider',ref:'js_comment_divider_003',version:'draft-1',slots:{}},
+    {id:'PSection',ref:'js_comment_index_section_001',version:'draft-1',slots:{dividerPiece:'PDivider',sectionMeaningRef:'DSection'}},
+    {id:'PLast',ref:'js_comment_divider_003',version:'draft-1',slots:{}});
+  const ids=['PEmptyA','PEmptyB','PSection','PLast','PStatement'];
+  m.spacing.plans['FILE:roots']={entities:ids.map(id=>({id,comment:id!=='PStatement'})),boundaries:[null,...ids].map((before,i)=>({before,after:ids[i]??null,ref:i===4?'js_blank_007':'js_blank_001',version:'draft-1',count:i===4?2:0}))};
+  m.graph.composition.rules.push({ref:'js_comment_index_auto_001',version:version==='1.17'?'draft-1':'draft-2',ids:['PSection','PLast'],roles:{scope:version==='1.17'?'all-functions':'file-named-functions',sectionPieceIds:['PSection'],entries:[{pieceId:'PFunction',sectionPieceId:'PSection',descriptionMeaningRef:'DDescription'}]}});
+  return m;
+}
+const {createContext}=require('../lib/io.cjs'),{loadReferences}=require('../lib/references.cjs'),{validateModel}=require('../lib/validate.cjs'),{generateJs}=require('../lib/generate-js.cjs'),{auditIndex}=require('../lib/function-index.cjs');
+function indexedCode(m){const registry=loadReferences(createContext(root),m.references).registry;validateModel(m,registry);return{registry,code:generateJs(m,registry)};}
+test('latest automatic index matches and executes standalone function',()=>{const m=indexedFixture(),{code,registry}=indexedCode(m),audit=auditIndex(m,registry,code.toString('utf8'));assert.equal(audit.total,1);assert.equal(audit.verifiedDefinitions,1);assert.equal(audit.scope,'file-named-functions');assert(code.includes('//      selectValue();'));assert(code.includes('//      @piece js_comment_index_auto_001@draft-2 use=PFunction'));assert.equal(vm.runInNewContext(code+'\nselectValue()'),7);});
+test('latest generated index is deterministic',()=>{const m=indexedFixture();assert.deepEqual(indexedCode(m).code,indexedCode(m).code);});
+test('previous all-function index version remains usable',()=>{const m=indexedFixture('1.17'),{code,registry}=indexedCode(m);assert.equal(auditIndex(m,registry,code.toString('utf8')).scope,'all-functions');assert(code.includes('// @piece js_comment_index_auto_001@draft-1 use=PFunction'));});
+test('latest scope excludes nested named functions while auditing them',()=>{const m=indexedFixture();m.graph.defs.push({id:'DInner',role:'identifier',value:'selectInner'});for(const [id,ref,slots]of [
+  ['PIValue','js_value_literal_001',{literalDataRef:'DValue'}],['PIReturn','js_return_001',{expressionPiece:'PIValue'}],['PIFunction','js_function_001',{parameterPieceList:[],statementPieceList:['PIReturn']}],['PIItem','js_declaration_item_001',{variableDefinitionRef:'DInner',initializerPiece:'PIFunction'}],['PIDeclare','js_declare_001',{declarationItemPieceList:['PIItem']}],['PIStatement','js_statement_declare_001',{declarationPiece:'PIDeclare',endPiece:'PEnd'}]])m.graph.pieces.push({id,ref,version:ref==='js_function_001'?'draft-3':ref==='js_value_literal_001'?'draft-1':'draft-2',slots});m.graph.pieces.find(p=>p.id==='PFunction').slots.statementPieceList.unshift('PIStatement');const bounds=(before,after)=>({before,after,ref:'js_blank_108',version:'draft-1',count:0});m.spacing.plans['PIFunction:statementPieceList']={fixed:'js_blank_108',entities:[{id:'PIReturn',comment:false}],boundaries:[bounds(null,'PIReturn'),bounds('PIReturn',null)]};m.spacing.plans['PFunction:statementPieceList']={entities:[{id:'PIStatement',comment:false},{id:'PReturn',comment:false}],boundaries:[{before:null,after:'PIStatement',ref:'js_blank_101',version:'draft-1',count:0},{before:'PIStatement',after:'PReturn',ref:'js_blank_004',version:'draft-1',count:1},{before:'PReturn',after:null,ref:'js_blank_013',version:'draft-1',count:0}]};const {code,registry}=indexedCode(m),audit=auditIndex(m,registry,code.toString('utf8'));assert.equal(audit.total,1);assert.equal(audit.verifiedDefinitions,2);assert(!code.toString('utf8').split('let selectValue')[0].includes('selectInner'));});
+for(const [name,change,expected]of [
+ ['missing classification',m=>m.graph.composition.rules[0].roles.entries.pop(),/missing classification/],
+ ['duplicate entry',m=>m.graph.composition.rules[0].roles.entries.push(m.graph.composition.rules[0].roles.entries[0]),/duplicate entry/],
+ ['wrong scope',m=>m.graph.composition.rules[0].roles.scope='all-functions',/invalid scope/],
+ ['missing description',m=>m.graph.defs.find(d=>d.id==='DDescription').value='',/missing description/],
+ ['missing automatic index',m=>m.graph.composition.rules=[],/requires automatic index/],
+ ['wrong header-body spacing',m=>m.spacing.plans['FILE:roots'].boundaries[4].count=0,/boundary requires 2/]
+])test('automatic index rejects '+name,()=>assert.throws(()=>indexedCode((m=>{change(m);return m;})(indexedFixture())),expected));
+for(const [name,change]of [
+ ['signature',s=>s.replace('//      selectValue();','//      selectOther();')],
+ ['description',s=>s.replace('//      固定値取得','//      誤った説明')],
+ ['marker indent',s=>s.replace('//      @piece js_comment_index_auto_001','// @piece js_comment_index_auto_001')],
+ ['actual function name',s=>s.replace('let selectValue','let selectOther')]
+])test('automatic index audit rejects altered '+name,()=>{const m=indexedFixture(),{code,registry}=indexedCode(m);assert.throws(()=>auditIndex(m,registry,change(code.toString('utf8'))));});
+test('explicit unavailable parser fails and does not publish output',()=>{const m=indexedFixture(),input=put('unavailable-parser.js.pieces.json',m),out=path.join(work,'unavailable-output'),child=spawnSync(process.execPath,[path.resolve(__dirname,'../js-pieces.cjs'),'generate','--root',root,'--model',input,'--out-dir',out],{cwd:root,env:{...process.env,JS_PIECES_TYPESCRIPT:path.join(work,'missing-typescript.js')},encoding:'utf8'});assert.equal(child.status,1);assert(child.stderr.includes('parser unavailable'));assert(!fs.existsSync(out));assert(!fs.existsSync(out+'.pending'));});
+
 const outputArgument = process.argv.indexOf('--report');
 const result = { format: 'js-piece-report-tests', version: 1, checkedAt: new Date().toISOString(), node: process.version, durationMs: performance.now() - started,
   test: descriptor(__filename), tests: results, summary: { pass: results.filter(t => t.pass).length, fail: results.filter(t => !t.pass).length, skipped: 0 }, temporaryWork: rel(work) };

@@ -75,9 +75,9 @@ v17を保持してv18を新規作成しました。全開発区分の製品コ�
 - 手順10は有効な各工程結果の集約で完了判定し、同じ検査を繰り返しません。未確認・失効・不合格を合格にしません。
 - 関数一覧・変更一覧・確認表・最終集約表を実データから生成します。承認済みの工程はその範囲で続行し、新しい判断・不整合・失敗・指定停止点では停止します。
 
-[ピース共通運用](.rules_v18/dev/custom/rules_dev_pieces.md)、[JS規則](.rules_v18/dev/custom/rules_dev_js_pieces.md)、[JS変換器1.1.0](.rules_v18/dev/tools/js-pieces/README.md)、[Java規則](.rules_v18/dev/custom/rules_dev_java_pieces.md)、[Java変換器1.1.0](.rules_v18/dev/tools/java-pieces/README.md)、[変更・確認記録](修正_v18.md)を参照してください。
+[ピース共通運用](.rules_v18/dev/custom/rules_dev_pieces.md)、[JS規則](.rules_v18/dev/custom/rules_dev_js_pieces.md)、[JS変換器1.2.2](.rules_v18/dev/tools/js-pieces/README.md)、[Java規則](.rules_v18/dev/custom/rules_dev_java_pieces.md)、[Java変換器1.1.0](.rules_v18/dev/tools/java-pieces/README.md)、[変更・確認記録](修正_v18.md)を参照してください。
 
-配布用dev/rules_dev_custom.mdは空のままです。JSリファレンスは採用集合1.7とその依存版を同梱し、ID・版・SHAを保持します。Javaは参照集合1.0の12 MD・68定義、変換器・更新処理・工程資料生成と[独立サンプル2組](.rules_v18/dev/examples/pieces-java/README.md)を同梱します。Java変換器の対応構文はrelease 14です。コード生成の合格だけで仕様判断・機能・連携・ブラウザの合格にはしません。
+配布用dev/rules_dev_custom.mdは空のままです。JSリファレンスは新規採用集合1.18と既存の旧版を同梱し、ID・版・SHAを保持します。Javaは参照集合1.0の12 MD・68定義、変換器・更新処理・工程資料生成と[独立サンプル2組](.rules_v18/dev/examples/pieces-java/README.md)を同梱します。Java変換器の対応構文はrelease 14です。コード生成の合格だけで仕様判断・機能・連携・ブラウザの合格にはしません。
 
 旧v17は[当時の変更記録](修正_v17.md)とルールセットを保持します。v17までの全行目視・証跡帳票の規定は、v18ではピース共通運用による読替えを優先します。
 

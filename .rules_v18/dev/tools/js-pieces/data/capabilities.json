@@ -2,9 +2,20 @@
   "format": "js-piece-converter-capabilities",
   "version": 1,
   "collections": {
+    ".rules/dev/reference/js/1.10/reference_manifest.json": "1567fd39d05642cfef019025a69c420e17e84affa39a98f945b62e141404b876",
+    ".rules/dev/reference/js/1.9/reference_manifest.json": "95b2ac560697de6695980894be8e859007af824cd4d6ab1885f001182ea35ea1",
+    ".rules/dev/reference/js/1.8/reference_manifest.json": "c156ca9f8d91664326b8a5a307f14c066e5b89b5d3e7d1a425c8337677a2fc45",
     ".rules/dev/reference/js/1.7/reference_manifest.json": "15b4011259ba22f350a35247a0720637852bd8b11bfdb7d569ebba56fae85d50",
     ".rules/dev/reference/js/1.0/reference_manifest.json": "5b712d83d496adeb3a043d6d3823d9cac00c47c986a4708774cd898c9f67b1dd",
-    ".rules/dev/reference/js/1.2/reference_manifest.json": "b538c941e191b0c0256ee5117f0e777f6084eb81af3fad196ba4b9897ed097a5"
+    ".rules/dev/reference/js/1.2/reference_manifest.json": "b538c941e191b0c0256ee5117f0e777f6084eb81af3fad196ba4b9897ed097a5",
+    ".rules/dev/reference/js/1.11/reference_manifest.json": "3c5e07602f25db6f9a8d7a5448dbb293ab1a9f10ed5e7695e32f34cffc1f9555",
+    ".rules/dev/reference/js/1.12/reference_manifest.json": "6c0ab9375331def4e3306c776a6298ee5159dd40f80e41f8e5d3f4a0f314c46e",
+    ".rules/dev/reference/js/1.13/reference_manifest.json": "736ee6491d3353b429fc247de884d5b7af6f955fe2e43feb7a4579b7f6d018a8",
+    ".rules/dev/reference/js/1.14/reference_manifest.json": "9aae7410cabbec28b515f0e7dd3a3cb89d9b6f250e1b79de6ee5da0def0883ba",
+    ".rules/dev/reference/js/1.15/reference_manifest.json": "2714f688aa0ab895847f723d1e507c36d0a0e9347019a46e84474ceb4ba2727a",
+    ".rules/dev/reference/js/1.16/reference_manifest.json": "f95f410eb94891cf91838e5170de1f2449b3f78902f32d61323f9d7ad6161f51",
+    ".rules/dev/reference/js/1.17/reference_manifest.json": "0133ea278e941852ef671d5812975f157649bedf7230e723a60ac490b736b289",
+    ".rules/dev/reference/js/1.18/reference_manifest.json": "813d5e2e01cdb5bbe7d4450970339974a75ef107cb2ac40f7ada586952c30b7e"
   },
   "contracts": {
     "js_value_literal_001@draft-1": {
@@ -44,7 +55,8 @@
             "array": true,
             "nullable": false,
             "pieces": [
-              "js_parameter_001"
+              "js_parameter_001",
+              "js_parameter_default_001"
             ],
             "roles": [],
             "fixed": []
@@ -57,7 +69,30 @@
               "js_loop_for_002",
               "js_return_001",
               "js_statement_declare_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_001",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_005",
+              "js_if_006",
+              "js_if_007",
+              "js_if_008",
+              "js_loop_for_001",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -72,7 +107,8 @@
             "array": true,
             "nullable": false,
             "pieces": [
-              "js_parameter_001"
+              "js_parameter_001",
+              "js_parameter_default_001"
             ],
             "roles": [],
             "fixed": []
@@ -93,7 +129,24 @@
               "js_return_001",
               "js_statement_declare_001",
               "js_statement_expr_001",
-              "js_try_001"
+              "js_try_001",
+              "js_if_001",
+              "js_if_005",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_006",
+              "js_if_008",
+              "js_loop_for_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -139,7 +192,11 @@
               "js_expr_typeof_001",
               "js_function_001",
               "js_function_003",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_function_005",
+              "js_expr_array_rows_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -177,7 +234,9 @@
               "js_expr_decrement_001",
               "js_expr_delete_001",
               "js_expr_increment_001",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_identifier_001",
+              "js_expr_string_single_001"
             ],
             "roles": [],
             "fixed": []
@@ -231,7 +290,18 @@
               "js_function_001",
               "js_function_002",
               "js_function_003",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_array_rows_001",
+              "js_value_hex_001",
+              "js_value_ref_001",
+              "js_expr_private_001",
+              "js_expr_binary_002",
+              "js_call_001",
+              "js_expr_positive_001",
+              "js_expr_subtract_001",
+              "js_expr_string_single_001",
+              "js_function_004",
+              "js_function_005"
             ],
             "roles": [],
             "fixed": []
@@ -291,7 +361,39 @@
             "array": false,
             "nullable": false,
             "pieces": [
-              "js_function_001"
+              "js_function_001",
+              "js_value_literal_001",
+              "js_value_hex_001",
+              "js_value_ref_001",
+              "js_expr_identifier_001",
+              "js_expr_private_001",
+              "js_expr_this_001",
+              "js_expr_array_001",
+              "js_expr_array_rows_001",
+              "js_expr_object_001",
+              "js_expr_binary_001",
+              "js_expr_binary_002",
+              "js_expr_call_002",
+              "js_call_001",
+              "js_expr_conditional_001",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_positive_001",
+              "js_expr_not_002",
+              "js_expr_new_001",
+              "js_expr_regex_001",
+              "js_expr_typeof_001",
+              "js_expr_subtract_001",
+              "js_expr_string_single_001",
+              "js_function_002",
+              "js_function_003",
+              "js_function_004",
+              "js_function_005",
+              "js_await_001",
+              "js_condition_and_001",
+              "js_condition_and_002"
             ],
             "roles": [],
             "fixed": []
@@ -323,7 +425,8 @@
             "pieces": [
               "js_declare_001",
               "js_declare_002",
-              "js_declare_004"
+              "js_declare_004",
+              "js_declare_003"
             ],
             "roles": [],
             "fixed": []
@@ -357,7 +460,10 @@
               "js_expr_new_001",
               "js_expr_regex_001",
               "js_expr_this_001",
-              "js_value_ref_001"
+              "js_value_ref_001",
+              "js_expr_array_rows_001",
+              "js_value_literal_001",
+              "js_expr_string_single_001"
             ],
             "roles": [],
             "fixed": []
@@ -394,7 +500,10 @@
               "js_function_003",
               "js_function_004",
               "js_value_literal_001",
-              "js_value_ref_001"
+              "js_value_ref_001",
+              "js_expr_array_rows_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -447,7 +556,10 @@
               "js_expr_object_001",
               "js_expr_positive_001",
               "js_function_001",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_array_rows_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -485,7 +597,10 @@
               "js_expr_this_001",
               "js_function_001",
               "js_value_literal_001",
-              "js_value_ref_001"
+              "js_value_ref_001",
+              "js_expr_array_rows_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -532,7 +647,9 @@
               "js_expr_group_001",
               "js_expr_identifier_001",
               "js_expr_member_001",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -563,7 +680,10 @@
               "js_expr_positive_001",
               "js_expr_typeof_001",
               "js_value_literal_001",
-              "js_value_ref_001"
+              "js_value_ref_001",
+              "js_expr_new_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -611,7 +731,10 @@
               "js_expr_object_001",
               "js_value_hex_001",
               "js_value_literal_001",
-              "js_value_ref_001"
+              "js_value_ref_001",
+              "js_expr_new_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -632,7 +755,8 @@
               "js_expr_call_002",
               "js_expr_identifier_001",
               "js_expr_member_001",
-              "js_expr_not_002"
+              "js_expr_not_002",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -656,7 +780,21 @@
               "js_statement_declare_001",
               "js_statement_expr_001",
               "js_throw_001",
-              "js_try_001"
+              "js_try_001",
+              "js_if_001",
+              "js_if_005",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_002",
+              "js_if_004",
+              "js_if_006",
+              "js_if_008",
+              "js_loop_in_001",
+              "js_loop_while_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -674,7 +812,9 @@
               "js_expr_identifier_001",
               "js_expr_member_001",
               "js_expr_object_001",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_string_single_001",
+              "js_expr_negative_001"
             ],
             "roles": [],
             "fixed": []
@@ -694,7 +834,31 @@
               "js_if_011",
               "js_return_002",
               "js_statement_declare_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_return_001",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_001",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_005",
+              "js_if_006",
+              "js_if_007",
+              "js_if_008",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -710,7 +874,8 @@
             "nullable": false,
             "pieces": [
               "js_block_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001"
             ],
             "roles": [],
             "fixed": []
@@ -871,7 +1036,11 @@
             "pieces": [
               "js_comment_content_001",
               "js_comment_empty_001",
-              "js_comment_note_001"
+              "js_comment_note_001",
+              "js_comment_data_example_001",
+              "js_comment_divider_004",
+              "js_comment_continuation_001",
+              "js_comment_id_001"
             ],
             "roles": [],
             "fixed": []
@@ -887,7 +1056,32 @@
             "nullable": false,
             "pieces": [
               "js_comment_header_001",
-              "js_comment_id_001"
+              "js_comment_id_001",
+              "js_comment_divider_003",
+              "js_comment_note_001",
+              "js_comment_section_001",
+              "js_comment_divider_001",
+              "js_comment_major_001",
+              "js_comment_process_001",
+              "js_comment_disabled_001",
+              "js_comment_empty_001",
+              "js_comment_divider_002",
+              "js_comment_code_example_001",
+              "js_comment_content_001",
+              "js_comment_function_001",
+              "js_comment_signature_001",
+              "js_comment_index_001",
+              "js_comment_parameter_001",
+              "js_comment_condition_001",
+              "js_comment_call_001",
+              "js_comment_attach_001",
+              "js_comment_field_001",
+              "js_comment_signature_let_001",
+              "js_comment_signature_var_001",
+              "js_comment_index_section_001",
+              "js_comment_data_example_001",
+              "js_comment_divider_004",
+              "js_comment_continuation_001"
             ],
             "roles": [],
             "fixed": []
@@ -898,7 +1092,30 @@
             "pieces": [
               "js_class_001",
               "js_statement_declare_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_001",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_005",
+              "js_if_006",
+              "js_if_007",
+              "js_if_008",
+              "js_if_009",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_throw_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_import_named_001",
+              "js_export_named_001"
             ],
             "roles": [],
             "fixed": []
@@ -915,7 +1132,8 @@
             "pieces": [
               "js_declare_001",
               "js_declare_002",
-              "js_expr_identifier_001"
+              "js_expr_identifier_001",
+              "js_declare_003"
             ],
             "roles": [],
             "fixed": []
@@ -941,7 +1159,29 @@
               "js_if_009",
               "js_loop_of_001",
               "js_statement_declare_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_if_001",
+              "js_if_005",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_006",
+              "js_if_008",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_while_001",
+              "js_return_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -983,7 +1223,8 @@
               "js_expr_call_002",
               "js_expr_identifier_001",
               "js_expr_member_001",
-              "js_expr_not_002"
+              "js_expr_not_002",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -996,7 +1237,8 @@
               "js_continue_001",
               "js_return_001",
               "js_return_002",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001"
             ],
             "roles": [],
             "fixed": []
@@ -1049,7 +1291,8 @@
               "js_expr_binary_001",
               "js_expr_group_001",
               "js_expr_identifier_001",
-              "js_expr_member_001"
+              "js_expr_member_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -1065,7 +1308,9 @@
               "js_expr_negative_001",
               "js_expr_new_001",
               "js_expr_object_001",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -1083,7 +1328,10 @@
               "js_expr_negative_001",
               "js_expr_new_001",
               "js_expr_not_002",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_array_rows_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -1111,7 +1359,9 @@
               "js_expr_binary_001",
               "js_expr_identifier_001",
               "js_expr_member_001",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -1134,7 +1384,31 @@
               "js_expr_member_001",
               "js_expr_object_001",
               "js_function_003",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_array_rows_001",
+              "js_value_hex_001",
+              "js_value_ref_001",
+              "js_expr_private_001",
+              "js_expr_this_001",
+              "js_expr_binary_002",
+              "js_call_001",
+              "js_expr_conditional_001",
+              "js_expr_group_001",
+              "js_expr_negative_001",
+              "js_expr_positive_001",
+              "js_expr_not_002",
+              "js_expr_new_001",
+              "js_expr_regex_001",
+              "js_expr_typeof_001",
+              "js_expr_subtract_001",
+              "js_expr_string_single_001",
+              "js_function_001",
+              "js_function_002",
+              "js_function_004",
+              "js_function_005",
+              "js_await_001",
+              "js_condition_and_001",
+              "js_condition_and_002"
             ],
             "roles": [],
             "fixed": []
@@ -1154,7 +1428,8 @@
               "js_expr_group_001",
               "js_expr_identifier_001",
               "js_expr_member_001",
-              "js_expr_not_002"
+              "js_expr_not_002",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -1200,7 +1475,8 @@
             "pieces": [
               "js_condition_and_002",
               "js_expr_binary_001",
-              "js_expr_call_002"
+              "js_expr_call_002",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -1211,7 +1487,32 @@
             "pieces": [
               "js_if_007",
               "js_statement_declare_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_if_001",
+              "js_if_005",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_006",
+              "js_if_008",
+              "js_if_009",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_return_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -1242,7 +1543,8 @@
             "nullable": false,
             "pieces": [
               "js_declare_001",
-              "js_declare_002"
+              "js_declare_002",
+              "js_declare_003"
             ],
             "roles": [],
             "fixed": []
@@ -1253,7 +1555,9 @@
             "pieces": [
               "js_condition_and_002",
               "js_expr_binary_001",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -1276,7 +1580,29 @@
               "js_loop_for_002",
               "js_loop_of_001",
               "js_statement_declare_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_if_001",
+              "js_if_005",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_006",
+              "js_if_008",
+              "js_loop_for_001",
+              "js_loop_in_001",
+              "js_loop_while_001",
+              "js_return_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -1296,7 +1622,8 @@
               "js_expr_binary_001",
               "js_expr_identifier_001",
               "js_expr_member_001",
-              "js_expr_not_002"
+              "js_expr_not_002",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -1306,7 +1633,8 @@
             "nullable": false,
             "pieces": [
               "js_block_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001"
             ],
             "roles": [],
             "fixed": []
@@ -1331,7 +1659,8 @@
             "array": true,
             "nullable": false,
             "pieces": [
-              "js_expr_binary_001"
+              "js_expr_binary_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -1347,7 +1676,8 @@
             "nullable": false,
             "pieces": [
               "js_expr_identifier_001",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_string_single_001"
             ],
             "roles": [],
             "fixed": []
@@ -1393,7 +1723,13 @@
               "js_if_007",
               "js_return_001",
               "js_statement_declare_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_if_001",
+              "js_if_005",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_002",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -1431,7 +1767,8 @@
               "js_assign_003",
               "js_condition_and_001",
               "js_condition_and_002",
-              "js_expr_binary_001"
+              "js_expr_binary_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -1475,7 +1812,32 @@
             "pieces": [
               "js_if_007",
               "js_statement_declare_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_if_001",
+              "js_if_005",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_006",
+              "js_if_008",
+              "js_if_009",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_return_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -1497,7 +1859,31 @@
               "js_if_009",
               "js_return_001",
               "js_return_002",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001",
+              "js_statement_declare_001",
+              "js_if_001",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_005",
+              "js_if_006",
+              "js_if_007",
+              "js_if_008",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_init_002",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -1519,7 +1905,11 @@
               "js_comment_header_001",
               "js_comment_index_001",
               "js_comment_note_001",
-              "js_comment_section_001"
+              "js_comment_section_001",
+              "js_comment_data_example_001",
+              "js_comment_divider_004",
+              "js_comment_continuation_001",
+              "js_comment_id_001"
             ],
             "roles": [],
             "fixed": []
@@ -1529,7 +1919,8 @@
             "nullable": false,
             "pieces": [
               "js_event_load_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001"
             ],
             "roles": [],
             "fixed": []
@@ -1538,7 +1929,8 @@
             "array": true,
             "nullable": false,
             "pieces": [
-              "js_statement_declare_001"
+              "js_statement_declare_001",
+              "js_init_002"
             ],
             "roles": [],
             "fixed": []
@@ -1547,7 +1939,8 @@
             "array": true,
             "nullable": false,
             "pieces": [
-              "js_statement_declare_001"
+              "js_statement_declare_001",
+              "js_init_002"
             ],
             "roles": [],
             "fixed": []
@@ -1573,7 +1966,8 @@
             "nullable": false,
             "pieces": [
               "js_declare_001",
-              "js_declare_002"
+              "js_declare_002",
+              "js_declare_003"
             ],
             "roles": [],
             "fixed": []
@@ -1596,7 +1990,29 @@
               "js_if_009",
               "js_loop_in_001",
               "js_statement_declare_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_if_001",
+              "js_if_005",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_006",
+              "js_if_008",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_return_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -1612,7 +2028,10 @@
             "nullable": false,
             "pieces": [
               "js_expr_property_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_statement_declare_001",
+              "js_assign_001",
+              "js_init_002"
             ],
             "roles": [],
             "fixed": []
@@ -1652,7 +2071,39 @@
             "array": false,
             "nullable": false,
             "pieces": [
-              "js_expr_identifier_001"
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_object_001",
+              "js_function_003",
+              "js_value_literal_001",
+              "js_expr_array_rows_001",
+              "js_value_hex_001",
+              "js_value_ref_001",
+              "js_expr_private_001",
+              "js_expr_this_001",
+              "js_expr_binary_002",
+              "js_call_001",
+              "js_expr_conditional_001",
+              "js_expr_group_001",
+              "js_expr_negative_001",
+              "js_expr_positive_001",
+              "js_expr_not_002",
+              "js_expr_new_001",
+              "js_expr_regex_001",
+              "js_expr_typeof_001",
+              "js_expr_subtract_001",
+              "js_expr_string_single_001",
+              "js_function_001",
+              "js_function_002",
+              "js_function_004",
+              "js_function_005",
+              "js_await_001",
+              "js_condition_and_001",
+              "js_condition_and_002"
             ],
             "roles": [],
             "fixed": []
@@ -1667,7 +2118,8 @@
             "array": true,
             "nullable": false,
             "pieces": [
-              "js_parameter_001"
+              "js_parameter_001",
+              "js_parameter_default_001"
             ],
             "roles": [],
             "fixed": []
@@ -1680,7 +2132,30 @@
               "js_if_009",
               "js_statement_declare_001",
               "js_statement_expr_001",
-              "js_try_002"
+              "js_try_002",
+              "js_if_001",
+              "js_if_005",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_006",
+              "js_if_008",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_return_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_assign_002",
+              "js_init_001",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -1696,7 +2171,9 @@
             "nullable": false,
             "pieces": [
               "js_expr_call_002",
-              "js_expr_new_001"
+              "js_expr_new_001",
+              "js_expr_identifier_001",
+              "js_value_ref_001"
             ],
             "roles": [],
             "fixed": []
@@ -1711,7 +2188,34 @@
             "array": true,
             "nullable": false,
             "pieces": [
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001",
+              "js_statement_declare_001",
+              "js_if_001",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_005",
+              "js_if_006",
+              "js_if_007",
+              "js_if_008",
+              "js_if_009",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_return_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_init_002",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -1730,7 +2234,34 @@
             "array": true,
             "nullable": false,
             "pieces": [
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001",
+              "js_statement_declare_001",
+              "js_if_001",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_005",
+              "js_if_006",
+              "js_if_007",
+              "js_if_008",
+              "js_if_009",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_return_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_init_002",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -1739,7 +2270,34 @@
             "array": true,
             "nullable": false,
             "pieces": [
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001",
+              "js_statement_declare_001",
+              "js_if_001",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_005",
+              "js_if_006",
+              "js_if_007",
+              "js_if_008",
+              "js_if_009",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_return_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_init_002",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -1783,7 +2341,8 @@
             "array": true,
             "nullable": false,
             "pieces": [
-              "js_parameter_001"
+              "js_parameter_001",
+              "js_parameter_default_001"
             ],
             "roles": [],
             "fixed": []
@@ -1793,7 +2352,33 @@
             "nullable": false,
             "pieces": [
               "js_statement_declare_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_001",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_005",
+              "js_if_006",
+              "js_if_007",
+              "js_if_008",
+              "js_if_009",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_return_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -1841,7 +2426,24 @@
               "js_return_002",
               "js_statement_declare_001",
               "js_statement_expr_001",
-              "js_try_001"
+              "js_try_001",
+              "js_if_001",
+              "js_if_005",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_006",
+              "js_if_008",
+              "js_loop_for_001",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -1949,7 +2551,8 @@
             "array": false,
             "nullable": false,
             "pieces": [
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_string_single_001"
             ],
             "roles": [],
             "fixed": []
@@ -1964,7 +2567,8 @@
             "array": true,
             "nullable": false,
             "pieces": [
-              "js_parameter_001"
+              "js_parameter_001",
+              "js_parameter_default_001"
             ],
             "roles": [],
             "fixed": []
@@ -1985,7 +2589,31 @@
               "js_if_007",
               "js_loop_of_001",
               "js_return_001",
-              "js_statement_declare_001"
+              "js_statement_declare_001",
+              "js_if_001",
+              "js_if_005",
+              "js_init_002",
+              "js_if_002",
+              "js_statement_expr_001",
+              "js_if_003",
+              "js_if_004",
+              "js_if_006",
+              "js_if_008",
+              "js_if_009",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_while_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_001",
+              "js_assign_002",
+              "js_init_001",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -2003,7 +2631,12 @@
               "js_comment_call_001",
               "js_comment_code_example_001",
               "js_comment_empty_001",
-              "js_comment_note_001"
+              "js_comment_note_001",
+              "js_comment_data_example_001",
+              "js_comment_process_001",
+              "js_comment_divider_004",
+              "js_comment_continuation_001",
+              "js_comment_id_001"
             ],
             "roles": [],
             "fixed": []
@@ -2041,7 +2674,10 @@
               "js_comment_id_001",
               "js_comment_index_001",
               "js_comment_note_001",
-              "js_comment_section_001"
+              "js_comment_section_001",
+              "js_comment_data_example_001",
+              "js_comment_divider_004",
+              "js_comment_continuation_001"
             ],
             "roles": [],
             "fixed": []
@@ -2066,7 +2702,8 @@
             "nullable": false,
             "pieces": [
               "js_expr_identifier_001",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_string_single_001"
             ],
             "roles": [],
             "fixed": []
@@ -2139,7 +2776,8 @@
             "array": true,
             "nullable": false,
             "pieces": [
-              "js_parameter_001"
+              "js_parameter_001",
+              "js_parameter_default_001"
             ],
             "roles": [],
             "fixed": []
@@ -2166,7 +2804,8 @@
             "nullable": false,
             "pieces": [
               "js_comment_signature_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001"
             ],
             "roles": [],
             "fixed": []
@@ -2297,7 +2936,10 @@
               "js_comment_note_001",
               "js_comment_parameter_001",
               "js_comment_process_001",
-              "js_comment_section_001"
+              "js_comment_section_001",
+              "js_comment_data_example_001",
+              "js_comment_divider_004",
+              "js_comment_continuation_001"
             ],
             "roles": [],
             "fixed": []
@@ -2324,7 +2966,12 @@
               "js_statement_declare_001",
               "js_statement_expr_001",
               "js_try_001",
-              "js_try_002"
+              "js_try_002",
+              "js_if_001",
+              "js_if_005",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_002"
             ],
             "roles": [],
             "fixed": []
@@ -2363,7 +3010,8 @@
             "array": true,
             "nullable": false,
             "pieces": [
-              "js_parameter_001"
+              "js_parameter_001",
+              "js_parameter_default_001"
             ],
             "roles": [],
             "fixed": []
@@ -2373,7 +3021,33 @@
             "nullable": false,
             "pieces": [
               "js_statement_declare_001",
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001",
+              "js_init_002",
+              "js_if_001",
+              "js_if_002",
+              "js_if_003",
+              "js_if_004",
+              "js_if_005",
+              "js_if_006",
+              "js_if_007",
+              "js_if_008",
+              "js_if_009",
+              "js_loop_for_001",
+              "js_loop_for_002",
+              "js_loop_in_001",
+              "js_loop_of_001",
+              "js_loop_while_001",
+              "js_return_001",
+              "js_return_002",
+              "js_throw_001",
+              "js_break_001",
+              "js_continue_001",
+              "js_try_001",
+              "js_try_002",
+              "js_assign_002",
+              "js_init_001",
+              "js_class_001"
             ],
             "roles": [],
             "fixed": []
@@ -2390,7 +3064,8 @@
             "pieces": [
               "js_expr_property_001",
               "js_parameter_001",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_string_single_001"
             ],
             "roles": [],
             "fixed": []
@@ -2521,7 +3196,9 @@
               "js_function_003",
               "js_function_004",
               "js_parameter_001",
-              "js_value_literal_001"
+              "js_value_literal_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -2556,7 +3233,8 @@
             "array": false,
             "nullable": false,
             "pieces": [
-              "js_declare_002"
+              "js_declare_002",
+              "js_declare_003"
             ],
             "roles": [],
             "fixed": []
@@ -2565,7 +3243,8 @@
             "array": false,
             "nullable": false,
             "pieces": [
-              "js_expr_binary_001"
+              "js_expr_binary_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -2583,7 +3262,8 @@
             "array": false,
             "nullable": false,
             "pieces": [
-              "js_statement_expr_001"
+              "js_statement_expr_001",
+              "js_assign_001"
             ],
             "roles": [],
             "fixed": []
@@ -2607,7 +3287,39 @@
             "array": false,
             "nullable": false,
             "pieces": [
-              "js_expr_call_002"
+              "js_expr_call_002",
+              "js_value_literal_001",
+              "js_value_hex_001",
+              "js_value_ref_001",
+              "js_expr_identifier_001",
+              "js_expr_private_001",
+              "js_expr_this_001",
+              "js_expr_array_001",
+              "js_expr_array_rows_001",
+              "js_expr_object_001",
+              "js_expr_binary_001",
+              "js_expr_binary_002",
+              "js_call_001",
+              "js_expr_conditional_001",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_positive_001",
+              "js_expr_not_002",
+              "js_expr_new_001",
+              "js_expr_regex_001",
+              "js_expr_typeof_001",
+              "js_expr_subtract_001",
+              "js_expr_string_single_001",
+              "js_function_001",
+              "js_function_002",
+              "js_function_003",
+              "js_function_004",
+              "js_function_005",
+              "js_await_001",
+              "js_condition_and_001",
+              "js_condition_and_002"
             ],
             "roles": [],
             "fixed": []
@@ -2631,7 +3343,8 @@
             "array": false,
             "nullable": false,
             "pieces": [
-              "js_expr_binary_001"
+              "js_expr_binary_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -2667,7 +3380,8 @@
             "array": false,
             "nullable": false,
             "pieces": [
-              "js_expr_binary_001"
+              "js_expr_binary_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -2703,7 +3417,8 @@
             "array": false,
             "nullable": false,
             "pieces": [
-              "js_expr_binary_001"
+              "js_expr_binary_001",
+              "js_expr_binary_002"
             ],
             "roles": [],
             "fixed": []
@@ -2718,6 +3433,996 @@
             "fixed": []
           },
           "functionDescriptionRef_3": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_signature_let_001@draft-2": {
+      "variants": {
+        "functionDefinitionRef,parameterPieceList": {
+          "functionDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier",
+              "private"
+            ],
+            "fixed": []
+          },
+          "parameterPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001",
+              "js_parameter_default_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_signature_var_001@draft-2": {
+      "variants": {
+        "functionDefinitionRef,parameterPieceList": {
+          "functionDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier",
+              "private"
+            ],
+            "fixed": []
+          },
+          "parameterPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001",
+              "js_parameter_default_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_index_section_001@draft-1": {
+      "variants": {
+        "dividerPiece,sectionMeaningRef": {
+          "dividerPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_comment_divider_001",
+              "js_comment_divider_002",
+              "js_comment_divider_003"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "sectionMeaningRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_function_005@draft-3": {
+      "variants": {
+        "parameterPieceList,statementPiece": {
+          "parameterPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001",
+              "js_parameter_default_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_statement_expr_001",
+              "js_assign_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_array_rows_001@draft-1": {
+      "variants": {
+        "elementPieceList": {
+          "elementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_object_001",
+              "js_value_literal_001",
+              "js_expr_string_single_001",
+              "js_expr_negative_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_if_001@draft-1": {
+      "variants": {
+        "conditionMeaningRef,conditionPiece,targetRef,valuePiece": {
+          "conditionMeaningRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "conditionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_condition_and_001",
+              "js_condition_and_002",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_not_002",
+              "js_expr_binary_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "targetRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "valuePiece": {
+            "array": false,
+            "nullable": true,
+            "pieces": [
+              "js_await_001",
+              "js_condition_and_001",
+              "js_condition_and_002",
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_conditional_001",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_new_001",
+              "js_expr_not_002",
+              "js_expr_object_001",
+              "js_expr_regex_001",
+              "js_expr_this_001",
+              "js_expr_typeof_001",
+              "js_function_001",
+              "js_function_002",
+              "js_function_003",
+              "js_value_literal_001",
+              "js_expr_array_rows_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_if_005@draft-1": {
+      "variants": {
+        "conditionMeaningRef,conditionPiece": {
+          "conditionMeaningRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "conditionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_condition_and_001",
+              "js_condition_and_002",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_not_002",
+              "js_expr_binary_002"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_assign_001@draft-1": {
+      "variants": {
+        "processLabelRef,targetRef,valuePiece": {
+          "processLabelRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "targetRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "valuePiece": {
+            "array": false,
+            "nullable": true,
+            "pieces": [
+              "js_await_001",
+              "js_condition_and_001",
+              "js_condition_and_002",
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_conditional_001",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_new_001",
+              "js_expr_not_002",
+              "js_expr_object_001",
+              "js_expr_regex_001",
+              "js_expr_this_001",
+              "js_expr_typeof_001",
+              "js_function_001",
+              "js_function_002",
+              "js_function_003",
+              "js_value_literal_001",
+              "js_expr_array_rows_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_init_002@draft-1": {
+      "variants": {
+        "itemMeaningRef,valuePiece,variableRef": {
+          "variableRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "valuePiece": {
+            "array": false,
+            "nullable": true,
+            "pieces": [
+              "js_await_001",
+              "js_condition_and_001",
+              "js_condition_and_002",
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_conditional_001",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_new_001",
+              "js_expr_not_002",
+              "js_expr_object_001",
+              "js_expr_regex_001",
+              "js_expr_this_001",
+              "js_expr_typeof_001",
+              "js_function_001",
+              "js_function_002",
+              "js_function_003",
+              "js_value_literal_001",
+              "js_expr_array_rows_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "itemMeaningRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_if_002@draft-2": {
+      "variants": {
+        "callPiece,conditionMeaningRef,conditionPiece,functionDescriptionRef,targetRef": {
+          "callPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_call_001",
+              "js_expr_call_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "conditionMeaningRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "conditionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_condition_and_001",
+              "js_condition_and_002",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_not_002",
+              "js_expr_binary_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "functionDescriptionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "targetRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_function_004@draft-3": {
+      "variants": {
+        "expressionPiece,parameterPiece": {
+          "parameterPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "expressionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_object_001",
+              "js_function_003",
+              "js_value_literal_001",
+              "js_expr_array_rows_001",
+              "js_value_hex_001",
+              "js_value_ref_001",
+              "js_expr_private_001",
+              "js_expr_this_001",
+              "js_expr_binary_002",
+              "js_call_001",
+              "js_expr_conditional_001",
+              "js_expr_group_001",
+              "js_expr_negative_001",
+              "js_expr_positive_001",
+              "js_expr_not_002",
+              "js_expr_new_001",
+              "js_expr_regex_001",
+              "js_expr_typeof_001",
+              "js_expr_subtract_001",
+              "js_expr_string_single_001",
+              "js_function_001",
+              "js_function_002",
+              "js_function_004",
+              "js_function_005",
+              "js_await_001",
+              "js_condition_and_001",
+              "js_condition_and_002"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_declare_003@draft-2": {
+      "variants": {
+        "declarationItemPieceList": {
+          "declarationItemPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_declaration_item_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_if_003@draft-2": {
+      "variants": {
+        "callPiece_1,callPiece_2,callPiece_3,conditionMeaningRef_1,conditionMeaningRef_2,conditionMeaningRef_3,conditionPiece_1,conditionPiece_2,conditionPiece_3,functionDescriptionRef_1,functionDescriptionRef_2,functionDescriptionRef_3": {
+          "conditionMeaningRef_1": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "conditionPiece_1": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001",
+              "js_expr_binary_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "callPiece_1": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_call_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "functionDescriptionRef_1": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "conditionMeaningRef_2": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "conditionPiece_2": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001",
+              "js_expr_binary_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "callPiece_2": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_call_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "functionDescriptionRef_2": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "conditionMeaningRef_3": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          },
+          "conditionPiece_3": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001",
+              "js_expr_binary_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "callPiece_3": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_call_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "functionDescriptionRef_3": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_assign_002@draft-2": {
+      "variants": {
+        "assignmentStatementPieceList": {
+          "assignmentStatementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_statement_expr_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_init_group_001@draft-1": {
+      "variants": {
+        "declarationStatementPieceList": {
+          "declarationStatementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_statement_declare_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_if_004@draft-2": {
+      "variants": {
+        "branchPieceList": {
+          "branchPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_if_009",
+              "js_if_010",
+              "js_if_011"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_function_004@draft-4": {
+      "variants": {
+        "expressionPiece,parameterPiece": {
+          "parameterPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "expressionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_object_001",
+              "js_function_003",
+              "js_value_literal_001",
+              "js_expr_array_rows_001",
+              "js_value_hex_001",
+              "js_value_ref_001",
+              "js_expr_private_001",
+              "js_expr_this_001",
+              "js_expr_binary_002",
+              "js_call_001",
+              "js_expr_conditional_001",
+              "js_expr_group_001",
+              "js_expr_negative_001",
+              "js_expr_positive_001",
+              "js_expr_not_002",
+              "js_expr_new_001",
+              "js_expr_regex_001",
+              "js_expr_typeof_001",
+              "js_expr_subtract_001",
+              "js_expr_string_single_001",
+              "js_function_001",
+              "js_function_002",
+              "js_function_004",
+              "js_function_005",
+              "js_await_001",
+              "js_condition_and_001",
+              "js_condition_and_002"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        },
+        "expressionPiece,parameterPieceList": {
+          "expressionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_array_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_object_001",
+              "js_function_003",
+              "js_value_literal_001",
+              "js_expr_array_rows_001",
+              "js_value_hex_001",
+              "js_value_ref_001",
+              "js_expr_private_001",
+              "js_expr_this_001",
+              "js_expr_binary_002",
+              "js_call_001",
+              "js_expr_conditional_001",
+              "js_expr_group_001",
+              "js_expr_negative_001",
+              "js_expr_positive_001",
+              "js_expr_not_002",
+              "js_expr_new_001",
+              "js_expr_regex_001",
+              "js_expr_typeof_001",
+              "js_expr_subtract_001",
+              "js_expr_string_single_001",
+              "js_function_001",
+              "js_function_002",
+              "js_function_004",
+              "js_function_005",
+              "js_await_001",
+              "js_condition_and_001",
+              "js_condition_and_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "parameterPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_parameter_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_if_008@draft-2": {
+      "variants": {
+        "conditionPiece,statementPieceList": {
+          "conditionPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_condition_and_001",
+              "js_condition_and_002",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_not_002",
+              "js_expr_binary_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "statementPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_statement_expr_001",
+              "js_return_001",
+              "js_return_002"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_import_named_001@draft-1": {
+      "variants": {
+        "importSpecifierPieceList,moduleDataRef": {
+          "importSpecifierPieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_import_binding_001",
+              "js_expr_identifier_001",
+              "js_value_ref_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "moduleDataRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "literal"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_import_binding_001@draft-1": {
+      "variants": {
+        "externalNameRef,localNameRef": {
+          "externalNameRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "localNameRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_export_named_001@draft-1": {
+      "variants": {
+        "exportNamePieceList": {
+          "exportNamePieceList": {
+            "array": true,
+            "nullable": false,
+            "pieces": [
+              "js_expr_identifier_001",
+              "js_value_ref_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_binary_002@draft-2": {
+      "variants": {
+        "leftPiece,rightPiece": {
+          "leftPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_not_002",
+              "js_expr_positive_001",
+              "js_expr_typeof_001",
+              "js_value_literal_001",
+              "js_value_ref_001",
+              "js_expr_new_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "rightPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_condition_and_001",
+              "js_expr_binary_001",
+              "js_expr_call_002",
+              "js_expr_element_001",
+              "js_expr_group_001",
+              "js_expr_identifier_001",
+              "js_expr_member_001",
+              "js_expr_negative_001",
+              "js_expr_not_002",
+              "js_expr_object_001",
+              "js_value_hex_001",
+              "js_value_literal_001",
+              "js_value_ref_001",
+              "js_expr_new_001",
+              "js_expr_string_single_001",
+              "js_expr_binary_002"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_expr_string_single_001@draft-2": {
+      "variants": {
+        "stringDataRef": {
+          "stringDataRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "literal"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_data_example_001@draft-2": {
+      "variants": {
+        "dataDefinitionRef,literalPiece": {
+          "dataDefinitionRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "identifier"
+            ],
+            "fixed": []
+          },
+          "literalPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_value_literal_001",
+              "js_expr_string_single_001"
+            ],
+            "roles": [],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_divider_004@draft-1": {
+      "variants": {
+        "dividerLabelRef": {
+          "dividerLabelRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_continuation_001@draft-1": {
+      "variants": {
+        "continuationMeaningRef,previousItemPiece": {
+          "previousItemPiece": {
+            "array": false,
+            "nullable": false,
+            "pieces": [
+              "js_comment_field_001"
+            ],
+            "roles": [],
+            "fixed": []
+          },
+          "continuationMeaningRef": {
+            "array": false,
+            "nullable": false,
+            "pieces": [],
+            "roles": [
+              "meaning"
+            ],
+            "fixed": []
+          }
+        }
+      }
+    },
+    "js_comment_major_002@draft-1": {
+      "variants": {
+        "sectionMeaningRef": {
+          "sectionMeaningRef": {
             "array": false,
             "nullable": false,
             "pieces": [],

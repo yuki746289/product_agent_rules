@@ -72,6 +72,7 @@ function caseReport(options) {
       assert(report.format === 'js-piece-conversion-result' && report.success === true && ['generate', 'update'].includes(report.command), 'conversion record is not a successful saved generation');
       assert(report.tool.version === VERSION && stable(report.tool.files) === stable(inventory), 'conversion tool changed; regenerate before reusing');
       assert(report.modelSha256 === sha256(modelBytes) && stable(report.target) === stable(model.target) && stable(report.references) === stable(model.references), 'conversion model or reference mismatch');
+      if(model.graph.composition.rules.some(rule=>rule.ref==='js_comment_index_auto_001'))assert(report.functionIndex?.success&&stable(report.functionIndex.parser)===stable(require('./function-source.cjs').parser().dependency),'conversion function-index parser changed; regenerate before reusing');
       assert(Array.isArray(report.readInputs) && report.readInputs.length > 0 && Array.isArray(report.outputs), 'conversion record lacks inputs or outputs');
       for (const input of report.readInputs) {
         const item = descriptor(input);

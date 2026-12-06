@@ -11,7 +11,7 @@ const { generateJs } = require('./generate-js.cjs');
 const generateMd = require('./generate-md.cjs');
 const { functionCatalog, catalogMd, changeCatalog, changesMd } = require('./documentation.cjs');
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.2';
 const TOOL_ROOT = path.resolve(__dirname, '..');
 
 function toolInventory() {
@@ -63,7 +63,8 @@ function run(options) {
   const codeName = path.basename(model.target.path);
   const mdDirectory = options.command === 'check' ? path.dirname(modelPath) : context.resolve(options.outDir);
   const mdPath = path.join(mdDirectory, mdName);
-  const code = measure('generate-js-and-syntax', () => generateJs(model, references.registry));
+  let functionIndex;
+  const code = measure('generate-js-and-syntax', () => generateJs(model, references.registry,{onIndexAudit:result=>{functionIndex=result;}}));
   const md = measure('generate-md', () => Buffer.from(generateMd(model, context.root, mdPath, references.manifest), 'utf8'));
   const catalog = measure('function-catalog', () => functionCatalog(model));
   catalog.modelSha256 = sha256(modelBytes);
@@ -74,6 +75,7 @@ function run(options) {
     tool: { version: VERSION, files: toolInventory() },
     input: { path: path.relative(context.root, modelPath).replaceAll('\\', '/'), sha256: sha256(inputBytes), ...(updateSha ? { updateSha256: updateSha, operations: operationCount } : {}) },
     target: model.target, references: model.references, counts,
+    ...(functionIndex ? {functionIndex} : {}),
     modelSha256: sha256(modelBytes), codeSha256: sha256(code), mdSha256: sha256(md),
     documentation: catalog.summary,
     phases, durationMs: performance.now() - started,

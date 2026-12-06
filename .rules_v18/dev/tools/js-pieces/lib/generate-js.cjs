@@ -19,7 +19,7 @@ function regexLiteral(pattern, flags = '') {
   return pattern;
 }
 
-function generateJs(model, registry) {
+function generateJs(model, registry, options = {}) {
   const graph = model.graph;
   const definitions = new Map(graph.defs.map(definition => [definition.id, definition]));
   for (const piece of graph.pieces) if (piece.ref === 'js_expr_regex_001') regexLiteral(definitions.get(piece.slots.patternDataRef).value, definitions.get(piece.slots.flagSet).value);
@@ -34,7 +34,14 @@ function generateJs(model, registry) {
   if (!model.target.finalNewline) code = code.replace(/\n$/, '');
   if (model.target.lineEnding === 'CRLF') code = code.replace(/\n/g, '\r\n');
   // Parse only: generated product code must never execute inside the converter.
-  new vm.Script(code, { filename: model.target.path });
+  if (graph.pieces.some(piece => ['js_import_named_001','js_export_named_001'].includes(piece.ref))) {
+    const checked = require('node:child_process').spawnSync(process.execPath,
+      ['--check','--input-type=module'], { input: code, encoding: 'utf8', timeout: 10000, maxBuffer: 1024 * 1024 });
+    assert(!checked.error && checked.status === 0,
+      'module syntax check failed: ' + (checked.error?.message || checked.stderr || 'no exit status'));
+  } else new vm.Script(code, { filename: model.target.path });
+  const indexAudit = require('./function-index.cjs').auditIndex(model,registry,code);
+  if(options.onIndexAudit) options.onIndexAudit(indexAudit);
   return Buffer.from(code, 'utf8');
 }
 

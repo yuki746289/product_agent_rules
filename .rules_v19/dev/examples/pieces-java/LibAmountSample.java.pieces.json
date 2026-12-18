@@ -1,0 +1,584 @@
+{
+  "format": "java-pieces",
+  "formatVersion": "1.0",
+  "language": "java",
+  "structure": "library",
+  "target": {
+    "path": ".rules/dev/examples/pieces-java/LibAmountSample.java",
+    "encoding": "utf-8",
+    "lineEnding": "LF",
+    "finalNewline": true,
+    "release": 14
+  },
+  "references": {
+    "manifestPath": ".rules/dev/reference/java/1.0/reference_manifest.json",
+    "manifestSha256": "bf9a46f1af4e44df3b912137c266fde4c2e6ad31c30227930fda99c8e0039d6c"
+  },
+  "definitions": [
+    {
+      "id": "TIntName",
+      "kind": "qualified",
+      "value": "int"
+    },
+    {
+      "id": "InputName",
+      "kind": "identifier",
+      "value": "listAmount"
+    },
+    {
+      "id": "EZeroValue",
+      "kind": "integer",
+      "value": 0
+    },
+    {
+      "id": "TotalName",
+      "kind": "identifier",
+      "value": "amountTotal"
+    },
+    {
+      "id": "IndexName",
+      "kind": "identifier",
+      "value": "i"
+    },
+    {
+      "id": "DLength",
+      "kind": "identifier",
+      "value": "length"
+    },
+    {
+      "id": "AmountName",
+      "kind": "identifier",
+      "value": "amount"
+    },
+    {
+      "id": "CInitMeaning",
+      "kind": "meaning",
+      "value": "合計金額初期化"
+    },
+    {
+      "id": "CLoopMeaning",
+      "kind": "meaning",
+      "value": "金額ループ"
+    },
+    {
+      "id": "CAmountMeaning",
+      "kind": "meaning",
+      "value": "金額取得"
+    },
+    {
+      "id": "CConditionMeaning",
+      "kind": "meaning",
+      "value": "金額が正数"
+    },
+    {
+      "id": "CReturnMeaning",
+      "kind": "meaning",
+      "value": "合計金額返却"
+    },
+    {
+      "id": "CInitStageMeaning",
+      "kind": "meaning",
+      "value": "初期化"
+    },
+    {
+      "id": "CSumStageMeaning",
+      "kind": "meaning",
+      "value": "金額集計"
+    },
+    {
+      "id": "CReturnStageMeaning",
+      "kind": "meaning",
+      "value": "結果返却"
+    },
+    {
+      "id": "SelectName",
+      "kind": "identifier",
+      "value": "selectPositiveAmountTotal"
+    },
+    {
+      "id": "CMethodMeaning",
+      "kind": "meaning",
+      "value": "正数金額合計取得"
+    },
+    {
+      "id": "ClassName",
+      "kind": "identifier",
+      "value": "LibAmountSample"
+    },
+    {
+      "id": "ClassCommentMeaning",
+      "kind": "meaning",
+      "value": "金額集計ライブラリ"
+    },
+    {
+      "id": "PackageName",
+      "kind": "qualified",
+      "value": "examples.piecesjava"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "TInt",
+      "ref": "java_type_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "TIntName"
+      }
+    },
+    {
+      "id": "TArray",
+      "ref": "java_type_array_001",
+      "version": "1.0",
+      "slots": {
+        "element": "TInt"
+      }
+    },
+    {
+      "id": "Input",
+      "ref": "java_parameter_001",
+      "version": "1.0",
+      "slots": {
+        "type": "TArray",
+        "name": "InputName",
+        "final": false,
+        "varargs": false,
+        "annotations": []
+      }
+    },
+    {
+      "id": "EList",
+      "ref": "java_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "InputName"
+      }
+    },
+    {
+      "id": "EZero",
+      "ref": "java_literal_integer_001",
+      "version": "1.0",
+      "slots": {
+        "value": "EZeroValue"
+      }
+    },
+    {
+      "id": "Total",
+      "ref": "java_variable_001",
+      "version": "1.0",
+      "slots": {
+        "type": "TInt",
+        "name": "TotalName",
+        "modifiers": [],
+        "value": "EZero"
+      }
+    },
+    {
+      "id": "ETotal",
+      "ref": "java_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "TotalName"
+      }
+    },
+    {
+      "id": "Index",
+      "ref": "java_variable_001",
+      "version": "1.0",
+      "slots": {
+        "type": "TInt",
+        "name": "IndexName",
+        "modifiers": [],
+        "value": "EZero"
+      }
+    },
+    {
+      "id": "EIndex",
+      "ref": "java_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "IndexName"
+      }
+    },
+    {
+      "id": "ELength",
+      "ref": "java_member_001",
+      "version": "1.0",
+      "slots": {
+        "receiver": "EList",
+        "name": "DLength"
+      }
+    },
+    {
+      "id": "ECondition",
+      "ref": "java_binary_001",
+      "version": "1.0",
+      "slots": {
+        "left": "EIndex",
+        "operator": "<",
+        "right": "ELength"
+      }
+    },
+    {
+      "id": "EIncrement",
+      "ref": "java_unary_001",
+      "version": "1.0",
+      "slots": {
+        "operator": "++",
+        "value": "EIndex",
+        "postfix": true
+      }
+    },
+    {
+      "id": "EItem",
+      "ref": "java_array_access_001",
+      "version": "1.0",
+      "slots": {
+        "array": "EList",
+        "index": "EIndex"
+      }
+    },
+    {
+      "id": "Amount",
+      "ref": "java_variable_001",
+      "version": "1.0",
+      "slots": {
+        "type": "TInt",
+        "name": "AmountName",
+        "modifiers": [],
+        "value": "EItem"
+      }
+    },
+    {
+      "id": "EAmount",
+      "ref": "java_name_001",
+      "version": "1.0",
+      "slots": {
+        "name": "AmountName"
+      }
+    },
+    {
+      "id": "EPositive",
+      "ref": "java_binary_001",
+      "version": "1.0",
+      "slots": {
+        "left": "EAmount",
+        "operator": ">",
+        "right": "EZero"
+      }
+    },
+    {
+      "id": "EAdd",
+      "ref": "java_assign_001",
+      "version": "1.0",
+      "slots": {
+        "target": "ETotal",
+        "operator": "+=",
+        "value": "EAmount"
+      }
+    },
+    {
+      "id": "Add",
+      "ref": "java_statement_001",
+      "version": "1.0",
+      "slots": {
+        "expression": "EAdd"
+      }
+    },
+    {
+      "id": "If",
+      "ref": "java_if_single_001",
+      "version": "1.0",
+      "slots": {
+        "condition": "EPositive",
+        "then": "Add"
+      }
+    },
+    {
+      "id": "LoopBody",
+      "ref": "java_block_001",
+      "version": "1.0",
+      "slots": {
+        "items": [
+          "Amount",
+          "If"
+        ],
+        "boundaries": [
+          {
+            "ref": "java_blank_none_001",
+            "version": "1.0",
+            "count": 0
+          },
+          {
+            "ref": "java_blank_none_001",
+            "version": "1.0",
+            "count": 0
+          },
+          {
+            "ref": "java_blank_none_001",
+            "version": "1.0",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "For",
+      "ref": "java_for_001",
+      "version": "1.0",
+      "slots": {
+        "initializer": "Index",
+        "condition": "ECondition",
+        "updates": [
+          "EIncrement"
+        ],
+        "body": "LoopBody"
+      }
+    },
+    {
+      "id": "Return",
+      "ref": "java_return_001",
+      "version": "1.0",
+      "slots": {
+        "value": "ETotal"
+      }
+    },
+    {
+      "id": "CInit",
+      "ref": "java_comment_process_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CInitMeaning"
+      }
+    },
+    {
+      "id": "CLoop",
+      "ref": "java_comment_process_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CLoopMeaning"
+      }
+    },
+    {
+      "id": "CAmount",
+      "ref": "java_comment_process_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CAmountMeaning"
+      }
+    },
+    {
+      "id": "CCondition",
+      "ref": "java_comment_condition_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CConditionMeaning"
+      }
+    },
+    {
+      "id": "CReturn",
+      "ref": "java_comment_process_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CReturnMeaning"
+      }
+    },
+    {
+      "id": "CInitStage",
+      "ref": "java_comment_section_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CInitStageMeaning",
+        "style": "library"
+      }
+    },
+    {
+      "id": "CSumStage",
+      "ref": "java_comment_section_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CSumStageMeaning",
+        "style": "library"
+      }
+    },
+    {
+      "id": "CReturnStage",
+      "ref": "java_comment_section_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CReturnStageMeaning",
+        "style": "library"
+      }
+    },
+    {
+      "id": "MethodBody",
+      "ref": "java_block_001",
+      "version": "1.0",
+      "slots": {
+        "items": [
+          "CInitStage",
+          "Total",
+          "CSumStage",
+          "For",
+          "CReturnStage",
+          "Return"
+        ],
+        "boundaries": [
+          {
+            "ref": "java_blank_section_001",
+            "version": "1.0",
+            "count": 2
+          },
+          {
+            "ref": "java_blank_unit_001",
+            "version": "1.0",
+            "count": 1
+          },
+          {
+            "ref": "java_blank_section_001",
+            "version": "1.0",
+            "count": 2
+          },
+          {
+            "ref": "java_blank_unit_001",
+            "version": "1.0",
+            "count": 1
+          },
+          {
+            "ref": "java_blank_section_001",
+            "version": "1.0",
+            "count": 2
+          },
+          {
+            "ref": "java_blank_unit_001",
+            "version": "1.0",
+            "count": 1
+          },
+          {
+            "ref": "java_blank_none_001",
+            "version": "1.0",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Select",
+      "ref": "java_method_001",
+      "version": "1.0",
+      "slots": {
+        "name": "SelectName",
+        "modifiers": [
+          "public",
+          "static"
+        ],
+        "annotations": [],
+        "typeParameters": [],
+        "returns": "TInt",
+        "parameters": [
+          "Input"
+        ],
+        "throws": [],
+        "parameterLayout": "inline",
+        "body": "MethodBody"
+      }
+    },
+    {
+      "id": "CMethod",
+      "ref": "java_comment_function_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "CMethodMeaning",
+        "style": "library"
+      }
+    },
+    {
+      "id": "ClassBody",
+      "ref": "java_block_001",
+      "version": "1.0",
+      "slots": {
+        "items": [
+          "Select"
+        ],
+        "boundaries": [
+          {
+            "ref": "java_blank_none_001",
+            "version": "1.0",
+            "count": 0
+          },
+          {
+            "ref": "java_blank_none_001",
+            "version": "1.0",
+            "count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Class",
+      "ref": "java_class_001",
+      "version": "1.0",
+      "slots": {
+        "name": "ClassName",
+        "modifiers": [
+          "public",
+          "final"
+        ],
+        "annotations": [],
+        "typeParameters": [],
+        "extends": null,
+        "implements": [],
+        "body": "ClassBody"
+      }
+    },
+    {
+      "id": "ClassComment",
+      "ref": "java_comment_function_001",
+      "version": "1.0",
+      "slots": {
+        "meaning": "ClassCommentMeaning",
+        "style": "library"
+      }
+    },
+    {
+      "id": "File",
+      "ref": "java_file_001",
+      "version": "1.0",
+      "slots": {
+        "headers": [],
+        "package": "PackageName",
+        "imports": [],
+        "types": [
+          "Class"
+        ]
+      }
+    }
+  ],
+  "root": "File",
+  "comments": {
+    "leading": {
+      "Total": [
+        "CInit"
+      ],
+      "For": [
+        "CLoop"
+      ],
+      "Amount": [
+        "CAmount"
+      ],
+      "If": [
+        "CCondition"
+      ],
+      "Return": [
+        "CReturn"
+      ],
+      "Select": [
+        "CMethod"
+      ],
+      "Class": [
+        "ClassComment"
+      ]
+    },
+    "inline": {}
+  },
+  "alignment": []
+}

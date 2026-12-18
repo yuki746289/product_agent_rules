@@ -1,0 +1,397 @@
+{
+  "format": "java-reference-manifest",
+  "version": "1.0",
+  "language": "java",
+  "files": [
+    {
+      "path": "code/ref_java_code_expression.md",
+      "sha256": "91e104a3550370ef834f68394072684c98ad31617f931590322510701c6a5d52"
+    },
+    {
+      "path": "code/ref_java_code_file.md",
+      "sha256": "181b5e9fd9e48ca55fa461b5cd7a88eb6a4192432a22d0a79fc0bbe4d19362d7"
+    },
+    {
+      "path": "code/ref_java_code_method.md",
+      "sha256": "21a23e2a9461f1b5d07f684d29b12ff886102b377d985b1f007ea397cfeff24f"
+    },
+    {
+      "path": "code/ref_java_code_statement.md",
+      "sha256": "e82805c4c94765d912e0cfba9898f94fda6c0ce1f6cdf493be2237a2a74c5a19"
+    },
+    {
+      "path": "code/ref_java_code_type.md",
+      "sha256": "d8d547ff3cda370eeba909be253829a36f101af3dec73a38d5d74f3f864ef5dc"
+    },
+    {
+      "path": "ref_java_comment.md",
+      "sha256": "f40661c1a46336c01fe7e5cd201f3bfd76061aac260e51b4be5baa90c07690a4"
+    },
+    {
+      "path": "ref_java_design.md",
+      "sha256": "423385931b89ce759570cc86cd554c1fece605d3cb822eb26a5f70711327b47f"
+    },
+    {
+      "path": "ref_java_format.md",
+      "sha256": "43494faf1c454f798ad0005be7d605be1be48a68d99528bb5ed963ec0524cd40"
+    },
+    {
+      "path": "ref_java_layout.md",
+      "sha256": "5d212e9528dad8657b0cf3727299fd71d028257ea16f2abbca99465e6db654ec"
+    },
+    {
+      "path": "ref_java_naming.md",
+      "sha256": "7f1184cf5b1171df2f9150717dc8da7caba103111f58fa88b5f12799de9c2e3f"
+    },
+    {
+      "path": "ref_java_structure.md",
+      "sha256": "ceb3d6d3c3a38ad8bdd6c8a7cb8dc095367a4f75bce9bab071d574b8a77a66d5"
+    },
+    {
+      "path": "ref_java_blank_rules.md",
+      "sha256": "99639cdcf64aa91e6f1bd8467383bb4dda59cd8df5ca3bb98b5c682214ab8e47"
+    }
+  ],
+  "definitions": [
+    {
+      "id": "java_file_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_file.md"
+    },
+    {
+      "id": "java_import_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_file.md"
+    },
+    {
+      "id": "java_class_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_file.md"
+    },
+    {
+      "id": "java_type_name_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_type.md"
+    },
+    {
+      "id": "java_type_generic_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_type.md"
+    },
+    {
+      "id": "java_type_diamond_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_type.md"
+    },
+    {
+      "id": "java_type_array_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_type.md"
+    },
+    {
+      "id": "java_type_wildcard_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_type.md"
+    },
+    {
+      "id": "java_type_parameter_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_type.md"
+    },
+    {
+      "id": "java_type_union_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_type.md"
+    },
+    {
+      "id": "java_parameter_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_method.md"
+    },
+    {
+      "id": "java_method_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_method.md"
+    },
+    {
+      "id": "java_constructor_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_method.md"
+    },
+    {
+      "id": "java_websocket_delegate_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_method.md"
+    },
+    {
+      "id": "java_variable_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_method.md"
+    },
+    {
+      "id": "java_annotation_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_method.md"
+    },
+    {
+      "id": "java_annotation_pair_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_method.md"
+    },
+    {
+      "id": "java_name_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_this_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_super_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_literal_string_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_literal_integer_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_literal_long_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_literal_decimal_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_literal_boolean_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_literal_character_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_null_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_member_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_call_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_new_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_array_access_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_array_new_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_array_initializer_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_group_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_cast_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_class_literal_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_binary_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_instanceof_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_unary_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_assign_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_conditional_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_lambda_parameter_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_lambda_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_expression.md"
+    },
+    {
+      "id": "java_block_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_statement_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_return_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_throw_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_break_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_continue_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_if_single_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_if_block_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_for_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_for_each_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_while_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_try_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_catch_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_switch_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_case_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_synchronized_001",
+      "version": "1.0",
+      "file": "code/ref_java_code_statement.md"
+    },
+    {
+      "id": "java_comment_process_001",
+      "version": "1.0",
+      "file": "ref_java_comment.md"
+    },
+    {
+      "id": "java_comment_condition_001",
+      "version": "1.0",
+      "file": "ref_java_comment.md"
+    },
+    {
+      "id": "java_comment_function_001",
+      "version": "1.0",
+      "file": "ref_java_comment.md"
+    },
+    {
+      "id": "java_comment_section_001",
+      "version": "1.0",
+      "file": "ref_java_comment.md"
+    },
+    {
+      "id": "java_comment_header_001",
+      "version": "1.0",
+      "file": "ref_java_comment.md"
+    },
+    {
+      "id": "java_blank_none_001",
+      "version": "1.0",
+      "file": "ref_java_blank_rules.md"
+    },
+    {
+      "id": "java_blank_unit_001",
+      "version": "1.0",
+      "file": "ref_java_blank_rules.md"
+    },
+    {
+      "id": "java_blank_section_001",
+      "version": "1.0",
+      "file": "ref_java_blank_rules.md"
+    },
+    {
+      "id": "java_blank_major_001",
+      "version": "1.0",
+      "file": "ref_java_blank_rules.md"
+    }
+  ]
+}

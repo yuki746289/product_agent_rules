@@ -1,0 +1,57 @@
+{
+  "format": "java-piece-documentation",
+  "version": 1,
+  "modelSha256": "4353d16ac5496396bc050f3517ea2737ef352328b6f4ed213216dd650d81ab6e",
+  "functions": [
+    {
+      "pieceId": "Constructor",
+      "designIds": [
+        "[F201]"
+      ],
+      "description": "金額保持領域初期化",
+      "parameters": [],
+      "returns": {
+        "kind": "constructor",
+        "description": "金額保持領域を初期化したインスタンス"
+      }
+    },
+    {
+      "pieceId": "Regist",
+      "designIds": [
+        "[F202]"
+      ],
+      "description": "金額登録",
+      "parameters": [
+        {
+          "definitionId": "KeyName",
+          "description": "登録対象のキー"
+        },
+        {
+          "definitionId": "InputAmountName",
+          "description": "登録する金額"
+        }
+      ],
+      "returns": {
+        "kind": "void",
+        "description": "戻り値なし"
+      }
+    },
+    {
+      "pieceId": "Select",
+      "designIds": [
+        "[F203]"
+      ],
+      "description": "金額取得",
+      "parameters": [
+        {
+          "definitionId": "GetKeyName",
+          "description": "取得対象のキー"
+        }
+      ],
+      "returns": {
+        "kind": "value",
+        "description": "登録された金額。未登録の場合は0"
+      }
+    }
+  ]
+}

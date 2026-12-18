@@ -1,0 +1,684 @@
+{
+  "format": "js-pieces",
+  "formatVersion": "1.0",
+  "language": "javascript",
+  "target": {
+    "path": ".rules/dev/examples/pieces-js/selectPositiveAmountTotal.js",
+    "encoding": "utf-8",
+    "lineEnding": "LF",
+    "finalNewline": true
+  },
+  "references": {
+    "manifestPath": ".rules/dev/reference/js/1.7/reference_manifest.json",
+    "manifestSha256": "15b4011259ba22f350a35247a0720637852bd8b11bfdb7d569ebba56fae85d50"
+  },
+  "graph": {
+    "name": "SelectPositiveAmountTotal",
+    "defs": [
+      {
+        "id": "DFunction",
+        "role": "identifier",
+        "value": "selectPositiveAmountTotal"
+      },
+      {
+        "id": "DList",
+        "role": "identifier",
+        "value": "listAmount"
+      },
+      {
+        "id": "DTotal",
+        "role": "identifier",
+        "value": "amountTotal"
+      },
+      {
+        "id": "DIndex",
+        "role": "identifier",
+        "value": "i"
+      },
+      {
+        "id": "DAmount",
+        "role": "identifier",
+        "value": "amount"
+      },
+      {
+        "id": "DLength",
+        "role": "identifier",
+        "value": "length"
+      },
+      {
+        "id": "DZero",
+        "role": "literal",
+        "value": 0
+      },
+      {
+        "id": "DFunctionMeaning",
+        "role": "meaning",
+        "value": "正数金額合計取得"
+      },
+      {
+        "id": "DInitStage",
+        "role": "meaning",
+        "value": "初期化"
+      },
+      {
+        "id": "DSumStage",
+        "role": "meaning",
+        "value": "金額集計"
+      },
+      {
+        "id": "DReturnStage",
+        "role": "meaning",
+        "value": "結果返却"
+      },
+      {
+        "id": "DInitMeaning",
+        "role": "meaning",
+        "value": "合計金額初期化"
+      },
+      {
+        "id": "DLoopMeaning",
+        "role": "meaning",
+        "value": "金額一覧を先頭から順に処理"
+      },
+      {
+        "id": "DAmountMeaning",
+        "role": "meaning",
+        "value": "金額取得"
+      },
+      {
+        "id": "DPositiveMeaning",
+        "role": "meaning",
+        "value": "金額が正数"
+      },
+      {
+        "id": "DReturnMeaning",
+        "role": "meaning",
+        "value": "合計金額返却"
+      }
+    ],
+    "pieces": [
+      {
+        "id": "EZero",
+        "ref": "js_value_literal_001",
+        "version": "draft-1",
+        "slots": {
+          "literalDataRef": "DZero"
+        }
+      },
+      {
+        "id": "End",
+        "ref": "js_end_001",
+        "version": "draft-2",
+        "slots": {}
+      },
+      {
+        "id": "EList",
+        "ref": "js_expr_identifier_001",
+        "version": "draft-2",
+        "slots": {
+          "definitionRef": "DList"
+        }
+      },
+      {
+        "id": "ETotal",
+        "ref": "js_expr_identifier_001",
+        "version": "draft-2",
+        "slots": {
+          "definitionRef": "DTotal"
+        }
+      },
+      {
+        "id": "EIndex",
+        "ref": "js_expr_identifier_001",
+        "version": "draft-2",
+        "slots": {
+          "definitionRef": "DIndex"
+        }
+      },
+      {
+        "id": "EAmount",
+        "ref": "js_expr_identifier_001",
+        "version": "draft-2",
+        "slots": {
+          "definitionRef": "DAmount"
+        }
+      },
+      {
+        "id": "TotalItem",
+        "ref": "js_declaration_item_001",
+        "version": "draft-2",
+        "slots": {
+          "variableDefinitionRef": "DTotal",
+          "initializerPiece": "EZero"
+        }
+      },
+      {
+        "id": "TotalDeclaration",
+        "ref": "js_declare_001",
+        "version": "draft-2",
+        "slots": {
+          "declarationItemPieceList": [
+            "TotalItem"
+          ]
+        }
+      },
+      {
+        "id": "SInit",
+        "ref": "js_statement_declare_001",
+        "version": "draft-2",
+        "slots": {
+          "declarationPiece": "TotalDeclaration",
+          "endPiece": "End"
+        }
+      },
+      {
+        "id": "IndexItem",
+        "ref": "js_declaration_item_001",
+        "version": "draft-2",
+        "slots": {
+          "variableDefinitionRef": "DIndex",
+          "initializerPiece": "EZero"
+        }
+      },
+      {
+        "id": "IndexDeclaration",
+        "ref": "js_declare_001",
+        "version": "draft-2",
+        "slots": {
+          "declarationItemPieceList": [
+            "IndexItem"
+          ]
+        }
+      },
+      {
+        "id": "ELength",
+        "ref": "js_expr_member_001",
+        "version": "draft-2",
+        "slots": {
+          "receiverPiece": "EList",
+          "memberDefinitionRef": "DLength"
+        }
+      },
+      {
+        "id": "OLess",
+        "ref": "js_op_less_001",
+        "version": "draft-2",
+        "slots": {}
+      },
+      {
+        "id": "ELoopCondition",
+        "ref": "js_expr_binary_001",
+        "version": "draft-3",
+        "slots": {
+          "leftPiece": "EIndex",
+          "operatorPiece": "OLess",
+          "rightPiece": "ELength"
+        }
+      },
+      {
+        "id": "EIncrement",
+        "ref": "js_expr_increment_001",
+        "version": "draft-2",
+        "slots": {
+          "targetPiece": "EIndex"
+        }
+      },
+      {
+        "id": "EItem",
+        "ref": "js_expr_element_001",
+        "version": "draft-2",
+        "slots": {
+          "receiverPiece": "EList",
+          "indexPiece": "EIndex"
+        }
+      },
+      {
+        "id": "AmountItem",
+        "ref": "js_declaration_item_001",
+        "version": "draft-2",
+        "slots": {
+          "variableDefinitionRef": "DAmount",
+          "initializerPiece": "EItem"
+        }
+      },
+      {
+        "id": "AmountDeclaration",
+        "ref": "js_declare_001",
+        "version": "draft-2",
+        "slots": {
+          "declarationItemPieceList": [
+            "AmountItem"
+          ]
+        }
+      },
+      {
+        "id": "SAmount",
+        "ref": "js_statement_declare_001",
+        "version": "draft-2",
+        "slots": {
+          "declarationPiece": "AmountDeclaration",
+          "endPiece": "End"
+        }
+      },
+      {
+        "id": "OGreater",
+        "ref": "js_op_greater_001",
+        "version": "draft-2",
+        "slots": {}
+      },
+      {
+        "id": "EPositive",
+        "ref": "js_expr_binary_001",
+        "version": "draft-3",
+        "slots": {
+          "leftPiece": "EAmount",
+          "operatorPiece": "OGreater",
+          "rightPiece": "EZero"
+        }
+      },
+      {
+        "id": "EAdd",
+        "ref": "js_assign_add_001",
+        "version": "draft-2",
+        "slots": {
+          "targetPiece": "ETotal",
+          "valuePiece": "EAmount"
+        }
+      },
+      {
+        "id": "SAdd",
+        "ref": "js_statement_expr_001",
+        "version": "draft-2",
+        "slots": {
+          "expressionPiece": "EAdd",
+          "endPiece": "End"
+        }
+      },
+      {
+        "id": "SIf",
+        "ref": "js_if_007",
+        "version": "draft-3",
+        "slots": {
+          "conditionPiece": "EPositive",
+          "statementPiece": "SAdd"
+        }
+      },
+      {
+        "id": "SFor",
+        "ref": "js_loop_for_002",
+        "version": "draft-1",
+        "slots": {
+          "declarationPiece": "IndexDeclaration",
+          "conditionPiece": "ELoopCondition",
+          "updatePiece": "EIncrement",
+          "statementPieceList": [
+            "SAmount",
+            "SIf"
+          ]
+        }
+      },
+      {
+        "id": "SReturn",
+        "ref": "js_return_001",
+        "version": "draft-2",
+        "slots": {
+          "expressionPiece": "ETotal"
+        }
+      },
+      {
+        "id": "Parameter",
+        "ref": "js_parameter_001",
+        "version": "draft-2",
+        "slots": {
+          "parameterDefinitionRef": "DList"
+        }
+      },
+      {
+        "id": "Function",
+        "ref": "js_function_001",
+        "version": "draft-3",
+        "slots": {
+          "parameterPieceList": [
+            "Parameter"
+          ],
+          "statementPieceList": [
+            "SInit",
+            "SFor",
+            "SReturn"
+          ]
+        }
+      },
+      {
+        "id": "FunctionItem",
+        "ref": "js_declaration_item_001",
+        "version": "draft-2",
+        "slots": {
+          "variableDefinitionRef": "DFunction",
+          "initializerPiece": "Function"
+        }
+      },
+      {
+        "id": "FunctionDeclaration",
+        "ref": "js_declare_001",
+        "version": "draft-2",
+        "slots": {
+          "declarationItemPieceList": [
+            "FunctionItem"
+          ]
+        }
+      },
+      {
+        "id": "SFunction",
+        "ref": "js_statement_declare_001",
+        "version": "draft-2",
+        "slots": {
+          "declarationPiece": "FunctionDeclaration",
+          "endPiece": "End"
+        }
+      },
+      {
+        "id": "CFunction",
+        "ref": "js_comment_function_001",
+        "version": "draft-1",
+        "slots": {
+          "functionDescriptionRef": "DFunctionMeaning"
+        }
+      },
+      {
+        "id": "Divider",
+        "ref": "js_comment_divider_001",
+        "version": "draft-1",
+        "slots": {}
+      },
+      {
+        "id": "CInitStage",
+        "ref": "js_comment_section_001",
+        "version": "draft-3",
+        "slots": {
+          "dividerPiece": "Divider",
+          "sectionMeaningRef": "DInitStage"
+        }
+      },
+      {
+        "id": "CSumStage",
+        "ref": "js_comment_section_001",
+        "version": "draft-3",
+        "slots": {
+          "dividerPiece": "Divider",
+          "sectionMeaningRef": "DSumStage"
+        }
+      },
+      {
+        "id": "CReturnStage",
+        "ref": "js_comment_section_001",
+        "version": "draft-3",
+        "slots": {
+          "dividerPiece": "Divider",
+          "sectionMeaningRef": "DReturnStage"
+        }
+      },
+      {
+        "id": "CInit",
+        "ref": "js_comment_process_001",
+        "version": "draft-1",
+        "slots": {
+          "processLabelRef": "DInitMeaning"
+        }
+      },
+      {
+        "id": "CLoop",
+        "ref": "js_comment_process_001",
+        "version": "draft-1",
+        "slots": {
+          "processLabelRef": "DLoopMeaning"
+        }
+      },
+      {
+        "id": "CAmount",
+        "ref": "js_comment_process_001",
+        "version": "draft-1",
+        "slots": {
+          "processLabelRef": "DAmountMeaning"
+        }
+      },
+      {
+        "id": "CReturn",
+        "ref": "js_comment_process_001",
+        "version": "draft-1",
+        "slots": {
+          "processLabelRef": "DReturnMeaning"
+        }
+      },
+      {
+        "id": "CPositive",
+        "ref": "js_comment_condition_001",
+        "version": "draft-1",
+        "slots": {
+          "conditionMeaningRef": "DPositiveMeaning"
+        }
+      }
+    ],
+    "roots": [
+      "CFunction",
+      "SFunction"
+    ],
+    "composition": {
+      "rules": [],
+      "decompositions": []
+    },
+    "inlineParameters": [],
+    "branchConnections": [],
+    "alignment": {
+      "groups": [],
+      "assignment": {},
+      "call": {},
+      "argument": {},
+      "subscript": {}
+    }
+  },
+  "comments": {
+    "leading": {
+      "SFunction": [
+        "CFunction"
+      ],
+      "SInit": [
+        "CInit"
+      ],
+      "SFor": [
+        "CLoop"
+      ],
+      "SAmount": [
+        "CAmount"
+      ],
+      "SIf": [
+        "CPositive"
+      ],
+      "SReturn": [
+        "CReturn"
+      ]
+    },
+    "inline": {},
+    "tails": {}
+  },
+  "spacing": {
+    "plans": {
+      "FILE:roots": {
+        "entities": [
+          {
+            "id": "CFunction",
+            "comment": true
+          },
+          {
+            "id": "SFunction",
+            "comment": false
+          }
+        ],
+        "boundaries": [
+          {
+            "before": null,
+            "after": "CFunction",
+            "ref": "js_blank_001",
+            "version": "draft-1",
+            "count": 0
+          },
+          {
+            "before": "CFunction",
+            "after": "SFunction",
+            "ref": "js_blank_007",
+            "version": "draft-1",
+            "count": 0
+          },
+          {
+            "before": "SFunction",
+            "after": null,
+            "ref": "js_blank_001",
+            "version": "draft-1",
+            "count": 0
+          }
+        ]
+      },
+      "Function:statementPieceList": {
+        "entities": [
+          {
+            "id": "CInitStage",
+            "comment": true
+          },
+          {
+            "id": "SInit",
+            "comment": false,
+            "leading": true
+          },
+          {
+            "id": "CSumStage",
+            "comment": true
+          },
+          {
+            "id": "SFor",
+            "comment": false,
+            "leading": true
+          },
+          {
+            "id": "CReturnStage",
+            "comment": true
+          },
+          {
+            "id": "SReturn",
+            "comment": false,
+            "leading": true
+          }
+        ],
+        "boundaries": [
+          {
+            "before": null,
+            "after": "CInitStage",
+            "ref": "js_blank_005",
+            "version": "draft-1",
+            "count": 2
+          },
+          {
+            "before": "CInitStage",
+            "after": "SInit",
+            "ref": "js_blank_005",
+            "version": "draft-1",
+            "count": 1
+          },
+          {
+            "before": "SInit",
+            "after": "CSumStage",
+            "ref": "js_blank_005",
+            "version": "draft-1",
+            "count": 2
+          },
+          {
+            "before": "CSumStage",
+            "after": "SFor",
+            "ref": "js_blank_005",
+            "version": "draft-1",
+            "count": 1
+          },
+          {
+            "before": "SFor",
+            "after": "CReturnStage",
+            "ref": "js_blank_005",
+            "version": "draft-1",
+            "count": 2
+          },
+          {
+            "before": "CReturnStage",
+            "after": "SReturn",
+            "ref": "js_blank_005",
+            "version": "draft-1",
+            "count": 1
+          },
+          {
+            "before": "SReturn",
+            "after": null,
+            "ref": "js_blank_013",
+            "version": "draft-1",
+            "count": 0
+          }
+        ]
+      },
+      "SFor:statementPieceList": {
+        "entities": [
+          {
+            "id": "SAmount",
+            "comment": false,
+            "leading": true
+          },
+          {
+            "id": "SIf",
+            "comment": false,
+            "leading": true
+          }
+        ],
+        "boundaries": [
+          {
+            "before": null,
+            "after": "SAmount",
+            "ref": "js_blank_008",
+            "version": "draft-1",
+            "count": 0
+          },
+          {
+            "before": "SAmount",
+            "after": "SIf",
+            "ref": "js_blank_008",
+            "version": "draft-1",
+            "count": 0
+          },
+          {
+            "before": "SIf",
+            "after": null,
+            "ref": "js_blank_008",
+            "version": "draft-1",
+            "count": 0
+          }
+        ]
+      }
+    }
+  },
+  "documentation": {
+    "functions": [
+      {
+        "pieceId": "Function",
+        "designIds": [
+          "[F101]"
+        ],
+        "description": "正数金額合計取得",
+        "parameters": [
+          {
+            "definitionId": "DList",
+            "type": "Array<number>",
+            "description": "有限の金額の配列。空配列可。負数と0は集計しない"
+          }
+        ],
+        "returns": {
+          "kind": "value",
+          "type": "number",
+          "description": "0より大きい金額だけの合計。入力配列は変更しない"
+        }
+      }
+    ]
+  }
+}

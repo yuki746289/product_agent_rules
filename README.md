@@ -14,7 +14,7 @@ As AI development rules become more detailed, the cost of enforcing and verifyin
 - Structured JSON as the single source of truth for implementation
 - Deterministic source generation, formatting and machine validation
 - Reduced repeated manual or AI-based code verification
-- JavaScript and Java tooling in v18, within the supported reference and converter capabilities
+- JavaScript and Java tooling in v19, within the supported reference and converter capabilities
 
 ```mermaid
 flowchart TD
@@ -40,12 +40,12 @@ Identical piece code, references, converter, output settings and execution condi
 
 - [English article](docs/hybrid_code_generation_en.md)
 - [Japanese article](docs/hybrid_code_generation_ja.md) / [Qiita](https://qiita.com/qiiChan/items/ee342ed5d49f8e63cb15)
-- [Development rules v18](.rules_v18/)
-- [JavaScript piece references](.rules_v18/dev/reference/js/)
-- [JavaScript code generator](.rules_v18/dev/tools/js-pieces/)
-- [JavaScript example](.rules_v18/dev/examples/pieces-js/)
-- [Java code generator](.rules_v18/dev/tools/java-pieces/)
-- [Java examples](.rules_v18/dev/examples/pieces-java/README.md)
+- [Development rules v19](.rules_v19/)
+- [JavaScript piece references](.rules_v19/dev/reference/js/)
+- [JavaScript code generator](.rules_v19/dev/tools/js-pieces/)
+- [JavaScript example](.rules_v19/dev/examples/pieces-js/)
+- [Java code generator](.rules_v19/dev/tools/java-pieces/)
+- [Java examples](.rules_v19/dev/examples/pieces-java/README.md)
 
 ## 使用準備
 
@@ -53,7 +53,7 @@ Identical piece code, references, converter, output settings and execution condi
 
 別プロジェクトへ取り込む場合は、`pull_rules.sh` を実行してください。
 
-最新版の `.rules_v18` が、取り込み先リポジトリでは `.rules` という名前で配置されます。
+最新版の `.rules_v19` が、取り込み先リポジトリでは `.rules` という名前で配置されます。
 
 ### 手順2. AI エージェント用の指示を追加する
 
@@ -66,24 +66,27 @@ Identical piece code, references, converter, output settings and execution condi
 
 プロジェクト固有のルールは `.rules/dev/rules_dev_custom.md` に記載します。デフォルトは空です。`pull_rules.sh` でルールを更新しても、取り込み先にあるこのファイルの内容は保持されます。
 
-## v18：ピース管理と自動生成
+## v19：JavaScriptの先頭情報と配置の検証
 
-v17を保持してv18を新規作成しました。全開発区分の製品コードで、ファイル全体のピースJSONを正本とし、コードと参照MDを完全自動生成する方式を標準にします。現在の同梱対応言語はJavaScriptとJavaです。未対応の言語・構文は不足として扱います。
+既存の正本を利用する場合は、[作製経路と採用版](.rules_v19/dev/custom/rules_dev_js_pieces.md#source-model)を確認してください。対応する1.25〜1.27の正本は `rebuild` で一覧・書式と出力を作り直せます。取り込み時はローカルの `dev/rules_dev_custom.md` が維持されるため、参照版を固定している場合はプロジェクト側で整合を確認してください。
+
+
+v18を保持し、JSの参照と生成・検査を更新しました。全開発区分の製品コードで、ファイル全体のピースJSONを正本とし、コードと参照MDを完全自動生成する方式を標準にします。現在の同梱対応言語はJavaScriptとJavaです。未対応の言語・構文は不足として扱います。
 
 - 手順6〜7は仕様判断・ピース選択・入力・変更影響を確定し、同じ完成コード・全要素を二重入力しません。
 - 手順8〜9は機械検証・反映照合・必要な実試験を対応付け、生成コードの全行再読を原則不要とします。
 - 手順10は有効な各工程結果の集約で完了判定し、同じ検査を繰り返しません。未確認・失効・不合格を合格にしません。
 - 関数一覧・変更一覧・確認表・最終集約表を実データから生成します。承認済みの工程はその範囲で続行し、新しい判断・不整合・失敗・指定停止点では停止します。
 
-[ピース共通運用](.rules_v18/dev/custom/rules_dev_pieces.md)、[JS規則](.rules_v18/dev/custom/rules_dev_js_pieces.md)、[JS変換器1.2.2](.rules_v18/dev/tools/js-pieces/README.md)、[Java規則](.rules_v18/dev/custom/rules_dev_java_pieces.md)、[Java変換器1.1.0](.rules_v18/dev/tools/java-pieces/README.md)、[変更・確認記録](修正_v18.md)を参照してください。
+[ピース共通運用](.rules_v19/dev/custom/rules_dev_pieces.md)、[JS規則](.rules_v19/dev/custom/rules_dev_js_pieces.md)、[JS変換器1.3.0](.rules_v19/dev/tools/js-pieces/README.md)、[Java規則](.rules_v19/dev/custom/rules_dev_java_pieces.md)、[Java変換器1.1.0](.rules_v19/dev/tools/java-pieces/README.md)、[変更・確認記録](修正_v19.md)を参照してください。
 
-配布用dev/rules_dev_custom.mdは空のままです。JSリファレンスは新規採用集合1.18と既存の旧版を同梱し、ID・版・SHAを保持します。Javaは参照集合1.0の12 MD・68定義、変換器・更新処理・工程資料生成と[独立サンプル2組](.rules_v18/dev/examples/pieces-java/README.md)を同梱します。Java変換器の対応構文はrelease 14です。コード生成の合格だけで仕様判断・機能・連携・ブラウザの合格にはしません。
+配布用dev/rules_dev_custom.mdは空のままです。JSは通常の新規作製に1.18、元コード由来の専用作製に1.27を使用します。既存の正本は採用版を維持し、ID・版・SHAを保持します。Javaは参照集合1.0の12 MD・68定義、変換器・更新処理・工程資料生成と[独立サンプル2組](.rules_v19/dev/examples/pieces-java/README.md)を同梱します。Java変換器の対応構文はrelease 14です。コード生成の合格だけで仕様判断・機能・連携・ブラウザの合格にはしません。
 
-旧v17は[当時の変更記録](修正_v17.md)とルールセットを保持します。v17までの全行目視・証跡帳票の規定は、v18ではピース共通運用による読替えを優先します。
+旧v18は[当時の変更記録](修正_v18.md)とルールセットを保持します。v17までの全行目視・証跡帳票の規定は、v19ではピース共通運用による読替えを優先します。
 
 ## v16から継承する確認単位と導入時の注意
 
-v16では追補として、確認記録、CSS規約、設計ID、画面比較およびファイル操作安全ルールを更新しました。v18でも共通化対応を継承し、v17以前は変更しません。変更内容と確認記録は[修正_v16.md](修正_v16.md)を参照してください。同じv16でも更新前後を識別できるよう、取り込み時のcommit SHAを記録してください。
+v16では追補として、確認記録、CSS規約、設計ID、画面比較およびファイル操作安全ルールを更新しました。v19でも共通化対応を継承し、v18以前は変更しません。変更内容と確認記録は[修正_v16.md](修正_v16.md)を参照してください。同じv16でも更新前後を識別できるよう、取り込み時のcommit SHAを記録してください。
 
 |対象|正式な判定単位|IDの扱い|
 |---|---|---|
@@ -94,7 +97,7 @@ v16では追補として、確認記録、CSS規約、設計ID、画面比較お
 - ファイル読込・構造解析は共有し、実検査結果から記録を生成します。静的・実行/ブラウザ・全体最終は別々に判定し、未実施を合格へ読み替えません。
 - 共通の実行・安全ルールは`dev/custom/rules_dev_rule_execution.md`と`dev/custom/rules_dev_file_operation.md`に同梱し、`dev/rules_dev.md`から必ず参照します。`dev/rules_dev_custom.md`は空のまま維持し、取り込み先の固有設定を保持します。
 - 既存の言語別規約にあるWebContent等のパス・クラス構成は例です。実配置、サイト正式名称、URL、環境および追加規約は取り込み先の承認済み仕様・カスタム規約で対応付けます。
-- `scripts/document/code-id-confirm-check.js`等の従来検査器は同梱していません。JSピース変換・一覧/確認表生成はdev/tools/js-pieces、Java用はdev/tools/java-piecesに同梱しています。コマンド例は別途導入・回帰確認した対応ツール向けです。導入契約は[共通コード確認ルール](.rules_v18/dev/app/rules_app_8_code/rules_code_id_confirm.md)を参照してください。未導入・未実行を合格にしません。
+- `scripts/document/code-id-confirm-check.js`等の従来検査器は同梱していません。JSピース変換・一覧/確認表生成はdev/tools/js-pieces、Java用はdev/tools/java-piecesに同梱しています。コマンド例は別途導入・回帰確認した対応ツール向けです。導入契約は[共通コード確認ルール](.rules_v19/dev/app/rules_app_8_code/rules_code_id_confirm.md)を参照してください。未導入・未実行を合格にしません。
 - レールビュー固有の設定、案件成果物、製品コードおよび作業ログは今回の反映対象に含めません。
 
 ## 使用方法
@@ -102,7 +105,7 @@ v16では追補として、確認記録、CSS規約、設計ID、画面比較お
 ### 簡単な使用例
 
 依頼前に、通常開発、簡易開発または分析を選びます。
-v18 の通常開発では、最初に仕様書を作成・確認し、その後に要件定義、設計、実装、最終確認を行います。参照画像等を扱うapp開発では`ui-design`、既存実装を置き換えるappまたはbatch開発では`replace`追加分類を使用します。HTML、CSS、JavaScript、Java、SQLを作成または変更する場合は、appまたはbatchの言語別コード実装規約と `*_confirm.md` を使用します。
+v19 の通常開発では、最初に仕様書を作成・確認し、その後に要件定義、設計、実装、最終確認を行います。参照画像等を扱うapp開発では`ui-design`、既存実装を置き換えるappまたはbatch開発では`replace`追加分類を使用します。HTML、CSS、JavaScript、Java、SQLを作成または変更する場合は、appまたはbatchの言語別コード実装規約と `*_confirm.md` を使用します。
 
 - `app`: アプリケーション向けの通常開発ルールです。仕様作成から実装後の最終確認までを扱います。
 - `app + ui-design`: 参照画像、モックアップ、画面構造またはレスポンシブデザインを扱うapp開発です。再現度、UI要件ID、実装前プレビュー、画面比較およびユーザ目視承認を追加管理します。
@@ -132,7 +135,7 @@ v18 の通常開発では、最初に仕様書を作成・確認し、その後�
 
 ### 開発成果物の標準配置
 
-v18でも`.document`を単数形の正式名称とし、全体仕様と開発案件を分けて管理します。
+v19でも`.document`を単数形の正式名称とし、全体仕様と開発案件を分けて管理します。
 
 ```text
 .document/
@@ -177,6 +180,7 @@ v18でも`.document`を単数形の正式名称とし、全体仕様と開発案
 .rules_v16/
 .rules_v17/
 .rules_v18/
+.rules_v19/
 pull_rules.sh
 ```
 
@@ -197,8 +201,9 @@ pull_rules.sh
 - `.rules_v15`: 旧版のルールセット（HTML・CSS・JavaScript・Java・SQLの言語別コード実装規約と `*_confirm.md`。Python確認ファイルも `*_confirm.md`）
 - `.rules_v16`: 旧版のルールセット（確認ファイル名を`*_confirm.md`へ統一し、CSSメディアクエリの配置・境界規約と、正本・ページ別・サイズ別・ブロックIDによるUI確認規約を追加）
 - `.rules_v17`: 旧版のルールセット（共通追加規定、条件付き証拠再利用、UI比較証拠ゲート）
-- `.rules_v18`: 最新版のルールセット（ピース管理、完全自動生成、工程最適化、一覧・確認表の自動生成）
-- `pull_rules.sh`: 他リポジトリから最新版の `.rules_v18` を取り込むスクリプト
+- `.rules_v18`: 旧版のルールセット（ピース管理と自動生成）
+- `.rules_v19`: 最新版のルールセット（JS参照1.27まで、先頭一覧の再作製と空行検査）
+- `pull_rules.sh`: 他リポジトリから最新版の `.rules_v19` を取り込むスクリプト
 
 ## ルールセットのバージョン管理
 
@@ -221,10 +226,10 @@ bash ./pull_rules.sh
 
 ### 取り込み対象
 
-スクリプトを実行すると、取得元リポジトリにある `.rules_v18` の各項目が `.rules` へ配置されます。
+スクリプトを実行すると、取得元リポジトリにある `.rules_v19` の各項目が `.rules` へ配置されます。
 
 ```text
-.rules_v18/* -> .rules/*
+.rules_v19/* -> .rules/*
 ```
 
 ### 上書き確認
@@ -235,7 +240,7 @@ bash ./pull_rules.sh
 Replace '.rules/dev'? [y/yes/n/no]:
 ```
 
-`y` または `yes` を入力すると、対象項目を削除してから `.rules_v18` の同名項目をコピーします。
+`y` または `yes` を入力すると、対象項目を削除してから `.rules_v19` の同名項目をコピーします。
 
 `n` または `no` を入力すると、その項目をスキップして次の項目へ進みます。
 
